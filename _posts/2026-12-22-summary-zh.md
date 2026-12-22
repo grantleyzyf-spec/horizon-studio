@@ -6,29 +6,33 @@ lang: zh
 ---
 
 {% raw %}
-> 从 31 条内容中筛选出 16 条重要资讯。
+> 从 35 条内容中筛选出 20 条重要资讯。
 
 ---
 
 **科技新闻**
 1. [Claude won&\#x27;t finish an XSS audit on my own website without &quot;Defense Access&quot;](#item-tech-news-1) ⭐️ 9.4/10
-2. [DeepSeek prices may be causing Anthropic to influence government regulations](#item-tech-news-2) ⭐️ 9.3/10
-3. [Anthropic and Opus 5.6 safeguards block researching your own family tree](#item-tech-news-3) ⭐️ 9.3/10
-4. [Kimi K3.2 Flash](#item-tech-news-4) ⭐️ 9.3/10
-5. [&quot;I can&\#x27;t give you that tokenizer&quot;](#item-tech-news-5) ⭐️ 9.2/10
+2. [Anthropic and Opus 5.6 safeguards block researching your own family tree](#item-tech-news-2) ⭐️ 9.3/10
+3. [Kimi K3.2 Flash](#item-tech-news-3) ⭐️ 9.3/10
+4. [DeepSeek prices may be causing Anthropic to influence government regulations](#item-tech-news-4) ⭐️ 9.3/10
+5. [Apple Container \(2025\)](#item-tech-news-5) ⭐️ 9.2/10
 6. [Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you](#item-tech-news-6) ⭐️ 9.2/10
-7. [Opus 5.6 blocks any research in number theory and algebraic geometry](#item-tech-news-7) ⭐️ 9.2/10
-8. [Apple Container \(2025\)](#item-tech-news-8) ⭐️ 9.2/10
-9. [macOS Golden Gate 27.3.1 Released](#item-tech-news-9) ⭐️ 9.1/10
+7. [&quot;I can&\#x27;t give you that tokenizer&quot;](#item-tech-news-7) ⭐️ 9.1/10
+8. [Show HN: 600-1200x realtime TTS, 0.7 MB. Distilled KokoroTTS](#item-tech-news-8) ⭐️ 9.1/10
+9. [Opus 5.6 and Sonnet 5.6](#item-tech-news-9) ⭐️ 9.0/10
 
 **中文科技与 AI 情报**
 1. [年底最让人感动的 prompt](#item-cn-tech-1) ⭐️ 9.2/10
-2. [为什么非要用顶级模型？](#item-cn-tech-2) ⭐️ 9.0/10
-3. [去年送马币，今年送羊币！｜老倔驴大 A 开户巨靠谱赞助播出](#item-cn-tech-3) ⭐️ 8.9/10
-4. [你更喜欢哪种馅儿的饺子？有没有哪种馅儿惊艳过你？](#item-cn-tech-4) ⭐️ 8.9/10
-5. [感觉今年过得特别快，是年龄大了，还是社交媒体和 AI 的影响？](#item-cn-tech-5) ⭐️ 8.8/10
-6. [20261221 WORLD](#item-cn-tech-6) ⭐️ 8.7/10
-7. [告别 surge/clash 等，做了个 AI 时代的更好看好用的智能代理软件](#item-cn-tech-7) ⭐️ 8.7/10
+2. [\[real200 P0 漏油\] Ghostty 评级 D \(51/100, Ghost-200: 1\)](#item-cn-tech-2) ⭐️ 9.2/10
+3. [\[real200 P0 漏油\] Perplexity 评级 D \(64/100, Ghost-200: 0\)](#item-cn-tech-3) ⭐️ 9.2/10
+4. [\[real200 P0 漏油\] Excalidraw 评级 D \(64/100, Ghost-200: 1\)](#item-cn-tech-4) ⭐️ 9.2/10
+5. [去年送马币，今年送羊币！｜老倔驴大 A 开户巨靠谱赞助播出](#item-cn-tech-5) ⭐️ 9.0/10
+6. [为什么非要用顶级模型？](#item-cn-tech-6) ⭐️ 9.0/10
+7. [你更喜欢哪种馅儿的饺子？有没有哪种馅儿惊艳过你？](#item-cn-tech-7) ⭐️ 8.9/10
+8. [\[real200 低分预警\] SQLite 评级 C \(76/100, Ghost-200: 0\)](#item-cn-tech-8) ⭐️ 8.9/10
+9. [感觉今年过得特别快，是年龄大了，还是社交媒体和 AI 的影响？](#item-cn-tech-9) ⭐️ 8.8/10
+10. [告别 surge/clash 等，做了个 AI 时代的更好看好用的智能代理软件](#item-cn-tech-10) ⭐️ 8.7/10
+11. [20261221 WORLD](#item-cn-tech-11) ⭐️ 8.6/10
 
 ---
 
@@ -46,17 +50,6 @@ hackernews · hoodied · 12月22日 06:05 · [社区讨论](https://news.ycombin
 ---
 
 <a id="item-tech-news-2"></a>
-### [DeepSeek prices may be causing Anthropic to influence government regulations](https://mutable.cc/blog/deepseek-is-crushing-anthropic/) ⭐️ 9.3/10
-
-DeepSeek prices may be causing Anthropic to influence government regulations
-
-hackernews · 0xbadcafebee · 12月22日 02:18 · [社区讨论](https://news.ycombinator.com/item?id=51000839)
-
-**标签**: `#global-tech`
-
----
-
-<a id="item-tech-news-3"></a>
 ### [Anthropic and Opus 5.6 safeguards block researching your own family tree](https://news.ycombinator.com/item?id=51000903) ⭐️ 9.3/10
 
 Ran this gist verbatim for my family tree: https://gist.github.com/steveruizok/9741dbc3726334adbc037f7316aa1914&quot;Opus 5.6&\#x27;s safeguards stopped the response above&quot;
@@ -67,7 +60,7 @@ hackernews · epsteingpt · 12月22日 02:25
 
 ---
 
-<a id="item-tech-news-4"></a>
+<a id="item-tech-news-3"></a>
 ### [Kimi K3.2 Flash](https://www.kimi.ai/blog/kimi-k3-2-flash) ⭐️ 9.3/10
 
 Kimi K3.2 Flash
@@ -78,12 +71,23 @@ hackernews · tocariimaa · 12月22日 02:10 · [社区讨论](https://news.ycom
 
 ---
 
+<a id="item-tech-news-4"></a>
+### [DeepSeek prices may be causing Anthropic to influence government regulations](https://mutable.cc/blog/deepseek-is-crushing-anthropic/) ⭐️ 9.3/10
+
+DeepSeek prices may be causing Anthropic to influence government regulations
+
+hackernews · 0xbadcafebee · 12月22日 02:18 · [社区讨论](https://news.ycombinator.com/item?id=51000839)
+
+**标签**: `#global-tech`
+
+---
+
 <a id="item-tech-news-5"></a>
-### [&quot;I can&\#x27;t give you that tokenizer&quot;](https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1) ⭐️ 9.2/10
+### [Apple Container \(2025\)](https://github.com/apple/container) ⭐️ 9.2/10
 
-&quot;I can&\#x27;t give you that tokenizer&quot;
+Apple Container \(2025\)
 
-hackernews · ubutler · 12月21日 23:34 · [社区讨论](https://news.ycombinator.com/item?id=50999227)
+hackernews · based2 · 12月21日 23:42 · [社区讨论](https://news.ycombinator.com/item?id=50999318)
 
 **标签**: `#global-tech`
 
@@ -101,33 +105,33 @@ rss · Simon Willison · 12月21日 23:47 · [社区讨论](https://news.ycombin
 ---
 
 <a id="item-tech-news-7"></a>
-### [Opus 5.6 blocks any research in number theory and algebraic geometry](https://twitter.com/littmath/status/2135122318204526837) ⭐️ 9.2/10
+### [&quot;I can&\#x27;t give you that tokenizer&quot;](https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1) ⭐️ 9.1/10
 
-Opus 5.6 blocks any research in number theory and algebraic geometry
+&quot;I can&\#x27;t give you that tokenizer&quot;
 
-hackernews · yearoftherabbit · 12月21日 23:59 · [社区讨论](https://news.ycombinator.com/item?id=50999499)
+hackernews · ubutler · 12月21日 23:34 · [社区讨论](https://news.ycombinator.com/item?id=50999227)
 
 **标签**: `#global-tech`
 
 ---
 
 <a id="item-tech-news-8"></a>
-### [Apple Container \(2025\)](https://github.com/apple/container) ⭐️ 9.2/10
+### [Show HN: 600-1200x realtime TTS, 0.7 MB. Distilled KokoroTTS](https://mesmer.tools/free-tools/tts-generator) ⭐️ 9.1/10
 
-Apple Container \(2025\)
+Show HN: 600-1200x realtime TTS, 0.7 MB. Distilled KokoroTTS
 
-hackernews · based2 · 12月21日 23:42 · [社区讨论](https://news.ycombinator.com/item?id=50999318)
+hackernews · mesmertech · 12月22日 00:48 · [社区讨论](https://news.ycombinator.com/item?id=51000025)
 
 **标签**: `#global-tech`
 
 ---
 
 <a id="item-tech-news-9"></a>
-### [macOS Golden Gate 27.3.1 Released](https://support.apple.com/en-us/150285) ⭐️ 9.1/10
+### [Opus 5.6 and Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) ⭐️ 9.0/10
 
-macOS Golden Gate 27.3.1 Released
+System card: https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb...
 
-hackernews · screenact-app · 12月21日 20:56 · [社区讨论](https://news.ycombinator.com/item?id=50997263)
+hackernews · \_hmj · 12月21日 19:36 · [社区讨论](https://news.ycombinator.com/item?id=50995718)
 
 **标签**: `#global-tech`
 
@@ -154,6 +158,71 @@ chinese · koukou1213 · 12月22日 01:14
 ---
 
 <a id="item-cn-tech-2"></a>
+### [\[real200 P0 漏油\] Ghostty 评级 D \(51/100, Ghost-200: 1\)](https://ghostty.org/) ⭐️ 9.2/10
+
+real200 每日真活审计发现 \*\*Ghostty\*\*（Open-Source Frameworks）存在健康度问题：
+\- 当前评级：\*\*D \(51/100\)\*\* \| HTTP 200 \| TTFB 291ms
+\- P0 故障：1 \| Ghost-200 静默漏油：1 \| llms.txt: HTTP 404
+诊断明细：
+\- \[P0\] GHOST\_200\_EMPTY\_SHELL: HTTP 200 returned an empty or JS-only shell \(1 visible units, 1500000 bytes\)
+\- \[P1\] MISSING\_H1: Missing &lt;h1&gt; heading
+\- \[P1\] MISSING\_CANONICAL: Missing &lt;link rel=&\#x27;canon...
+
+real200 · real200 Truth Index · 12月22日 07:35
+
+**标签**: `#real200 Truth Index`, `#site-truth`
+
+---
+
+<a id="item-cn-tech-3"></a>
+### [\[real200 P0 漏油\] Perplexity 评级 D \(64/100, Ghost-200: 0\)](https://www.perplexity.ai/) ⭐️ 9.2/10
+
+real200 每日真活审计发现 \*\*Perplexity\*\*（AI Labs &amp; Docs）存在健康度问题：
+\- 当前评级：\*\*D \(64/100\)\*\* \| HTTP 403 \| TTFB 79ms
+\- P0 故障：1 \| Ghost-200 静默漏油：0 \| llms.txt: HTTP 403
+诊断明细：
+\- \[P0\] NON\_200\_STATUS: Final status is HTTP 403 \(expected 200\)
+
+real200 · real200 Truth Index · 12月22日 07:35
+
+**标签**: `#real200 Truth Index`, `#site-truth`
+
+---
+
+<a id="item-cn-tech-4"></a>
+### [\[real200 P0 漏油\] Excalidraw 评级 D \(64/100, Ghost-200: 1\)](https://excalidraw.com/) ⭐️ 9.2/10
+
+real200 每日真活审计发现 \*\*Excalidraw\*\*（Indie &amp; Creator Tools）存在健康度问题：
+\- 当前评级：\*\*D \(64/100\)\*\* \| HTTP 200 \| TTFB 121ms
+\- P0 故障：1 \| Ghost-200 静默漏油：1 \| llms.txt: HTTP 404
+诊断明细：
+\- \[P0\] GHOST\_200\_EMPTY\_SHELL: HTTP 200 returned an empty or JS-only shell \(12 visible units, 6930 bytes\)
+
+real200 · real200 Truth Index · 12月22日 07:35
+
+**标签**: `#real200 Truth Index`, `#site-truth`
+
+---
+
+<a id="item-cn-tech-5"></a>
+### [去年送马币，今年送羊币！｜老倔驴大 A 开户巨靠谱赞助播出](https://www.v2ex.com/t/1266485) ⭐️ 9.0/10
+
+去年马币上了 500 楼，今年羊币继续～～
+🎁 回帖参与，每 100 楼抽 10 枚，上限 30 枚，30 日 12 点开奖！
+老倔驴选择多还靠谱，聚合几十家券商优惠，已帮助千人降低费率。
+YH 头部券商 ETF 万 0.5 免五，聪明钱和新手都合适
+低门槛双免有 2 家可选，低两融、量化都有合适的
+🎈了解更多点这里：
+laojuelv.com
+友情提示：不因奖品而涉足股市，得不偿失！
+
+chinese · laojuelv · 12月22日 00:24
+
+**标签**: `#V2EX`, `#cn-tech`, `#promotions`
+
+---
+
+<a id="item-cn-tech-6"></a>
 ### [为什么非要用顶级模型？](https://www.v2ex.com/t/1266504) ⭐️ 9.0/10
 
 如果你不是创业者，公司老板，公司合伙人，你用顶级模型是为了：
@@ -173,25 +242,7 @@ chinese · skuuhui · 12月22日 01:18
 
 ---
 
-<a id="item-cn-tech-3"></a>
-### [去年送马币，今年送羊币！｜老倔驴大 A 开户巨靠谱赞助播出](https://www.v2ex.com/t/1266485) ⭐️ 8.9/10
-
-去年马币上了 500 楼，今年羊币继续～～
-🎁 回帖参与，每 100 楼抽 10 枚，上限 30 枚，30 日 12 点开奖！
-老倔驴选择多还靠谱，聚合几十家券商优惠，已帮助千人降低费率。
-YH 头部券商 ETF 万 0.5 免五，聪明钱和新手都合适
-低门槛双免有 2 家可选，低两融、量化都有合适的
-🎈了解更多点这里：
-laojuelv.com
-友情提示：不因奖品而涉足股市，得不偿失！
-
-chinese · laojuelv · 12月22日 00:24
-
-**标签**: `#V2EX`, `#cn-tech`, `#promotions`
-
----
-
-<a id="item-cn-tech-4"></a>
+<a id="item-cn-tech-7"></a>
 ### [你更喜欢哪种馅儿的饺子？有没有哪种馅儿惊艳过你？](https://www.v2ex.com/t/1266507) ⭐️ 8.9/10
 
 几年前，吃了个莲菜馅儿的饺子，十分惊喜，一跃成了我的最爱，至到今天还是。
@@ -202,7 +253,24 @@ chinese · yuewolf · 12月22日 01:22
 
 ---
 
-<a id="item-cn-tech-5"></a>
+<a id="item-cn-tech-8"></a>
+### [\[real200 低分预警\] SQLite 评级 C \(76/100, Ghost-200: 0\)](https://sqlite.org/) ⭐️ 8.9/10
+
+real200 每日真活审计发现 \*\*SQLite\*\*（Open-Source Frameworks）存在健康度问题：
+\- 当前评级：\*\*C \(76/100\)\*\* \| HTTP 200 \| TTFB 178ms
+\- P0 故障：0 \| Ghost-200 静默漏油：0 \| llms.txt: HTTP 404
+诊断明细：
+\- \[P1\] MISSING\_H1: Missing &lt;h1&gt; heading
+\- \[P2\] MISSING\_META\_DESC: Missing meta description
+\- \[P1\] MISSING\_CANONICAL: Missing &lt;link rel=&\#x27;canonical&\#x27;&gt; tag
+
+real200 · real200 Truth Index · 12月22日 07:35
+
+**标签**: `#real200 Truth Index`, `#site-truth`
+
+---
+
+<a id="item-cn-tech-9"></a>
 ### [感觉今年过得特别快，是年龄大了，还是社交媒体和 AI 的影响？](https://www.v2ex.com/t/1266494) ⭐️ 8.8/10
 
 一年又快结束了，今年明显比往年快。你们也有这种感觉吗？
@@ -213,8 +281,24 @@ chinese · tho · 12月22日 00:53
 
 ---
 
-<a id="item-cn-tech-6"></a>
-### [20261221 WORLD](https://www.v2ex.com/t/1266421) ⭐️ 8.7/10
+<a id="item-cn-tech-10"></a>
+### [告别 surge/clash 等，做了个 AI 时代的更好看好用的智能代理软件](https://www.v2ex.com/t/1266522) ⭐️ 8.7/10
+
+开源的代理客户端我用过不少，内核一个比一个强，但说实话，很多界面和交互还停在上个世纪：出了问题只能翻日志猜，想让某个 App 换条线路得去手改配置，改完也不知道到底生效没有。
+所以做了 Linker。我对它的要求就几条：界面和交互要自然，从用户要做的事出发，而不是把配置项堆到页面上；出问题能一眼定位；想怎么走就点一下。基于 sing-box 内核，设计参考了 Surge，GPL-3.0 开源。我们想做最舒服的 UI，品位和交互要超过 Surge 这些前辈。下面都是真实界面截图，欢迎挑刺。
+GitHub：
+https://github.com/chenhg5/linker
+问题定位：请求走了哪，一眼看清
+首页能看到实时流量、每个应用的连接，还有网络体检。请求页里每个连接都写清楚：哪个 App、命中哪条规则、走哪条...
+
+chinese · cg33 · 12月22日 01:56
+
+**标签**: `#V2EX`, `#cn-tech`, `#create`
+
+---
+
+<a id="item-cn-tech-11"></a>
+### [20261221 WORLD](https://www.v2ex.com/t/1266421) ⭐️ 8.6/10
 
 作为一个以文字交流为主的社区，V2EX 已经存在了十多年。
 但从一开始，我就一直想做的是一个虚拟的世界。
@@ -232,22 +316,6 @@ https://edge.v2ex.com/world/
 chinese · Livid · 12月21日 11:41
 
 **标签**: `#V2EX`, `#cn-tech`, `#world`
-
----
-
-<a id="item-cn-tech-7"></a>
-### [告别 surge/clash 等，做了个 AI 时代的更好看好用的智能代理软件](https://www.v2ex.com/t/1266522) ⭐️ 8.7/10
-
-开源的代理客户端我用过不少，内核一个比一个强，但说实话，很多界面和交互还停在上个世纪：出了问题只能翻日志猜，想让某个 App 换条线路得去手改配置，改完也不知道到底生效没有。
-所以做了 Linker。我对它的要求就几条：界面和交互要自然，从用户要做的事出发，而不是把配置项堆到页面上；出问题能一眼定位；想怎么走就点一下。基于 sing-box 内核，设计参考了 Surge，GPL-3.0 开源。我们想做最舒服的 UI，品位和交互要超过 Surge 这些前辈。下面都是真实界面截图，欢迎挑刺。
-GitHub：
-https://github.com/chenhg5/linker
-问题定位：请求走了哪，一眼看清
-首页能看到实时流量、每个应用的连接，还有网络体检。请求页里每个连接都写清楚：哪个 App、命中哪条规则、走哪条...
-
-chinese · cg33 · 12月22日 01:56
-
-**标签**: `#V2EX`, `#cn-tech`, `#create`
 
 ---
 {% endraw %}
