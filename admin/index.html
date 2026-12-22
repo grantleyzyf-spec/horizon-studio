@@ -18,6 +18,7 @@
     <nav class="tabs" role="tablist">
       <button class="tab active" data-tab="reader" role="tab">情报阅读台</button>
       <button class="tab" data-tab="runs" role="tab">运行与健康看板</button>
+      <button class="tab" data-tab="real200" role="tab">real200 站点健康</button>
       <button class="tab" data-tab="config" role="tab">源与推送配置</button>
       <button class="tab" data-tab="profiles" role="tab">Profile 与触发器</button>
     </nav>
@@ -73,6 +74,76 @@
           <button id="btn-reload-runs" class="btn btn-secondary btn-sm">刷新数据</button>
         </div>
         <div id="runs-table-wrap" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- Tab 2.5: real200 站点健康 -->
+    <section id="tab-real200" class="panel">
+      <div class="toolbar card">
+        <div class="field">
+          <label for="r200-repo">real200 仓库</label>
+          <input id="r200-repo" type="text" value="grantleyzyf-spec/real200" />
+        </div>
+        <div class="field">
+          <label for="r200-category">分类</label>
+          <select id="r200-category">
+            <option value="all">全部分类</option>
+          </select>
+        </div>
+        <div class="field field-grow">
+          <label for="r200-search">搜索站点 / 域名 / 诊断码</label>
+          <input id="r200-search" type="search" placeholder="如 MakePlum / OpenAI / MISSING_CANONICAL..." />
+        </div>
+        <div class="field field-actions">
+          <label class="switch-label">
+            <input id="r200-only-issues" type="checkbox" /> 仅看异常(&lt;85分/漏油/P0)
+          </label>
+        </div>
+        <div class="field field-actions btn-group">
+          <button id="btn-reload-r200" class="btn btn-secondary">刷新实测数据</button>
+          <button id="btn-dispatch-r200" class="btn btn-primary">触发 50 站重测</button>
+        </div>
+      </div>
+
+      <div id="r200-stats" class="stats-row"></div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>向 real200 Truth Index 追加监控站点</h2>
+            <p class="muted">复用当前已连接的 GitHub PAT，直接写入 <code>benchmarks/targets.json</code>。</p>
+          </div>
+        </div>
+        <div class="form-grid mt-12">
+          <div class="field">
+            <label for="r200-add-name">站点名称</label>
+            <input id="r200-add-name" type="text" placeholder="如 Horizon Studio" />
+          </div>
+          <div class="field">
+            <label for="r200-add-url">站点 URL</label>
+            <input id="r200-add-url" type="text" placeholder="https://example.com/" />
+          </div>
+          <div class="field">
+            <label for="r200-add-cat">所属分类</label>
+            <select id="r200-add-cat">
+              <option value="Indie & Creator Tools">Indie &amp; Creator Tools</option>
+              <option value="AI Labs & Docs">AI Labs &amp; Docs</option>
+              <option value="Open-Source Frameworks">Open-Source Frameworks</option>
+              <option value="Cloud & Dev Infra">Cloud &amp; Dev Infra</option>
+            </select>
+          </div>
+          <div class="field" style="justify-content: flex-end;">
+            <button id="btn-r200-add-target" class="btn btn-primary">提交到 targets.json</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>50 站实测健康榜</h2>
+          <span id="r200-updated" class="muted"></span>
+        </div>
+        <div id="r200-table-wrap" class="table-wrap"></div>
       </div>
     </section>
 
@@ -165,6 +236,19 @@
               </div>
             </div>
             <div id="cfg-channel-list" class="item-rows"></div>
+          </div>
+          <div class="subcard">
+            <div class="subcard-head">
+              <h3>5. real200 联动（异动数据源 + 链接真活门禁）</h3>
+            </div>
+            <div class="form-grid">
+              <label class="switch-label">
+                <input id="cfg-r200-source-enabled" type="checkbox" /> 启用 real200 异动作为情报源
+              </label>
+              <label class="switch-label">
+                <input id="cfg-r200-guard-enabled" type="checkbox" /> 启用 real200 入池链接验活门禁（拦截死链/Soft-404）
+              </label>
+            </div>
           </div>
         </div>
 
