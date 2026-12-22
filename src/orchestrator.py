@@ -17,7 +17,10 @@ from .storage.manager import StorageManager, safe_output_path
 from .services.email import EmailManager
 from .services.webhook import WebhookNotifier
 from .services.wechat import WeChatNotifier
+from .services.notifier_hub import MultiChannelNotifier
+from .services.web_export import WebApiExporter
 from .scrapers.base import BaseScraper
+from .scrapers.chinese import ChineseSourceScraper
 from .scrapers.github import GitHubScraper
 from .scrapers.hackernews import HackerNewsScraper
 from .scrapers.rss import RSSScraper
@@ -194,6 +197,16 @@ class HorizonOrchestrator:
             if config.wechat and config.wechat.enabled
             else None
         )
+        self.multi_notifier = (
+            MultiChannelNotifier(config.notifications, console=self.console, icons=self.icons)
+            if config.notifications and config.notifications.enabled
+            else None
+        )
+        self.web_exporter = (
+            WebApiExporter(config.web_export)
+            if config.web_export and config.web_export.enabled
+            else None
+        )
         self.last_fetch_report: Optional[FetchReport] = None
 
     @cached_property
@@ -283,6 +296,8 @@ class HorizonOrchestrator:
 
             # 7. Generate and save daily summaries for each configured language
             today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            markdown_by_lang: Dict[str, str] = {}
+            notification_results: List[dict] = []
             for lang in self.config.ai.languages:
                 language_items = [
                     item for item in important_items
@@ -293,6 +308,7 @@ class HorizonOrchestrator:
                     profile_order=self.config.digest.profile_order,
                 )
                 summary = await summarizer.generate_summary(language_items, today, len(all_items), language=lang)
+                markdown_by_lang[lang] = summary
 
                 # Save to data/summaries/
                 summary_path = self.storage.save_daily_summary(today, summary, language=lang)
@@ -362,12 +378,56 @@ class HorizonOrchestrator:
                     )
                 if self.wechat_notifier:
                     await self.wechat_notifier.send_daily_summary(summary, lang)
+                multi_notifier = getattr(self, "multi_notifier", None)
+                if multi_notifier:
+                    channel_results = await multi_notifier.send_daily_summary(
+                        summary=summary,
+                        date=today,
+                        lang=lang,
+                        item_count=len(language_items),
+                        all_items_count=len(all_items),
+                    )
+                    notification_results.extend(r.to_dict() for r in channel_results)
+
+            usage = get_usage_snapshot()
+            token_usage_dict = {
+                "total_tokens": usage.total_tokens,
+                "input_tokens": usage.total_input_tokens,
+                "output_tokens": usage.total_output_tokens,
+                "per_provider": {
+                    provider: {
+                        "total": u.total,
+                        "input_tokens": u.input_tokens,
+                        "output_tokens": u.output_tokens,
+                    }
+                    for provider, u in sorted(usage.per_provider.items())
+                    if u.total > 0
+                },
+            }
+            web_exporter = getattr(self, "web_exporter", None)
+            if web_exporter:
+                exported = web_exporter.export_run(
+                    date=today,
+                    languages=list(self.config.ai.languages),
+                    items=important_items,
+                    markdown_by_lang=markdown_by_lang,
+                    total_fetched=len(all_items),
+                    fetch_report=self.last_fetch_report.to_dict() if self.last_fetch_report else None,
+                    token_usage=token_usage_dict,
+                    notifications=notification_results,
+                    source_label_fn=self._sub_source_label,
+                    status="success",
+                )
+                if exported:
+                    self.console.print(
+                        f"{self.icons['save']} Exported web admin API JSON to: "
+                        f"{web_exporter.root}\n"
+                    )
 
             self.console.print(
                 f"[bold green]{self.icons['success']} "
                 "Horizon completed successfully![/bold green]"
             )
-            usage = get_usage_snapshot()
             if usage.total_tokens > 0:
                 self.console.print(
                     f"\n{self.icons['tokens']} Token usage this run: "
@@ -397,6 +457,29 @@ class HorizonOrchestrator:
                 await self.wechat_notifier.send_failure(
                     date=datetime.now(timezone.utc).strftime("%Y-%m-%d"),
                     error_message=str(e),
+                )
+            failure_notifications: List[dict] = []
+            multi_notifier = getattr(self, "multi_notifier", None)
+            if multi_notifier:
+                fail_results = await multi_notifier.send_failure(
+                    date=datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+                    error_message=str(e),
+                )
+                failure_notifications = [r.to_dict() for r in fail_results]
+            web_exporter = getattr(self, "web_exporter", None)
+            if web_exporter:
+                web_exporter.export_run(
+                    date=datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+                    languages=list(self.config.ai.languages),
+                    items=[],
+                    markdown_by_lang={},
+                    total_fetched=0,
+                    fetch_report=self.last_fetch_report.to_dict() if self.last_fetch_report else None,
+                    token_usage=None,
+                    notifications=failure_notifications,
+                    source_label_fn=self._sub_source_label,
+                    status="failure",
+                    error=str(e),
                 )
 
             raise
@@ -482,6 +565,12 @@ class HorizonOrchestrator:
             if self.config.sources.google_news and self.config.sources.google_news.enabled:
                 gn_scraper = GoogleNewsScraper(self.config.sources.google_news, client)
                 tasks.append(self._fetch_with_progress("Google News", gn_scraper, since))
+
+            # Chinese public-API sources (V2EX, Juejin, CLS, 36Kr)
+            chinese_cfg = getattr(self.config.sources, "chinese", None)
+            if chinese_cfg and chinese_cfg.enabled:
+                cn_scraper = ChineseSourceScraper(chinese_cfg, client)
+                tasks.append(self._fetch_with_progress("Chinese Sources", cn_scraper, since))
 
             # Fetch all concurrently
             outcomes = await asyncio.gather(*tasks)

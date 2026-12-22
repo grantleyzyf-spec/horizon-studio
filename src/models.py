@@ -22,6 +22,7 @@ class SourceType(str, Enum):
     OSSINSIGHT = "ossinsight"
     GDELT = "gdelt"
     GOOGLE_NEWS = "google_news"
+    CHINESE = "chinese"
 
 
 class SourceDefinition(NamedTuple):
@@ -42,6 +43,7 @@ SOURCE_REGISTRY = {
     SourceType.OPENBB.value: SourceDefinition("openbb", item_fields=("watchlists",)),
     SourceType.GDELT.value: SourceDefinition("gdelt"),
     SourceType.GOOGLE_NEWS.value: SourceDefinition("google_news"),
+    SourceType.CHINESE.value: SourceDefinition("chinese", item_fields=("providers",)),
 }
 
 # Source types that no longer have a working scraper and are excluded from
@@ -530,6 +532,31 @@ class GoogleNewsConfig(BaseModel):
     profile: ProfileRoute = None
 
 
+class ChineseProviderConfig(BaseModel):
+    """Configuration for a single Chinese public-API source provider."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    name: Literal["v2ex", "juejin", "cls", "kr36"]
+    enabled: bool = True
+    limit: int = Field(default=20, ge=1, le=100)
+    category: Optional[str] = None
+    profile: ProfileRoute = None
+    endpoint: Optional[str] = None
+    extra: Dict[str, Any] = Field(default_factory=dict)
+
+
+class ChineseSourcesConfig(BaseModel):
+    """Bundled Chinese information sources with pluggable provider handlers."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: bool = False
+    providers: List[ChineseProviderConfig] = Field(default_factory=list)
+    category: Optional[str] = None
+    profile: ProfileRoute = None
+
+
 class SourcesConfig(BaseModel):
     """All sources configuration."""
 
@@ -543,6 +570,7 @@ class SourcesConfig(BaseModel):
     ossinsight: OSSInsightConfig = Field(default_factory=OSSInsightConfig)
     gdelt: Optional[GDELTConfig] = None
     google_news: Optional[GoogleNewsConfig] = None
+    chinese: Optional[ChineseSourcesConfig] = None
 
 
 class WebhookConfig(BaseModel):
@@ -669,6 +697,54 @@ class DigestConfig(BaseModel):
         return value
 
 
+class NotificationChannelConfig(BaseModel):
+    """Configuration for one push channel in MultiChannelNotifier."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    name: str = Field(min_length=1)
+    type: Literal[
+        "wecom",
+        "feishu",
+        "dingtalk",
+        "telegram",
+        "bark",
+        "pushplus",
+        "serverchan",
+        "custom",
+    ]
+    enabled: bool = True
+    url_env: Optional[str] = None
+    token_env: Optional[str] = None
+    secret_env: Optional[str] = None
+    chat_id_env: Optional[str] = None
+    endpoint: Optional[str] = None
+    headers: Dict[str, str] = Field(default_factory=dict)
+    max_chars: int = Field(default=3800, ge=200, le=32000)
+    languages: Optional[List[str]] = None
+    notify_on_failure: bool = True
+
+
+class NotificationsConfig(BaseModel):
+    """Multi-channel notification hub configuration."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: bool = False
+    channels: List[NotificationChannelConfig] = Field(default_factory=list)
+
+
+class WebExportConfig(BaseModel):
+    """Static JSON export configuration for the zero-server web admin."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: bool = True
+    output_dir: str = "docs/api"
+    max_runs: int = Field(default=30, ge=1, le=365)
+    include_markdown: bool = True
+
+
 class Config(BaseModel):
     """Main configuration model."""
 
@@ -684,3 +760,5 @@ class Config(BaseModel):
     email: Optional[EmailConfig] = None
     webhook: Optional[WebhookConfig] = None
     wechat: Optional[WeChatConfig] = None
+    notifications: Optional[NotificationsConfig] = None
+    web_export: WebExportConfig = Field(default_factory=WebExportConfig)

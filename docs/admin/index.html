@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horizon Studio — AI 情报雷达控制台</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <h1>Horizon Studio</h1>
+        <p class="subtitle">零服务器 AI 情报雷达 · GitHub Actions + Pages 控制台</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="reader" role="tab">情报阅读台</button>
+      <button class="tab" data-tab="runs" role="tab">运行与健康看板</button>
+      <button class="tab" data-tab="config" role="tab">源与推送配置</button>
+      <button class="tab" data-tab="profiles" role="tab">Profile 与触发器</button>
+    </nav>
+    <div class="topbar-actions">
+      <span id="gh-status-pill" class="pill pill-muted">未连接 GitHub</span>
+      <button id="btn-open-gh" class="btn btn-primary btn-sm">连接 GitHub</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Tab 1: 情报阅读台 -->
+    <section id="tab-reader" class="panel active">
+      <div class="toolbar card">
+        <div class="field">
+          <label for="select-date">期次日期</label>
+          <select id="select-date"></select>
+        </div>
+        <div class="field">
+          <label for="select-lang">语言</label>
+          <select id="select-lang"></select>
+        </div>
+        <div class="field">
+          <label for="select-profile">Profile</label>
+          <select id="select-profile">
+            <option value="all">全部 Profile</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="input-min-score">最低评分: <strong id="min-score-label">0</strong></label>
+          <input id="input-min-score" type="range" min="0" max="10" step="0.5" value="0" />
+        </div>
+        <div class="field field-grow">
+          <label for="input-search">关键词检索</label>
+          <input id="input-search" type="search" placeholder="搜索标题、标签、来源或正文..." />
+        </div>
+        <div class="field field-actions">
+          <button id="btn-copy-md" class="btn btn-secondary">复制 Markdown</button>
+        </div>
+      </div>
+
+      <div id="digest-stats" class="stats-row"></div>
+      <div id="digest-list" class="digest-grid"></div>
+    </section>
+
+    <!-- Tab 2: 运行与健康看板 -->
+    <section id="tab-runs" class="panel">
+      <div id="runs-summary" class="stats-row"></div>
+      <div class="card">
+        <div class="card-header">
+          <h2>最近运行记录（最多 30 次）</h2>
+          <button id="btn-reload-runs" class="btn btn-secondary btn-sm">刷新数据</button>
+        </div>
+        <div id="runs-table-wrap" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- Tab 3: 源与推送配置 -->
+    <section id="tab-config" class="panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>配置文件管理（直连 GitHub 仓库）</h2>
+            <p class="muted">密钥一律仅填写环境变量名（写入 GitHub Repository Secrets），严禁在配置文件填明文 Token。</p>
+          </div>
+          <div class="btn-group">
+            <button id="btn-load-config" class="btn btn-secondary">从 GitHub 拉取</button>
+            <button id="btn-toggle-raw" class="btn btn-secondary">切换 JSON 源码</button>
+            <button id="btn-save-config" class="btn btn-primary">提交到 GitHub</button>
+          </div>
+        </div>
+
+        <div id="config-visual-editor" class="editor-sections">
+          <div class="subcard">
+            <h3>1. AI 模型与容错链</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="cfg-ai-provider">主 Provider</label>
+                <select id="cfg-ai-provider">
+                  <option value="deepseek">deepseek</option>
+                  <option value="gemini">gemini</option>
+                  <option value="openai">openai</option>
+                  <option value="anthropic">anthropic</option>
+                  <option value="ali">ali (DashScope)</option>
+                  <option value="doubao">doubao</option>
+                  <option value="minimax">minimax</option>
+                  <option value="ollama">ollama</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cfg-ai-model">模型名称</label>
+                <input id="cfg-ai-model" type="text" placeholder="如 deepseek-chat / gemini-2.5-flash" />
+              </div>
+              <div class="field">
+                <label for="cfg-ai-key-env">API Key 环境变量名</label>
+                <input id="cfg-ai-key-env" type="text" placeholder="如 DEEPSEEK_API_KEY" />
+              </div>
+              <div class="field">
+                <label for="cfg-ai-chain">容错链 provider_chain（逗号分隔）</label>
+                <input id="cfg-ai-chain" type="text" placeholder="如 deepseek,gemini" />
+              </div>
+              <div class="field">
+                <label for="cfg-ai-langs">输出语言（逗号分隔）</label>
+                <input id="cfg-ai-langs" type="text" placeholder="zh 或 zh,en" />
+              </div>
+              <div class="field">
+                <label for="cfg-ai-concurrency">分析并发数</label>
+                <input id="cfg-ai-concurrency" type="number" min="1" max="16" value="4" />
+              </div>
+            </div>
+          </div>
+
+          <div class="subcard">
+            <div class="subcard-head">
+              <h3>2. 中文公开 API 数据源</h3>
+              <label class="switch-label">
+                <input id="cfg-cn-enabled" type="checkbox" /> 启用中文源模块
+              </label>
+            </div>
+            <div id="cfg-cn-list" class="item-rows"></div>
+          </div>
+
+          <div class="subcard">
+            <div class="subcard-head">
+              <h3>3. RSS 订阅源</h3>
+              <button id="btn-add-rss" class="btn btn-secondary btn-sm">+ 新增 RSS</button>
+            </div>
+            <div id="cfg-rss-list" class="item-rows"></div>
+          </div>
+
+          <div class="subcard">
+            <div class="subcard-head">
+              <h3>4. 多通道推送中心（企微 / 飞书 / 钉钉 / TG / Bark / PushPlus / Server酱）</h3>
+              <div class="btn-group">
+                <label class="switch-label">
+                  <input id="cfg-notif-enabled" type="checkbox" /> 启用多通道推送
+                </label>
+                <button id="btn-add-channel" class="btn btn-secondary btn-sm">+ 新增推送通道</button>
+              </div>
+            </div>
+            <div id="cfg-channel-list" class="item-rows"></div>
+          </div>
+        </div>
+
+        <div id="config-raw-editor" class="hidden">
+          <textarea id="cfg-raw-json" class="code-area" spellcheck="false"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Profile 与一键触发 -->
+    <section id="tab-profiles" class="panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h2>一键触发 GitHub Actions</h2>
+            <button id="btn-refresh-actions" class="btn btn-secondary btn-sm">刷新状态</button>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="dispatch-workflow">Workflow 文件名</label>
+              <input id="dispatch-workflow" type="text" value="daily-summary.yml" />
+            </div>
+            <div class="field">
+              <label for="dispatch-hours">回溯小时数 (--hours)</label>
+              <input id="dispatch-hours" type="number" min="1" max="168" value="24" />
+            </div>
+          </div>
+          <div class="mt-12">
+            <button id="btn-dispatch" class="btn btn-primary">立即触发运行</button>
+          </div>
+          <div id="actions-runs-list" class="actions-list mt-16"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Profile 提示词在线编辑</h2>
+            <div class="btn-group">
+              <button id="btn-load-profile" class="btn btn-secondary btn-sm">读取文件</button>
+              <button id="btn-save-profile" class="btn btn-primary btn-sm">保存并提交</button>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="profile-select-id">Profile 目录</label>
+              <select id="profile-select-id">
+                <option value="cn-tech">cn-tech（中文科技与AI情报）</option>
+                <option value="tech-news">tech-news</option>
+                <option value="tech-blog">tech-blog</option>
+                <option value="finance-news">finance-news</option>
+                <option value="ai-creator">ai-creator</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="profile-select-file">文件名</label>
+              <select id="profile-select-file">
+                <option value="analysis.md">analysis.md（评分规则）</option>
+                <option value="enrichment.md">enrichment.md（写作模板）</option>
+                <option value="match.md">match.md（路由规则）</option>
+                <option value="profile.json">profile.json（区块与工具）</option>
+              </select>
+            </div>
+          </div>
+          <textarea id="profile-editor" class="code-area mt-12" placeholder="点击“读取文件”从 GitHub 加载当前 Profile 内容..." spellcheck="false"></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- GitHub Connection Modal -->
+  <div id="gh-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gh-modal-title">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="card-header">
+        <h2 id="gh-modal-title">连接你的 GitHub 仓库</h2>
+        <button id="btn-close-gh" class="btn btn-secondary btn-sm">关闭</button>
+      </div>
+      <p class="muted">
+        使用 Fine-grained Personal Access Token（仅授予目标仓库 <code>Contents: Read &amp; Write</code> 与 <code>Actions: Read &amp; Write</code>）。Token 仅保存在当前浏览器 <code>localStorage</code>，直接请求 GitHub 官方 API。
+      </p>
+      <div class="form-stack mt-12">
+        <div class="field">
+          <label for="gh-repo">仓库（owner/repo）</label>
+          <input id="gh-repo" type="text" placeholder="yourname/horizon-studio" />
+        </div>
+        <div class="field">
+          <label for="gh-branch">分支名</label>
+          <input id="gh-branch" type="text" value="main" />
+        </div>
+        <div class="field">
+          <label for="gh-config-path">配置文件路径</label>
+          <input id="gh-config-path" type="text" value="data/config.github.json" />
+        </div>
+        <div class="field">
+          <label for="gh-token">GitHub PAT</label>
+          <input id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off" />
+        </div>
+      </div>
+      <div class="modal-footer mt-16">
+        <button id="btn-clear-gh" class="btn btn-danger">清除本机凭据</button>
+        <button id="btn-save-gh" class="btn btn-primary">保存并验证连接</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

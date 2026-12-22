@@ -1,0 +1,29 @@
+{
+  "updated_at": "2026-12-22T00:00:00+00:00",
+  "runs": [
+    {
+      "date": "2026-12-22",
+      "generated_at": "2026-12-22T00:00:00+00:00",
+      "status": "success",
+      "languages": ["zh"],
+      "total_fetched": 42,
+      "selected_count": 2,
+      "fetch_report": {
+        "status": "success",
+        "sources": [
+          {"source": "Chinese Sources", "status": "success", "item_count": 28},
+          {"source": "RSS Feeds", "status": "success", "item_count": 14}
+        ]
+      },
+      "token_usage": {
+        "total_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "per_provider": {}
+      },
+      "notifications": [
+        {"name": "企业微信群", "channel_type": "wecom", "status": "skipped", "detail": "Sample preview"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+name: Daily Horizon Summary
+
+on:
+  schedule:
+    # 23:30 UTC = 07:30 Asia/Shanghai
+    - cron: '30 23 * * *'
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: 'Lookback window in hours'
+        required: false
+        default: '24'
+        type: string
+
+jobs:
+  daily-summary:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: horizon-daily-summary
+      cancel-in-progress: false
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Restore historical docs/api and summaries from gh-pages (if present)
+        continue-on-error: true
+        run: |
+          git fetch origin gh-pages --depth=1 || exit 0
+          mkdir -p /tmp/gh-pages-prev docs/api docs/_posts data/summaries
+          git archive origin/gh-pages | tar -x -C /tmp/gh-pages-prev || exit 0
+          if [ -d /tmp/gh-pages-prev/api ]; then
+            cp -rn /tmp/gh-pages-prev/api/* docs/api/ 2>/dev/null || true
+          fi
+          if [ -d /tmp/gh-pages-prev/_posts ]; then
+            cp -rn /tmp/gh-pages-prev/_posts/* docs/_posts/ 2>/dev/null || true
+          fi
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.26"
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Run Horizon pipeline
+        env:
+          # LLM Provider API Keys (configure needed ones in Repository Secrets)
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+          DOUBAO_API_KEY: ${{ secrets.DOUBAO_API_KEY }}
+          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+          # Multi-channel Push Secrets (missing ones are gracefully skipped)
+          WECOM_WEBHOOK_URL: ${{ secrets.WECOM_WEBHOOK_URL }}
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          DINGTALK_WEBHOOK_URL: ${{ secrets.DINGTALK_WEBHOOK_URL }}
+          DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          BARK_URL: ${{ secrets.BARK_URL }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
+          CUSTOM_WEBHOOK_URL: ${{ secrets.CUSTOM_WEBHOOK_URL }}
+          HORIZON_WEBHOOK_URL: ${{ secrets.HORIZON_WEBHOOK_URL }}
+          # Optional custom proxy / private feed endpoints
+          CN_PROXY_BASE: ${{ secrets.CN_PROXY_BASE }}
+        run: |
+          HOURS="${{ inputs.hours || '24' }}"
+          uv run horizon --config data/config.github.json --hours "$HOURS" -l INFO
+
+      - name: Set date label
+        run: echo "DATE=$(date -u +'%Y-%m-%d')" >> "$GITHUB_ENV"
+
+      - name: Deploy docs + Web Admin + JSON API to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./docs
+          keep_files: true
+          commit_message: "chore(digest): publish ${{ env.DATE }} briefing and web API"
+          publish_branch: gh-pages
+          enable_jekyll: true
