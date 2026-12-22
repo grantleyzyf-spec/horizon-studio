@@ -1,24 +1,17 @@
 {
-  "updated_at": "2026-12-22T08:05:17.682605+00:00",
+  "updated_at": "2026-12-22T08:53:29.199542+00:00",
   "count": 1,
   "digests": [
     {
       "date": "2026-12-22",
-      "generated_at": "2026-12-22T08:05:17.682605+00:00",
+      "generated_at": "2026-12-22T08:53:29.199542+00:00",
       "languages": [
         "zh"
       ],
-      "total_fetched": 35,
-      "selected_count": 20,
-      "profiles": [
-        "cn-tech",
-        "tech-news"
-      ],
-      "top_titles": [
-        "Claude won't finish an XSS audit on my own website without \"Defense Access\"",
-        "Anthropic and Opus 5.6 safeguards block researching your own family tree",
-        "Kimi K3.2 Flash"
-      ],
+      "total_fetched": 37,
+      "selected_count": 0,
+      "profiles": [],
+      "top_titles": [],
       "path": "digests/2026-12-22.json"
     }
   ]
