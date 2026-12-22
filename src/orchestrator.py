@@ -29,6 +29,7 @@ from .services.notifier_hub import MultiChannelNotifier
 from .services.web_export import WebApiExporter
 from .scrapers.base import BaseScraper
 from .scrapers.chinese import ChineseSourceScraper
+from .scrapers.real200 import Real200BenchmarkScraper
 from .scrapers.github import GitHubScraper
 from .scrapers.hackernews import HackerNewsScraper
 from .scrapers.rss import RSSScraper
@@ -47,6 +48,7 @@ from .ai.enricher import ContentEnricher, EnrichmentBatchResult
 from .ai.tokens import get_usage_snapshot
 from .processing import ProfileRegistry, deduplication, filtering
 from .processing.filtering import BalancedDigestResult
+from .processing.real200_filter import Real200GuardReport, filter_items_with_real200
 from .processing.tools import ToolRegistry
 
 
@@ -216,6 +218,7 @@ class HorizonOrchestrator:
             else None
         )
         self.last_fetch_report: Optional[FetchReport] = None
+        self.last_real200_guard_report: Optional[Real200GuardReport] = None
 
     @cached_property
     def ai_client(self) -> AIClient:
@@ -273,6 +276,23 @@ class HorizonOrchestrator:
                     f"{len(all_items) - len(merged_items)} cross-source duplicates "
                     f"→ {len(merged_items)} unique items\n"
                 )
+
+            # 3.5 Verify link truth with real200 guard (drop soft-404 / dead links / empty SPA shells)
+            guard_cfg = getattr(self.config, "real200_guard", None)
+            if guard_cfg and guard_cfg.enabled:
+                merged_items, guard_report = await filter_items_with_real200(
+                    merged_items, guard_cfg
+                )
+                self.last_real200_guard_report = guard_report
+                self.console.print(
+                    f"{self.icons['detail']} real200 link guard: checked {guard_report.checked}, "
+                    f"passed {guard_report.passed}, dropped {guard_report.dropped}\n"
+                )
+                if not merged_items:
+                    self.console.print(
+                        "[yellow]All candidate items were rejected by real200 link guard. Exiting.[/yellow]"
+                    )
+                    return
 
             ai_enabled = (not no_ai) and getattr(self.config.ai, "enabled", True)
             if ai_enabled:
@@ -436,6 +456,11 @@ class HorizonOrchestrator:
                     token_usage=token_usage_dict,
                     notifications=notification_results,
                     source_label_fn=self._sub_source_label,
+                    real200_guard=(
+                        self.last_real200_guard_report.to_dict()
+                        if getattr(self, "last_real200_guard_report", None)
+                        else None
+                    ),
                     status="success",
                 )
                 if exported:
@@ -591,6 +616,12 @@ class HorizonOrchestrator:
             if chinese_cfg and chinese_cfg.enabled:
                 cn_scraper = ChineseSourceScraper(chinese_cfg, client)
                 tasks.append(self._fetch_with_progress("Chinese Sources", cn_scraper, since))
+
+            # real200 Truth Index anomalies & score diffs
+            real200_cfg = getattr(self.config.sources, "real200", None)
+            if real200_cfg and real200_cfg.enabled:
+                r200_scraper = Real200BenchmarkScraper(real200_cfg, client)
+                tasks.append(self._fetch_with_progress("real200 Truth Index", r200_scraper, since))
 
             # Fetch all concurrently
             outcomes = await asyncio.gather(*tasks)

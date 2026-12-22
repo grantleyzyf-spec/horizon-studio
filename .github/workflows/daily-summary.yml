@@ -126,3 +126,17 @@ jobs:
           commit_message: "chore(digest): publish ${{ env.DATE }} briefing and web API"
           publish_branch: gh-pages
           enable_jekyll: true
+
+      - name: Post-deploy live site truth audit via real200
+        id: real200_audit
+        continue-on-error: true
+        uses: grantleyzyf-spec/real200@main
+        with:
+          url: "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/"
+          fail-under: "70"
+          public-only: "true"
+
+      - name: Print real200 audit summary
+        if: always()
+        run: |
+          echo "real200 score=${{ steps.real200_audit.outputs.score }} grade=${{ steps.real200_audit.outputs.grade }} ghost_leaks=${{ steps.real200_audit.outputs.ghost-leaks }} p0=${{ steps.real200_audit.outputs.p0 }}"

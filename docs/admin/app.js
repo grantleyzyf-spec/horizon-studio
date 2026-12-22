@@ -5,6 +5,7 @@ const state = {
   index: null,
   currentDigest: null,
   runs: null,
+  real200: null,
   gh: loadGhSettings(),
   configObj: null,
   configSha: null,
@@ -79,8 +80,8 @@ function base64ToUtf8(b64) {
   return new TextDecoder().decode(bytes);
 }
 
-async function ghRequest(path, options = {}) {
-  const { repo, token } = state.gh;
+async function ghRequestRepo(repo, path, options = {}) {
+  const { token } = state.gh;
   if (!repo || !token) {
     throw new Error("请先点击右上角“连接 GitHub”配置仓库与 PAT");
   }
@@ -100,6 +101,10 @@ async function ghRequest(path, options = {}) {
     throw new Error(data.message || `GitHub API 错误 (HTTP ${resp.status})`);
   }
   return data;
+}
+
+async function ghRequest(path, options = {}) {
+  return ghRequestRepo(state.gh.repo, path, options);
 }
 
 function renderGhPill() {
@@ -321,11 +326,16 @@ async function loadRuns() {
         const cls = n.status === "success" ? "pill-ok" : n.status === "skipped" ? "pill-muted" : "pill-err";
         return el("span", { class: `pill ${cls}`, text: `${n.name}(${n.status})` });
       });
+      const guard = run.real200_guard;
+      const guardText = guard?.enabled
+        ? `检${guard.checked} / 拦${guard.dropped}`
+        : "-";
       tbody.append(
         el("tr", {}, [
           el("td", { text: run.date || "-" }),
           el("td", {}, [el("span", { class: `pill ${statusCls}`, text: run.status })]),
           el("td", { text: `${run.selected_count ?? 0} / ${run.total_fetched ?? 0}` }),
+          el("td", { text: guardText }),
           el("td", { text: (run.token_usage?.total_tokens || 0).toLocaleString() }),
           el("td", {}, [el("div", { class: "btn-group" }, sources.length ? sources : [el("span", { class: "muted", text: "-" })])]),
           el("td", {}, [el("div", { class: "btn-group" }, notifs.length ? notifs : [el("span", { class: "muted", text: "-" })])]),
@@ -340,6 +350,7 @@ async function loadRuns() {
             el("th", { text: "日期" }),
             el("th", { text: "状态" }),
             el("th", { text: "入选/抓取" }),
+            el("th", { text: "real200 门禁" }),
             el("th", { text: "Tokens" }),
             el("th", { text: "各源抓取" }),
             el("th", { text: "多通道推送" }),
@@ -351,6 +362,195 @@ async function loadRuns() {
   } catch (err) {
     wrap.innerHTML = "";
     wrap.append(el("div", { class: "empty-state", text: `加载运行日志失败：${err.message}` }));
+  }
+}
+
+// ---------------- Tab 2.5: real200 Site Health Monitor ----------------
+
+async function loadReal200Data() {
+  const repo = (document.getElementById("r200-repo").value || "grantleyzyf-spec/real200").trim();
+  const wrap = document.getElementById("r200-table-wrap");
+  try {
+    const resp = await fetch(`https://raw.githubusercontent.com/${repo}/main/benchmarks/latest.json`, {
+      cache: "no-store",
+    });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    state.real200 = await resp.json();
+
+    const catSel = document.getElementById("r200-category");
+    const prevCat = catSel.value || "all";
+    catSel.innerHTML = "";
+    catSel.append(el("option", { value: "all", text: "全部分类" }));
+    for (const c of state.real200.categories || []) {
+      catSel.append(el("option", { value: c.name, text: `${c.name} (${c.count})` }));
+    }
+    catSel.value = prevCat;
+
+    renderReal200();
+  } catch (err) {
+    wrap.innerHTML = "";
+    wrap.append(el("div", { class: "empty-state", text: `拉取 real200 实测数据失败：${err.message}` }));
+  }
+}
+
+function renderReal200() {
+  const data = state.real200;
+  if (!data) return;
+  const sum = data.summary || {};
+  document.getElementById("r200-updated").textContent = data.generated_at
+    ? `审计时间：${new Date(data.generated_at).toLocaleString()}`
+    : "";
+
+  const statsEl = document.getElementById("r200-stats");
+  statsEl.innerHTML = "";
+  for (const [label, val] of [
+    ["监测站点数", String(data.count ?? (data.sites || []).length)],
+    ["全网平均分", `${sum.avg_score ?? "-"} / 100`],
+    ["Clean A 站点", `${sum.clean_a_count ?? "-"} 站`],
+    ["满分 100 站点", `${sum.perfect_100_count ?? "-"} 站`],
+    ["Ghost-200 漏油站", `${sum.ghost_leak_sites ?? 0} 站 (${sum.total_ghost_leaks ?? 0} 处)`],
+  ]) {
+    statsEl.append(
+      el("div", { class: "stat-box" }, [
+        el("div", { class: "stat-label", text: label }),
+        el("div", { class: "stat-value", text: val }),
+      ])
+    );
+  }
+
+  const cat = document.getElementById("r200-category").value || "all";
+  const query = (document.getElementById("r200-search").value || "").trim().toLowerCase();
+  const onlyIssues = document.getElementById("r200-only-issues").checked;
+
+  const sites = (data.sites || [])
+    .filter((s) => {
+      if (cat !== "all" && s.category !== cat) return false;
+      if (onlyIssues && (s.score ?? 100) >= 85 && !(s.ghost_200_leaks > 0) && !(s.p0 > 0)) {
+        return false;
+      }
+      if (query) {
+        const hay = [
+          s.name,
+          s.host,
+          s.input_url,
+          s.category,
+          (s.findings || []).map((f) => `${f.code} ${f.message}`).join(" "),
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    })
+    .sort((a, b) => (a.score ?? 0) - (b.score ?? 0));
+
+  const wrap = document.getElementById("r200-table-wrap");
+  wrap.innerHTML = "";
+  if (!sites.length) {
+    wrap.append(el("div", { class: "empty-state", text: "没有符合条件的站点。" }));
+    return;
+  }
+
+  const tbody = el("tbody");
+  for (const s of sites) {
+    const score = s.score ?? 0;
+    const gradeCls = score >= 90 ? "pill-ok" : score >= 75 ? "pill-warn" : "pill-err";
+    const leakCls = (s.ghost_200_leaks || 0) > 0 ? "pill-err" : "pill-ok";
+    const botEntries = Object.entries(s.bot_access || {});
+    const allowedBots = botEntries.filter(([, v]) => String(v).toLowerCase() === "allowed").length;
+    const codes = (s.findings || []).slice(0, 3).map((f) => f.code).join(", ") || "ALL_CLEAR";
+    const reportUrl = `https://makeplum.com/real200/?url=${encodeURIComponent(s.input_url || s.final_url || "")}`;
+
+    tbody.append(
+      el("tr", {}, [
+        el("td", {}, [
+          el("a", {
+            href: safeHref(s.input_url || s.final_url),
+            target: "_blank",
+            rel: "noopener noreferrer",
+            text: s.name || s.host,
+          }),
+          el("div", { class: "muted", text: s.category || "" }),
+        ]),
+        el("td", {}, [el("span", { class: `pill ${gradeCls}`, text: `${s.grade || "-"} (${score})` })]),
+        el("td", { text: `${s.http_status ?? "-"} / ${s.ttfb_ms ?? "-"}ms` }),
+        el("td", {}, [el("span", { class: `pill ${leakCls}`, text: String(s.ghost_200_leaks ?? 0) })]),
+        el("td", { text: botEntries.length ? `${allowedBots}/${botEntries.length}` : "-" }),
+        el("td", { text: codes }),
+        el("td", {}, [
+          el("a", {
+            href: safeHref(reportUrl),
+            target: "_blank",
+            rel: "noopener noreferrer",
+            text: "完整报告 ↗",
+          }),
+        ]),
+      ])
+    );
+  }
+
+  wrap.append(
+    el("table", {}, [
+      el("thead", {}, [
+        el("tr", {}, [
+          el("th", { text: "站点" }),
+          el("th", { text: "评级/分数" }),
+          el("th", { text: "HTTP / TTFB" }),
+          el("th", { text: "Ghost-200" }),
+          el("th", { text: "AI 爬虫放行" }),
+          el("th", { text: "主要诊断码" }),
+          el("th", { text: "操作" }),
+        ]),
+      ]),
+      tbody,
+    ])
+  );
+}
+
+async function dispatchReal200Benchmark() {
+  try {
+    const repo = (document.getElementById("r200-repo").value || "grantleyzyf-spec/real200").trim();
+    await ghRequestRepo(repo, "/actions/workflows/daily-benchmark.yml/dispatches", {
+      method: "POST",
+      body: JSON.stringify({ ref: "main" }),
+    });
+    showToast(`已触发 ${repo} 的 daily-benchmark.yml 重测`);
+  } catch (err) {
+    showToast(`触发失败：${err.message}（确认 PAT 已授权该仓库 Actions 写权限）`, true);
+  }
+}
+
+async function addReal200Target() {
+  try {
+    const repo = (document.getElementById("r200-repo").value || "grantleyzyf-spec/real200").trim();
+    const name = document.getElementById("r200-add-name").value.trim();
+    const url = document.getElementById("r200-add-url").value.trim();
+    const category = document.getElementById("r200-add-cat").value;
+    if (!name || !url.startsWith("http")) {
+      return showToast("请填写站点名称和合法的 http(s):// URL", true);
+    }
+    const data = await ghRequestRepo(repo, "/contents/benchmarks/targets.json?ref=main");
+    const targets = JSON.parse(base64ToUtf8(data.content));
+    if (!Array.isArray(targets)) throw new Error("targets.json 格式不是数组");
+    const norm = url.replace(/\/+$/, "").toLowerCase();
+    if (targets.some((t) => String(t.url || "").replace(/\/+$/, "").toLowerCase() === norm)) {
+      return showToast("该 URL 已在 real200 监控列表中");
+    }
+    targets.push({ name, url, category });
+    await ghRequestRepo(repo, "/contents/benchmarks/targets.json", {
+      method: "PUT",
+      body: JSON.stringify({
+        message: `chore(benchmark): add ${name} via Horizon Studio admin`,
+        content: utf8ToBase64(JSON.stringify(targets, null, 2) + "\n"),
+        branch: "main",
+        sha: data.sha,
+      }),
+    });
+    document.getElementById("r200-add-name").value = "";
+    document.getElementById("r200-add-url").value = "";
+    showToast(`已将 ${name} 添加到 ${repo}/benchmarks/targets.json`);
+  } catch (err) {
+    showToast(`添加失败：${err.message}`, true);
   }
 }
 
@@ -396,6 +596,9 @@ function populateConfigForm(cfg) {
   const notif = cfg.notifications || { enabled: false, channels: [] };
   document.getElementById("cfg-notif-enabled").checked = Boolean(notif.enabled);
   renderChannelRows(notif.channels || []);
+
+  document.getElementById("cfg-r200-source-enabled").checked = Boolean(cfg.sources?.real200?.enabled);
+  document.getElementById("cfg-r200-guard-enabled").checked = Boolean(cfg.real200_guard?.enabled);
 }
 
 function renderChineseRows(providers) {
@@ -539,6 +742,30 @@ function collectConfigFromForm() {
     enabled: document.getElementById("cfg-notif-enabled").checked,
     channels,
   };
+  base.sources.real200 = {
+    ...(base.sources.real200 || {
+      benchmark_url: "https://raw.githubusercontent.com/grantleyzyf-spec/real200/main/benchmarks/latest.json",
+      include_diffs: true,
+      include_ghost_leaks: true,
+      max_score_alert: 80,
+      min_score_delta: 3,
+      max_items: 6,
+      category: "site-truth",
+      profile: "cn-tech",
+    }),
+    enabled: document.getElementById("cfg-r200-source-enabled").checked,
+  };
+  base.real200_guard = {
+    ...(base.real200_guard || {
+      min_words: 20,
+      drop_on_http_error: true,
+      drop_soft_404: true,
+      timeout_sec: 8.0,
+      concurrency: 6,
+      max_urls: 40,
+    }),
+    enabled: document.getElementById("cfg-r200-guard-enabled").checked,
+  };
   return base;
 }
 
@@ -676,6 +903,7 @@ function initTabs() {
       btn.classList.add("active");
       document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
       if (btn.dataset.tab === "profiles") refreshActionRuns();
+      if (btn.dataset.tab === "real200" && !state.real200) loadReal200Data();
     });
   }
 }
@@ -766,6 +994,12 @@ function bindEvents() {
   document.getElementById("btn-save-profile").addEventListener("click", saveProfileFile);
   document.getElementById("btn-dispatch").addEventListener("click", triggerWorkflow);
   document.getElementById("btn-refresh-actions").addEventListener("click", refreshActionRuns);
+  document.getElementById("btn-reload-r200").addEventListener("click", loadReal200Data);
+  document.getElementById("btn-dispatch-r200").addEventListener("click", dispatchReal200Benchmark);
+  document.getElementById("btn-r200-add-target").addEventListener("click", addReal200Target);
+  document.getElementById("r200-category").addEventListener("change", renderReal200);
+  document.getElementById("r200-search").addEventListener("input", renderReal200);
+  document.getElementById("r200-only-issues").addEventListener("change", renderReal200);
 }
 
 initTabs();

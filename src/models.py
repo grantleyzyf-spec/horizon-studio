@@ -23,6 +23,7 @@ class SourceType(str, Enum):
     GDELT = "gdelt"
     GOOGLE_NEWS = "google_news"
     CHINESE = "chinese"
+    REAL200 = "real200"
 
 
 class SourceDefinition(NamedTuple):
@@ -44,6 +45,7 @@ SOURCE_REGISTRY = {
     SourceType.GDELT.value: SourceDefinition("gdelt"),
     SourceType.GOOGLE_NEWS.value: SourceDefinition("google_news"),
     SourceType.CHINESE.value: SourceDefinition("chinese", item_fields=("providers",)),
+    SourceType.REAL200.value: SourceDefinition("real200"),
 }
 
 # Source types that no longer have a working scraper and are excluded from
@@ -558,6 +560,24 @@ class ChineseSourcesConfig(BaseModel):
     profile: ProfileRoute = None
 
 
+class Real200SourceConfig(BaseModel):
+    """Configuration for ingesting anomalies and score diffs from real200 Truth Index."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: bool = False
+    benchmark_url: str = (
+        "https://raw.githubusercontent.com/grantleyzyf-spec/real200/main/benchmarks/latest.json"
+    )
+    include_diffs: bool = True
+    include_ghost_leaks: bool = True
+    max_score_alert: int = Field(default=80, ge=0, le=100)
+    min_score_delta: int = Field(default=3, ge=1, le=100)
+    max_items: int = Field(default=10, ge=1, le=50)
+    category: Optional[str] = "site-truth"
+    profile: ProfileRoute = None
+
+
 class SourcesConfig(BaseModel):
     """All sources configuration."""
 
@@ -572,6 +592,7 @@ class SourcesConfig(BaseModel):
     gdelt: Optional[GDELTConfig] = None
     google_news: Optional[GoogleNewsConfig] = None
     chinese: Optional[ChineseSourcesConfig] = None
+    real200: Optional[Real200SourceConfig] = None
 
 
 class WebhookConfig(BaseModel):
@@ -746,6 +767,20 @@ class WebExportConfig(BaseModel):
     include_markdown: bool = True
 
 
+class Real200GuardConfig(BaseModel):
+    """Pre-analysis link truth verification guard inspired by real200."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: bool = False
+    min_words: int = Field(default=20, ge=0, le=1000)
+    drop_on_http_error: bool = True
+    drop_soft_404: bool = True
+    timeout_sec: float = Field(default=8.0, gt=0, le=60.0)
+    concurrency: int = Field(default=6, ge=1, le=32)
+    max_urls: int = Field(default=40, ge=1, le=200)
+
+
 class Config(BaseModel):
     """Main configuration model."""
 
@@ -763,3 +798,4 @@ class Config(BaseModel):
     wechat: Optional[WeChatConfig] = None
     notifications: Optional[NotificationsConfig] = None
     web_export: WebExportConfig = Field(default_factory=WebExportConfig)
+    real200_guard: Real200GuardConfig = Field(default_factory=Real200GuardConfig)

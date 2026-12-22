@@ -92,6 +92,7 @@ class WebApiExporter:
         token_usage: Optional[dict[str, Any]],
         notifications: List[dict[str, Any]],
         source_label_fn: Callable[[ContentItem], str],
+        real200_guard: Optional[dict[str, Any]] = None,
         status: str = "success",
         error: Optional[str] = None,
     ) -> dict[str, Path]:
@@ -197,6 +198,7 @@ class WebApiExporter:
             "fetch_report": fetch_report,
             "token_usage": token_usage,
             "notifications": notifications,
+            "real200_guard": real200_guard,
         }
         if error:
             run_record["error"] = error

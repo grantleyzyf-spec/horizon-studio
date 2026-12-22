@@ -48,6 +48,10 @@
       "finance": {
         "limit": 4,
         "categories": ["cn-finance", "finance"]
+      },
+      "site-truth": {
+        "limit": 4,
+        "categories": ["site-truth"]
       }
     },
     "default_group": "other",
@@ -96,6 +100,17 @@
       "min_score": 120,
       "category": "global-tech",
       "profile": "tech-news"
+    },
+    "real200": {
+      "enabled": true,
+      "benchmark_url": "https://raw.githubusercontent.com/grantleyzyf-spec/real200/main/benchmarks/latest.json",
+      "include_diffs": true,
+      "include_ghost_leaks": true,
+      "max_score_alert": 80,
+      "min_score_delta": 3,
+      "max_items": 6,
+      "category": "site-truth",
+      "profile": "cn-tech"
     },
     "rss": [
       {
@@ -170,5 +185,14 @@
     "output_dir": "docs/api",
     "max_runs": 30,
     "include_markdown": true
+  },
+  "real200_guard": {
+    "enabled": true,
+    "min_words": 20,
+    "drop_on_http_error": true,
+    "drop_soft_404": true,
+    "timeout_sec": 8.0,
+    "concurrency": 6,
+    "max_urls": 40
   }
 }
