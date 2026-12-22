@@ -93,7 +93,12 @@
 
         <div id="config-visual-editor" class="editor-sections">
           <div class="subcard">
-            <h3>1. AI 模型与容错链</h3>
+            <div class="subcard-head">
+              <h3>1. AI 模型与容错链</h3>
+              <label class="switch-label">
+                <input id="cfg-ai-enabled" type="checkbox" checked /> 启用 AI 分析（关闭即零 Key 纯聚合模式）
+              </label>
+            </div>
             <div class="form-grid">
               <div class="field">
                 <label for="cfg-ai-provider">主 Provider</label>
@@ -185,6 +190,15 @@
             <div class="field">
               <label for="dispatch-hours">回溯小时数 (--hours)</label>
               <input id="dispatch-hours" type="number" min="1" max="168" value="24" />
+            </div>
+            <div class="field">
+              <label for="dispatch-ai-mode">AI 运行模式</label>
+              <select id="dispatch-ai-mode">
+                <option value="auto">auto（有 Key 走 AI，无 Key 自动纯聚合）</option>
+                <option value="no-ai">no-ai（零 API Key 纯聚合）</option>
+                <option value="github-models">github-models（内置 GITHUB_TOKEN 免费模型）</option>
+                <option value="gemini-free">gemini-free（Google AI Studio 免费 Key）</option>
+              </select>
             </div>
           </div>
           <div class="mt-12">

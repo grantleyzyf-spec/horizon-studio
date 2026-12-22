@@ -53,6 +53,11 @@ def main():
 
     parser = argparse.ArgumentParser(description="Horizon - AI-Driven Information Aggregation System")
     parser.add_argument("--hours", type=_hours_argument, help="Force fetch from last N hours")
+    parser.add_argument(
+        "--no-ai",
+        action="store_true",
+        help="Run in pure aggregation mode without calling any LLM or requiring API keys",
+    )
     add_data_dir_arguments(parser)
     add_log_level_argument(parser)
     args = parser.parse_args()
@@ -109,7 +114,10 @@ def main():
             sys.exit(1)
 
         icons = get_icons(config.display.icon_style)
-        if config.ai.provider == AIProvider.OPENAI_CHATGPT:
+        if args.no_ai:
+            config.ai.enabled = False
+            console.print("[cyan]Running in --no-ai pure aggregation mode (no API key required).[/cyan]")
+        elif config.ai.provider == AIProvider.OPENAI_CHATGPT:
             from .ai.chatgpt_auth import MANAGE_USAGE_URL
             console.print(f"Using ChatGPT plan. Manage usage: {MANAGE_USAGE_URL}")
 

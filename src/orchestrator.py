@@ -12,7 +12,15 @@ import httpx
 from rich.console import Console
 
 from .console_icons import get_icons
-from .models import Config, ContentItem
+from .models import (
+    ClassificationResult,
+    Config,
+    ContentAnalysis,
+    ContentArtifact,
+    ContentBlock,
+    ContentItem,
+    ProcessingResult,
+)
 from .storage.manager import StorageManager, safe_output_path
 from .services.email import EmailManager
 from .services.webhook import WebhookNotifier
@@ -214,12 +222,13 @@ class HorizonOrchestrator:
         """Share one client and account selection across the run's AI stages."""
         return create_ai_client(self.config.ai)
 
-    async def run(self, force_hours: Optional[int] = None) -> None:
+    async def run(self, force_hours: Optional[int] = None, *, no_ai: bool = False) -> None:
         """Execute the complete workflow.
 
         Args:
             force_hours: Hours already returned by collection_hours(). This
                 method does not check the window again.
+            no_ai: Skip all LLM stages and run deterministic pure aggregation.
         """
         self.console.print(
             f"[bold cyan]{self.icons['start']} Horizon - Starting aggregation...[/bold cyan]\n"
@@ -265,33 +274,44 @@ class HorizonOrchestrator:
                     f"→ {len(merged_items)} unique items\n"
                 )
 
-            # 4. Analyze with AI
-            analyzed_items = await self.analyze_items(merged_items)
-            self.console.print(
-                f"{self.icons['ai']} Analyzed {len(analyzed_items)} items with AI\n"
-            )
+            ai_enabled = (not no_ai) and getattr(self.config.ai, "enabled", True)
+            if ai_enabled:
+                # 4. Analyze with AI
+                analyzed_items = await self.analyze_items(merged_items)
+                self.console.print(
+                    f"{self.icons['ai']} Analyzed {len(analyzed_items)} items with AI\n"
+                )
 
-            # 5. Filter, deduplicate, and balance the digest
-            filtering_result = await self.select_digest_items(
-                analyzed_items,
-            )
-            important_items = filtering_result.items
+                # 5. Filter, deduplicate, and balance the digest
+                filtering_result = await self.select_digest_items(
+                    analyzed_items,
+                )
+                important_items = filtering_result.items
 
-            # Show per-sub-source selection breakdown
-            selected_counts: Dict[str, int] = defaultdict(int)
-            for item in important_items:
-                key = f"{item.source_type.value}/{self._sub_source_label(item)}"
-                selected_counts[key] += 1
-            for source_key, count in sorted(selected_counts.items()):
-                self.console.print(f"      {self.icons['detail']} {source_key}: {count}")
-            self.console.print("")
+                # Show per-sub-source selection breakdown
+                selected_counts: Dict[str, int] = defaultdict(int)
+                for item in important_items:
+                    key = f"{item.source_type.value}/{self._sub_source_label(item)}"
+                    selected_counts[key] += 1
+                for source_key, count in sorted(selected_counts.items()):
+                    self.console.print(f"      {self.icons['detail']} {source_key}: {count}")
+                self.console.print("")
 
-            # 6. Search related stories + enrich with background knowledge (2nd AI pass)
-            enrichment_result = await self.enrich_items(important_items)
-            if enrichment_result.status == "failure":
-                raise RuntimeError(
-                    f"Enrichment failed for all {len(important_items)} selected items: "
-                    + ", ".join(enrichment_result.failed_ids)
+                # 6. Search related stories + enrich with background knowledge (2nd AI pass)
+                enrichment_result = await self.enrich_items(important_items)
+                if enrichment_result.status == "failure":
+                    raise RuntimeError(
+                        f"Enrichment failed for all {len(important_items)} selected items: "
+                        + ", ".join(enrichment_result.failed_ids)
+                    )
+            else:
+                self.console.print(
+                    f"{self.icons['ai']} Pure aggregation mode (--no-ai): "
+                    "ranking locally without LLM API calls...\n"
+                )
+                important_items = self._select_and_format_without_ai(merged_items)
+                self.console.print(
+                    f"   Selected {len(important_items)} items for digest\n"
                 )
 
             # 7. Generate and save daily summaries for each configured language
@@ -975,6 +995,95 @@ class HorizonOrchestrator:
             )
         self.console.print("")
         return result
+
+    def _select_and_format_without_ai(self, items: List[ContentItem]) -> List[ContentItem]:
+        """Rank, balance, and build localized artifacts deterministically without LLM calls."""
+        import math
+
+        now = datetime.now(timezone.utc)
+        scored: List[ContentItem] = []
+        for item in items:
+            if isinstance(item.profile, str) and item.profile in self.profiles.ids:
+                profile_id = item.profile
+            elif isinstance(item.profile, list):
+                profile_id = next(
+                    (p for p in item.profile if p in self.profiles.ids),
+                    self.profiles.default_profile,
+                )
+            else:
+                profile_id = self.profiles.default_profile
+
+            meta = item.metadata
+            engagement = (
+                float(meta.get("score") or 0)
+                + float(meta.get("descendants") or 0) * 1.5
+                + float(meta.get("favorite_count") or 0) * 0.5
+                + float(meta.get("view_count") or 0) * 0.01
+            )
+            age_hours = max(
+                0.0,
+                (now - item.published_at.astimezone(timezone.utc)).total_seconds() / 3600.0,
+            )
+            recency_bonus = max(0.0, 1.5 - (age_hours / 24.0))
+            engagement_bonus = min(3.0, math.log1p(max(0.0, engagement)) * 0.55)
+            heuristic_score = round(min(9.5, 5.0 + recency_bonus + engagement_bonus), 1)
+
+            raw_excerpt = (item.content or "").strip()
+            if raw_excerpt:
+                excerpt = raw_excerpt[:360].rstrip()
+                if len(raw_excerpt) > 360:
+                    excerpt += "..."
+            else:
+                excerpt = item.title
+
+            tags = [
+                t
+                for t in [
+                    meta.get("source_name"),
+                    meta.get("category"),
+                    meta.get("node"),
+                ]
+                if isinstance(t, str) and t.strip()
+            ][:4]
+
+            artifacts: Dict[str, ContentArtifact] = {}
+            for lang in self.config.ai.languages:
+                block_title = "原文摘录" if lang.lower().startswith("zh") else "Excerpt"
+                artifacts[lang] = ContentArtifact(
+                    language=lang,
+                    title=item.title,
+                    blocks=[
+                        ContentBlock(
+                            id="summary",
+                            title=block_title,
+                            content=excerpt,
+                            primary=True,
+                        )
+                    ],
+                )
+
+            item.processing = ProcessingResult(
+                classification=ClassificationResult(
+                    profile=profile_id,
+                    method="source_override",
+                    confidence=1.0,
+                    reason="Pure aggregation mode (--no-ai)",
+                ),
+                analysis=ContentAnalysis(
+                    score=heuristic_score,
+                    reason="Local engagement and recency ranking (--no-ai)",
+                    summary=excerpt,
+                    tags=tags,
+                ),
+                artifacts=artifacts,
+            )
+            scored.append(item)
+
+        balanced = filtering.apply_balanced_digest(scored, self.config.digest)
+        selected = balanced.items
+        if not balanced.enabled:
+            selected = sorted(selected, key=filtering.score_of, reverse=True)[:30]
+        return selected
 
     async def analyze_items(self, items: List[ContentItem]) -> List[ContentItem]:
         """Analyze content items with AI.

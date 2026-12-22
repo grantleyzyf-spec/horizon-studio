@@ -228,6 +228,7 @@ AI_PROVIDER_DEFAULTS = {
 class AIConfig(BaseModel):
     """AI client configuration."""
 
+    enabled: bool = True
     provider: AIProvider
     provider_chain: Optional[str] = None
     model: str

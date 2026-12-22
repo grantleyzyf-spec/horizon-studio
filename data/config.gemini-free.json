@@ -1,0 +1,149 @@
+{
+  "ai": {
+    "enabled": true,
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "api_key_env": "GOOGLE_API_KEY",
+    "languages": ["zh"],
+    "temperature": 0.3,
+    "max_tokens": 4096,
+    "throttle_sec": 4.0,
+    "analysis_concurrency": 1,
+    "enrichment_concurrency": 1
+  },
+  "processing": {
+    "profiles_dir": "profiles",
+    "default_profile": "cn-tech",
+    "profile_settings": {
+      "cn-tech": {
+        "threshold": 7.0,
+        "topic_dedup": true
+      },
+      "tech-news": {
+        "threshold": 7.0,
+        "topic_dedup": true
+      },
+      "tech-blog": {
+        "threshold": 6.5,
+        "topic_dedup": false
+      },
+      "finance-news": {
+        "threshold": 7.0,
+        "topic_dedup": true
+      }
+    }
+  },
+  "digest": {
+    "max_items": 15,
+    "group_by": "category",
+    "category_groups": {
+      "cn-tech": {
+        "limit": 8,
+        "categories": ["cn-tech", "ai-tools"]
+      },
+      "global-tech": {
+        "limit": 7,
+        "categories": ["global-tech", "software-engineering"]
+      }
+    },
+    "default_group": "other",
+    "default_group_limit": 3
+  },
+  "sources": {
+    "chinese": {
+      "enabled": true,
+      "providers": [
+        {
+          "name": "v2ex",
+          "enabled": true,
+          "limit": 15,
+          "category": "cn-tech",
+          "profile": "cn-tech",
+          "extra": {
+            "feed": "hot"
+          }
+        },
+        {
+          "name": "juejin",
+          "enabled": true,
+          "limit": 15,
+          "category": "cn-tech",
+          "profile": "cn-tech"
+        },
+        {
+          "name": "kr36",
+          "enabled": true,
+          "limit": 15,
+          "category": "cn-tech",
+          "profile": "cn-tech"
+        }
+      ]
+    },
+    "hackernews": {
+      "enabled": true,
+      "fetch_top_stories": 15,
+      "min_score": 150,
+      "category": "global-tech",
+      "profile": "tech-news"
+    },
+    "rss": [
+      {
+        "name": "少数派",
+        "url": "https://sspai.com/feed",
+        "enabled": true,
+        "category": "cn-tech",
+        "profile": "cn-tech",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "阮一峰的网络日志",
+        "url": "https://www.ruanyifeng.com/blog/atom.xml",
+        "enabled": true,
+        "category": "cn-tech",
+        "profile": "tech-blog",
+        "content_extractor": "trafilatura"
+      }
+    ]
+  },
+  "notifications": {
+    "enabled": true,
+    "channels": [
+      {
+        "name": "企业微信群",
+        "type": "wecom",
+        "enabled": true,
+        "url_env": "WECOM_WEBHOOK_URL",
+        "max_chars": 3800
+      },
+      {
+        "name": "飞书群",
+        "type": "feishu",
+        "enabled": true,
+        "url_env": "FEISHU_WEBHOOK_URL",
+        "max_chars": 3800
+      },
+      {
+        "name": "钉钉群",
+        "type": "dingtalk",
+        "enabled": true,
+        "url_env": "DINGTALK_WEBHOOK_URL",
+        "secret_env": "DINGTALK_SECRET",
+        "max_chars": 3800
+      },
+      {
+        "name": "Telegram",
+        "type": "telegram",
+        "enabled": true,
+        "token_env": "TELEGRAM_BOT_TOKEN",
+        "chat_id_env": "TELEGRAM_CHAT_ID",
+        "max_chars": 3800
+      }
+    ]
+  },
+  "web_export": {
+    "enabled": true,
+    "output_dir": "docs/api",
+    "max_runs": 30,
+    "include_markdown": true
+  }
+}

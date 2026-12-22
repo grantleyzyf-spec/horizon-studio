@@ -11,12 +11,23 @@ on:
         required: false
         default: '24'
         type: string
+      ai_mode:
+        description: 'AI execution mode (auto / github-models / gemini-free / no-ai)'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto
+          - github-models
+          - gemini-free
+          - no-ai
 
 jobs:
   daily-summary:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      models: read
     concurrency:
       group: horizon-daily-summary
       cancel-in-progress: false
@@ -53,7 +64,9 @@ jobs:
 
       - name: Run Horizon pipeline
         env:
-          # LLM Provider API Keys (configure needed ones in Repository Secrets)
+          # Built-in GitHub token (works directly with GitHub Models via permissions.models=read)
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional external LLM API Keys
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -73,11 +86,33 @@ jobs:
           SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
           CUSTOM_WEBHOOK_URL: ${{ secrets.CUSTOM_WEBHOOK_URL }}
           HORIZON_WEBHOOK_URL: ${{ secrets.HORIZON_WEBHOOK_URL }}
-          # Optional custom proxy / private feed endpoints
           CN_PROXY_BASE: ${{ secrets.CN_PROXY_BASE }}
         run: |
           HOURS="${{ inputs.hours || '24' }}"
-          uv run horizon --config data/config.github.json --hours "$HOURS" -l INFO
+          AI_MODE="${{ inputs.ai_mode || 'auto' }}"
+          CONFIG_FILE="data/config.github.json"
+          EXTRA_ARGS=""
+
+          if [ "$AI_MODE" = "no-ai" ]; then
+            EXTRA_ARGS="--no-ai"
+          elif [ "$AI_MODE" = "github-models" ]; then
+            CONFIG_FILE="data/config.github-models.json"
+          elif [ "$AI_MODE" = "gemini-free" ]; then
+            CONFIG_FILE="data/config.gemini-free.json"
+          else
+            # auto mode: pick configured external key -> gemini free -> zero-key pure aggregation
+            if [ -n "$DEEPSEEK_API_KEY$OPENAI_API_KEY$ANTHROPIC_API_KEY$DASHSCOPE_API_KEY$DOUBAO_API_KEY$MINIMAX_API_KEY" ]; then
+              CONFIG_FILE="data/config.github.json"
+            elif [ -n "$GOOGLE_API_KEY" ]; then
+              CONFIG_FILE="data/config.gemini-free.json"
+            else
+              echo "No external LLM API key detected in Secrets; falling back to --no-ai pure aggregation mode."
+              EXTRA_ARGS="--no-ai"
+            fi
+          fi
+
+          echo "Running Horizon with config=$CONFIG_FILE extra_args=$EXTRA_ARGS hours=$HOURS"
+          uv run horizon --config "$CONFIG_FILE" --hours "$HOURS" $EXTRA_ARGS -l INFO
 
       - name: Set date label
         run: echo "DATE=$(date -u +'%Y-%m-%d')" >> "$GITHUB_ENV"

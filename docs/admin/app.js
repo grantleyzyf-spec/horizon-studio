@@ -379,6 +379,7 @@ async function loadConfigFromGitHub() {
 
 function populateConfigForm(cfg) {
   const ai = cfg.ai || {};
+  document.getElementById("cfg-ai-enabled").checked = ai.enabled !== false;
   document.getElementById("cfg-ai-provider").value = ai.provider || "deepseek";
   document.getElementById("cfg-ai-model").value = ai.model || "";
   document.getElementById("cfg-ai-key-env").value = ai.api_key_env || "";
@@ -470,6 +471,7 @@ function createChannelRow(ch = {}) {
 function collectConfigFromForm() {
   const base = state.configObj ? structuredClone(state.configObj) : { ai: {}, sources: {} };
   base.ai = base.ai || {};
+  base.ai.enabled = document.getElementById("cfg-ai-enabled").checked;
   base.ai.provider = document.getElementById("cfg-ai-provider").value;
   base.ai.model = document.getElementById("cfg-ai-model").value.trim();
   base.ai.api_key_env = document.getElementById("cfg-ai-key-env").value.trim();
@@ -612,11 +614,12 @@ async function triggerWorkflow() {
   try {
     const workflow = document.getElementById("dispatch-workflow").value.trim() || "daily-summary.yml";
     const hours = document.getElementById("dispatch-hours").value || "24";
+    const aiMode = document.getElementById("dispatch-ai-mode").value || "auto";
     await ghRequest(`/actions/workflows/${encodeURIComponent(workflow)}/dispatches`, {
       method: "POST",
       body: JSON.stringify({
         ref: state.gh.branch,
-        inputs: { hours: String(hours) },
+        inputs: { hours: String(hours), ai_mode: aiMode },
       }),
     });
     showToast("已触发 GitHub Actions，几秒后自动刷新状态");
