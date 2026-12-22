@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T00:00:00+00:00",
+  "languages": ["zh"],
+  "total_fetched": 42,
+  "selected_count": 2,
+  "profiles": ["cn-tech", "tech-news"],
+  "categories": ["cn-tech", "global-tech"],
+  "items": [
+    {
+      "id": "chinese:v2ex:sample-1",
+      "title": "示例条目：Horizon Studio 零服务器控制台初始化完成",
+      "url": "https://github.com/Thysrael/Horizon",
+      "source_type": "chinese",
+      "source_label": "V2EX",
+      "category": "cn-tech",
+      "profile": "cn-tech",
+      "author": "system",
+      "published_at": "2026-12-22T00:00:00+00:00",
+      "score": 8.8,
+      "reason": "初始化示例数据，首次执行 GitHub Actions 后将自动替换为真实采集结果。",
+      "analysis_summary": "演示静态 JSON API 与前端阅读台的数据结构联动。",
+      "tags": ["Horizon", "GitHub Actions", "中文源"],
+      "comments_count": 0,
+      "merged_sources": [],
+      "artifacts": {
+        "zh": {
+          "title": "示例条目：Horizon Studio 零服务器控制台初始化完成",
+          "blocks": [
+            {
+              "id": "summary",
+              "title": "核心摘要",
+              "content": "这是一条内置示例记录。将本仓库推送至 GitHub 并配置 DEEPSEEK_API_KEY 等 Secret 后，手动触发一次 daily-summary.yml 即可生成真实每日简报。",
+              "primary": true,
+              "source_refs": []
+            },
+            {
+              "id": "impact",
+              "title": "使用提示",
+              "content": "点击右上角“连接 GitHub”输入仓库名与 Fine-grained PAT，即可在浏览器中直接增删中文源、RSS、多通道推送并一键触发 Actions。",
+              "primary": false,
+              "source_refs": []
+            }
+          ],
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "chinese:kr36:sample-2",
+      "title": "示例条目：多通道推送与中文源采集已就绪",
+      "url": "https://github.com/Thysrael/Horizon",
+      "source_type": "chinese",
+      "source_label": "36氪快讯",
+      "category": "global-tech",
+      "profile": "tech-news",
+      "author": "system",
+      "published_at": "2026-12-22T00:00:00+00:00",
+      "score": 7.6,
+      "reason": "展示多通道推送与评分筛选交互。",
+      "analysis_summary": "支持企微/飞书/钉钉加签/Telegram/Bark/PushPlus/Server酱并发推送。",
+      "tags": ["Webhook", "多通道推送"],
+      "comments_count": 0,
+      "merged_sources": [],
+      "artifacts": {
+        "zh": {
+          "title": "示例条目：多通道推送与中文源采集已就绪",
+          "blocks": [
+            {
+              "id": "summary",
+              "title": "核心摘要",
+              "content": "未配置对应 Secret 的推送通道会在运行时自动标记为 skipped，不影响已配置通道的正常投递，也不会导致整体任务失败。",
+              "primary": true,
+              "source_refs": []
+            }
+          ],
+          "sources": []
+        }
+      }
+    }
+  ],
+  "markdown": {
+    "zh": "# Horizon 每日情报示例 (2026-12-22)\n\n- 首次触发 GitHub Actions 后将自动替换为真实简报内容。\n"
+  }
+}
