@@ -1,17 +1,23 @@
 {
-  "updated_at": "2026-12-22T00:00:00+00:00",
+  "updated_at": "2026-12-22T07:28:48.548958+00:00",
   "count": 1,
   "digests": [
     {
       "date": "2026-12-22",
-      "generated_at": "2026-12-22T00:00:00+00:00",
-      "languages": ["zh"],
-      "total_fetched": 42,
-      "selected_count": 2,
-      "profiles": ["cn-tech", "tech-news"],
+      "generated_at": "2026-12-22T07:28:48.548958+00:00",
+      "languages": [
+        "zh"
+      ],
+      "total_fetched": 31,
+      "selected_count": 16,
+      "profiles": [
+        "cn-tech",
+        "tech-news"
+      ],
       "top_titles": [
-        "示例条目：Horizon Studio 零服务器控制台初始化完成",
-        "示例条目：多通道推送与中文源采集已就绪"
+        "Claude won't finish an XSS audit on my own website without \"Defense Access\"",
+        "DeepSeek prices may be causing Anthropic to influence government regulations",
+        "Anthropic and Opus 5.6 safeguards block researching your own family tree"
       ],
       "path": "digests/2026-12-22.json"
     }
