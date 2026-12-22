@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-22T08:53:29.199542+00:00",
+  "updated_at": "2026-12-22T08:58:47.105598+00:00",
   "runs": [
     {
       "date": "2026-12-22",
-      "generated_at": "2026-12-22T08:53:29.199542+00:00",
+      "generated_at": "2026-12-22T08:58:47.105598+00:00",
       "status": "success",
       "languages": [
         "zh"
       ],
-      "total_fetched": 37,
-      "selected_count": 0,
+      "total_fetched": 36,
+      "selected_count": 4,
       "fetch_report": {
         "status": "success",
         "attempted": 6,
@@ -17,12 +17,12 @@
         "empty": 2,
         "failed": 0,
         "partial_failure": 0,
-        "item_count": 37,
+        "item_count": 36,
         "sources": [
           {
             "source": "Hacker News",
             "status": "success",
-            "item_count": 14
+            "item_count": 13
           },
           {
             "source": "RSS Feeds",
@@ -52,10 +52,16 @@
         ]
       },
       "token_usage": {
-        "total_tokens": 0,
-        "input_tokens": 0,
-        "output_tokens": 0,
-        "per_provider": {}
+        "total_tokens": 55491,
+        "input_tokens": 48082,
+        "output_tokens": 7409,
+        "per_provider": {
+          "deepseek": {
+            "total": 55491,
+            "input_tokens": 48082,
+            "output_tokens": 7409
+          }
+        }
       },
       "notifications": [
         {
@@ -89,18 +95,11 @@
       ],
       "real200_guard": {
         "enabled": true,
-        "checked": 31,
+        "checked": 30,
         "passed": 30,
-        "dropped": 1,
+        "dropped": 0,
         "skipped": 5,
-        "dropped_items": [
-          {
-            "id": "chinese:juejin:7721649524662304831",
-            "title": "2026俊劫年总：跳槽、买房、养孩子、转全栈",
-            "url": "https://juejin.cn/post/7721649524662304831",
-            "reason": "empty_spa_shell_words_2"
-          }
-        ]
+        "dropped_items": []
       }
     },
     {

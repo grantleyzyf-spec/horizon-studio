@@ -1,15 +1,316 @@
 {
   "date": "2026-12-22",
-  "generated_at": "2026-12-22T08:53:29.199542+00:00",
+  "generated_at": "2026-12-22T08:58:47.105598+00:00",
   "languages": [
     "zh"
   ],
-  "total_fetched": 37,
-  "selected_count": 0,
-  "profiles": [],
-  "categories": [],
-  "items": [],
+  "total_fetched": 36,
+  "selected_count": 4,
+  "profiles": [
+    "cn-tech",
+    "tech-news"
+  ],
+  "categories": [
+    "ai-tools",
+    "cn-tech",
+    "global-tech"
+  ],
+  "items": [
+    {
+      "id": "rss:simonwillison.net_atom_everything_:c4be88a329f7690a",
+      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "source_type": "rss",
+      "source_label": "Simon Willison",
+      "category": "ai-tools",
+      "profile": "tech-news",
+      "author": "Simon Willison",
+      "published_at": "2026-12-21T23:47:39+00:00",
+      "score": 8.0,
+      "reason": "Covers a major model release from a leading AI lab with claimed capability upgrades at unchanged pricing, plus a significant policy shift restricting research use of Anthropic models. The restriction on LLM pretraining research is a notable industry development, though the item is brief and the capability claims are not substantiated in the excerpt.",
+      "analysis_summary": "Anthropic released Claude Sonnet 5.6 and Opus 5.6 with claimed major capability upgrades at unchanged prices, amid new restrictions blocking research on LLM pretraining.",
+      "tags": [
+        "Anthropic",
+        "Claude",
+        "AI models",
+        "AI policy",
+        "model release"
+      ],
+      "comments_count": 10,
+      "merged_sources": [
+        "hackernews",
+        "rss"
+      ],
+      "artifacts": {
+        "zh": {
+          "title": "Anthropic 发布 Claude Sonnet 5.6 与 Opus 5.6，并限制预训练研究",
+          "blocks": [
+            {
+              "id": "summary",
+              "title": "摘要",
+              "content": "Anthropic 发布了 Claude Sonnet 5.6 和 Claude Opus 5.6，定价与前代相同，并称能力有大幅提升；订阅用户还可在假期期间获得 2 倍用量上限和一次免费重置。与此同时，Anthropic 宣布从下一代 Opus 模型开始阻止用于 LLM 预训练的研究，理由是模型越来越擅长发现“算力倍增器”算法。Simon Willison 的实测显示，Opus 5.6 在生成 SFO 机场机甲动画时主动加入了质心可视化，在 Max 档位下为“AI slop”视频提示运行了 50 分钟，并尝试把音频渲染成图像来检查响度；但他也指出，Claude 缺少图像生成和音频输入能力，在这类任务上不如 GPT-6.3 Astra。",
+              "primary": true,
+              "source_refs": []
+            },
+            {
+              "id": "background",
+              "title": "背景",
+              "content": "Anthropic 将新模型定位为 Sonnet 速度下的 Opus 级研究能力，并称 Sonnet 5.6 在其 FrontierFinance 基准上可匹配 Opus 5.5，在跨公司比较和多期财务数据上略胜一筹，耗时约为一半。第三方页面显示 Opus 5.6 于 2026 年 12 月发布，定价为每百万输入 token 4 美元、每百万输出 token 20 美元。",
+              "primary": false,
+              "source_refs": [
+                "tool-2-2",
+                "tool-2-3"
+              ]
+            },
+            {
+              "id": "impact",
+              "title": "影响",
+              "content": "Anthropic 负责扩展安全的 Sam McCandlish 表示，部分正当研究会被阻止，有时无关工作也会受影响，因此从事 LLM 预训练或相关研究的外部团队需要评估其工作是否会触发限制。",
+              "primary": false,
+              "source_refs": [
+                "tool-3-1",
+                "tool-3-2"
+              ]
+            },
+            {
+              "id": "community_discussion",
+              "title": "社区讨论",
+              "content": "Hacker News 上有评论者认为 Opus 5.6 在 3D 建模和物理模拟上优于 Astra 6.3，也有人表示希望其他厂商尽快在智能和订阅配额上超越 Anthropic，并称 Opus 现在“被削弱且不可信”。另有评论者询问 Claude 5.6 与 Astra 6.3 的视频生成能力是否已使 Veo、Runway 等专用模型不再必要。",
+              "primary": false,
+              "source_refs": []
+            }
+          ],
+          "sources": [
+            {
+              "id": "tool-2-2",
+              "title": "Introducing Claude Opus 5 . 6 and Claude Sonnet 5 . 6 \\ Anthropic",
+              "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+            },
+            {
+              "id": "tool-2-3",
+              "title": "Claude Opus 5 . 6 Models - Intelligence, Performance & Price ...",
+              "url": "https://artificialanalysis.ai/models/claude-opus-5-6"
+            },
+            {
+              "id": "tool-3-1",
+              "title": "Expanding our safeguards on AI research \\ Anthropic",
+              "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+            },
+            {
+              "id": "tool-3-2",
+              "title": "Anthropic Adds Unpopular New Pre - Training Restrictions to Claude",
+              "url": "https://gizmodo.com/some-legitimate-research-will-be-blocked-anthropic-adds-unpopular-new-safegaurd-2000854556"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rss:sspai.com_feed:0f399b13de9c44b6",
+      "title": "派早报：OpenAI 推出 Voyager 计划与 GPT-Ada 等",
+      "url": "https://sspai.com/post/121210",
+      "source_type": "rss",
+      "source_label": "少数派",
+      "category": "cn-tech",
+      "profile": "cn-tech",
+      "author": "少数派编辑部",
+      "published_at": "2026-12-22T00:17:49+00:00",
+      "score": 8.0,
+      "reason": "包含具体模型名称、基准测试数据（82.7% 漏洞利用成功率、5 倍吞吐量对比）、安全阈值评级与早期合作企业名单，属于一手产品发布情报；但内容为编辑部转述的早报摘要，且原文在末尾被截断，缺少完整细节与独立验证。",
+      "analysis_summary": "OpenAI 宣布推出面向企业与研究机构的 Voyager 计划及首个模型 GPT-Ada，并发布网络安全专用模型 GPT-6.2 Cyber，附带芯片设计、漏洞利用等基准测试数据。",
+      "tags": [
+        "OpenAI",
+        "模型发布",
+        "AI安全",
+        "基准测试",
+        "早报"
+      ],
+      "comments_count": 0,
+      "merged_sources": [],
+      "artifacts": {
+        "zh": {
+          "title": "OpenAI 推出 Voyager 计划与 GPT-Ada",
+          "blocks": [
+            {
+              "id": "summary",
+              "title": "核心变化",
+              "content": "OpenAI 于 12 月 21 日宣布推出 Voyager 计划，允许部分企业和研究机构提前使用尚未向公众开放的前沿模型，首个模型为 GPT-Ada，合作伙伴可通过 Codex、OpenAI API 及合作伙伴平台使用。OpenAI 称，在芯片设计测试中，GPT-Ada 在最高推理强度下有 90% 的设计满足全部要求，合格设计的平均估算指令吞吐量达到参考核心的 5 倍，高于 GPT-6.3 Astra 的 2.1 倍和 GPT-6.2 Astra 的 1.6 倍；AMD、Shopify、Epic Games 等企业已参与早期测试。按 OpenAI 安全评估框架，GPT-Ada 的网络安全能力达到「严重」阈值，生物与化学能力及 AI 自我改进能力达到「高」阈值，OpenAI 将按具体用途授予访问权限，并计划未来将其中多项能力引入面向普通用户的模型。同日 OpenAI 还发布网络安全专用模型 GPT-6.2 Cyber，仅向部分 Daybreak Red 客户与 Amazon Bedrock 开放，计划明年扩大范围。",
+              "primary": true,
+              "source_refs": []
+            },
+            {
+              "id": "background",
+              "title": "背景",
+              "content": "Voyager 计划是 OpenAI 面向企业与合作研究机构的前沿模型提前访问通道，GPT-Ada 以英国数学家 Ada Lovelace 命名。GPT-6.2 Cyber 则通过 OpenAI 旗下网络安全计划 Daybreak 向部分客户开放，OpenAI 称其为目前在漏洞利用、漏洞修复及补丁可靠性测试方面能力最强的模型。",
+              "primary": false,
+              "source_refs": []
+            },
+            {
+              "id": "impact",
+              "title": "实际影响",
+              "content": "GPT-6.2 Cyber 在 ExploitBench Plus 基准测试中利用已知漏洞在 Chrome 渲染进程中执行任意代码的成功率为 82.7%，高于 Gemini Titanium 的 63.5% 和 Mythos 5.2 的 36.5%，且输出 Token 消耗量不到 Gemini Titanium 的五分之一；OpenAI 称该模型即使无法获取源代码，也能自主分析和修复已编译的软件及固件，可用于维护已停止获得厂商支持的旧设备，或在官方补丁发布前提供临时修复方案。",
+              "primary": false,
+              "source_refs": []
+            }
+          ],
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "hackernews:story:50999227",
+      "title": "\"I can't give you that tokenizer\"",
+      "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
+      "source_type": "hackernews",
+      "source_label": "ubutler",
+      "category": "global-tech",
+      "profile": "tech-news",
+      "author": "ubutler",
+      "published_at": "2026-12-21T23:34:20+00:00",
+      "score": 7.0,
+      "reason": "The item surfaces a substantive and unusual policy development: an AI provider reportedly blocking work on tokenizers and pretraining-related research, with informed commenters noting that Claude's non-standard tokenizer is a rare exception in tokenization research. The discussion adds real technical context and debate about tool reliability and research access, though the linked source is a chat share and the evidence is partly secondhand.",
+      "analysis_summary": "A Hacker News discussion about Anthropic refusing to provide its tokenizer, touching on research access, non-standard tokenization, and provider-imposed restrictions on pretraining-related work.",
+      "tags": [
+        "tokenization",
+        "Anthropic",
+        "AI policy",
+        "LLM research",
+        "open source"
+      ],
+      "comments_count": 5,
+      "merged_sources": [],
+      "artifacts": {
+        "zh": {
+          "title": "Anthropic 拒绝提供 Claude 分词器，引发研究访问争议",
+          "blocks": [
+            {
+              "id": "summary",
+              "title": "事件概述",
+              "content": "Hacker News 上的一则讨论显示，Anthropic 拒绝向用户提供 Claude 的分词器，相关对话涉及研究访问、非标准分词方式以及供应商对预训练相关工作的限制。评论者指出，Anthropic 已公开表示将从下一代 Opus 模型开始，在所有模型规模上阻止涉及 LLM 预训练数据、分词器、模型架构、优化器和扩展的工作。由于链接来源是聊天分享且证据部分为二手信息，具体拒绝场景的细节尚不明确。",
+              "primary": true,
+              "source_refs": []
+            },
+            {
+              "id": "background",
+              "title": "背景",
+              "content": "Anthropic 在 2026 年 12 月宣布扩大 AI 研究保障措施，称将阻止下一代 Opus 模型上的预训练研究，并放缓 Claude 在 LLM 研究与开发方面的提升速度；被阻止的领域包括训练数据、分词器、模型架构、优化器和扩展。分词器负责把文本切分为模型处理的 token，而 Claude 的分词器并非开源，且据评论者称不是标准的 BPE 方案。",
+              "primary": false,
+              "source_refs": [
+                "tool-1-1",
+                "tool-1-2"
+              ]
+            },
+            {
+              "id": "impact",
+              "title": "影响",
+              "content": "从事分词或预训练研究的开发者可能无法通过 Claude 获取或分析其分词器，需要转向其他模型或自行复现分词行为；评论者还报告在 RAG 应用中遇到类似的服务商限制。",
+              "primary": false,
+              "source_refs": []
+            },
+            {
+              "id": "community_discussion",
+              "title": "社区讨论",
+              "content": "一位从事分词研究的评论者认为，多数分词研究相比通用 BPE 提升有限，因此分词器未必是 Anthropic 需要重点保护的计算优势，但 Claude 的非标准分词器是例外。另有评论者从软件工程角度批评这类限制使工具行为不可靠，也有人认为 Anthropic 的限制反而暗示了 LLM 研究中可能取得进展的方向。",
+              "primary": false,
+              "source_refs": []
+            }
+          ],
+          "sources": [
+            {
+              "id": "tool-1-1",
+              "title": "Expanding our safeguards on AI research \\ Anthropic",
+              "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+            },
+            {
+              "id": "tool-1-2",
+              "title": "Anthropic expands Claude safeguards on AI research",
+              "url": "https://www.cnbc.com/2026/12/19/anthropic-expands-claude-safeguards-on-ai-research.html"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hackernews:story:51000025",
+      "title": "Show HN: 600-1200x realtime TTS, 0.7 MB. Distilled KokoroTTS",
+      "url": "https://mesmer.tools/free-tools/tts-generator",
+      "source_type": "hackernews",
+      "source_label": "mesmertech",
+      "category": "global-tech",
+      "profile": "tech-news",
+      "author": "mesmertech",
+      "published_at": "2026-12-22T00:48:53+00:00",
+      "score": 7.0,
+      "reason": "A technically substantive Show HN: a distilled KokoroTTS variant claimed at 0.7 MB with 600-1200x realtime performance, Apache-2.0 licensing, and a clear distillation lineage (Kokoro-82M -> Paradee-8M -> this model). The author describes an iterative hillclimbing/distillation process and a shift to NEON testing, and commenters engage on licensing and voice quality. The headline speed figure is unverified and a commenter reports weak handling of dialogue/quotations, so it is a valuable but not groundbreaking release.",
+      "analysis_summary": "Show HN post presenting a 0.7 MB distilled KokoroTTS model claimed to run 600-1200x realtime under Apache-2.0, with discussion of its distillation lineage, licensing, and imperfect dialogue prosody.",
+      "tags": [
+        "text-to-speech",
+        "model-distillation",
+        "open-source",
+        "edge-inference",
+        "kokoro"
+      ],
+      "comments_count": 4,
+      "merged_sources": [],
+      "artifacts": {
+        "zh": {
+          "title": "Show HN：0.7 MB 蒸馏版 KokoroTTS 宣称 600–1200 倍实时",
+          "blocks": [
+            {
+              "id": "summary",
+              "title": "核心变化",
+              "content": "作者在 Show HN 发布了一个 0.7 MB 的蒸馏版 KokoroTTS 模型，宣称可在 Apache-2.0 许可下以 600–1200 倍实时速度运行。该模型沿 Kokoro-82M → Paradee-8M → 本模型的蒸馏谱系，作者称本轮改用 Google Colab 进行蒸馏，并转向 NEON 测试，以观察迭代爬山能推进多远。速度数字来自作者自述，尚未经独立验证；评论者反馈其在引号与对话段落的韵律处理上仍不理想。",
+              "primary": true,
+              "source_refs": []
+            },
+            {
+              "id": "background",
+              "title": "背景",
+              "content": "Paradee-8M 是 Sahil Mahendrakar 将 Kokoro-82M 蒸馏到约 8M 参数的英文 24 kHz TTS 模型，保留了 Kokoro 的架构但层宽更窄，两个部分分别针对冻结的教师模型训练。",
+              "primary": false,
+              "source_refs": [
+                "tool-2-1",
+                "tool-2-2",
+                "tool-2-3"
+              ]
+            },
+            {
+              "id": "impact",
+              "title": "影响",
+              "content": "评论者指出，模型、引擎、JavaScript、misaki 词典和九个新声音均采用 Apache-2.0 许可，但要求保留 Paradee-8M 与 Kokoro-82M 的署名，因此实际商用前需核对这条蒸馏链上的署名与许可条件。",
+              "primary": false,
+              "source_refs": []
+            },
+            {
+              "id": "community_discussion",
+              "title": "社区讨论",
+              "content": "有评论者认为速度很快，但朗读《爱丽丝》片段时引号内对话的语调不像有声书那样自然；另一位评论者则指出，现有开源模型对英语以外语言的支持普遍差得多。",
+              "primary": false,
+              "source_refs": []
+            }
+          ],
+          "sources": [
+            {
+              "id": "tool-2-1",
+              "title": "FluidInference/ paradee - 8 m -coreml · Hugging Face",
+              "url": "https://huggingface.co/FluidInference/paradee-8m-coreml"
+            },
+            {
+              "id": "tool-2-2",
+              "title": "[2610.06817] Paradee : Distilling Kokoro - 82 M into an 8 M -Parameter...",
+              "url": "https://arxiv.org/abs/2610.06817"
+            },
+            {
+              "id": "tool-2-3",
+              "title": "FluidAudio/Documentation/ TTS / Paradee .md at main...",
+              "url": "https://github.com/FluidInference/FluidAudio/blob/main/Documentation/TTS/Paradee.md"
+            }
+          ]
+        }
+      }
+    }
+  ],
   "markdown": {
-    "zh": "# Horizon 每日速递 - 2026-12-22\n\n> 已分析 37 条内容，但没有达到重要性阈值的条目。\n\n今日暂无重要动态，可能原因：\n- 今天关注的信息源较平静\n- AI 评分阈值设置过高\n- 信息源种类有待扩充\n\n建议：\n1. 降低当前 Profile 的过滤阈值\n2. 添加更多多样化的信息源\n3. 检查 AI 模型是否正常工作\n"
+    "zh": "# Horizon 每日速递 - 2026-12-22\n\n> 从 36 条内容中筛选出 4 条重要资讯。\n\n---\n\n**科技新闻**\n1. [Anthropic 发布 Claude Sonnet 5.6 与 Opus 5.6，并限制预训练研究](#item-tech-news-1) ⭐️ 8.0/10\n2. [Anthropic 拒绝提供 Claude 分词器，引发研究访问争议](#item-tech-news-2) ⭐️ 7.0/10\n3. [Show HN：0.7 MB 蒸馏版 KokoroTTS 宣称 600–1200 倍实时](#item-tech-news-3) ⭐️ 7.0/10\n\n**中文科技与 AI 情报**\n1. [OpenAI 推出 Voyager 计划与 GPT-Ada](#item-cn-tech-1) ⭐️ 8.0/10\n\n---\n\n## 科技新闻\n\n<a id=\"item-tech-news-1\"></a>\n### [Anthropic 发布 Claude Sonnet 5.6 与 Opus 5.6，并限制预训练研究](https://simonwillison.net/2026/Dec/21/claude-5-6/) ⭐️ 8.0/10\n\nAnthropic 发布了 Claude Sonnet 5.6 和 Claude Opus 5.6，定价与前代相同，并称能力有大幅提升；订阅用户还可在假期期间获得 2 倍用量上限和一次免费重置。与此同时，Anthropic 宣布从下一代 Opus 模型开始阻止用于 LLM 预训练的研究，理由是模型越来越擅长发现“算力倍增器”算法。Simon Willison 的实测显示，Opus 5.6 在生成 SFO 机场机甲动画时主动加入了质心可视化，在 Max 档位下为“AI slop”视频提示运行了 50 分钟，并尝试把音频渲染成图像来检查响度；但他也指出，Claude 缺少图像生成和音频输入能力，在这类任务上不如 GPT-6.3 Astra。\n\nrss · Simon Willison · 12月21日 23:47 · [社区讨论](https://news.ycombinator.com/item?id=50999634)\n\n**「背景」** Anthropic 将新模型定位为 Sonnet 速度下的 Opus 级研究能力，并称 Sonnet 5.6 在其 FrontierFinance 基准上可匹配 Opus 5.5，在跨公司比较和多期财务数据上略胜一筹，耗时约为一半。第三方页面显示 Opus 5.6 于 2026 年 12 月发布，定价为每百万输入 token 4 美元、每百万输出 token 20 美元。\n\n**「影响」** Anthropic 负责扩展安全的 Sam McCandlish 表示，部分正当研究会被阻止，有时无关工作也会受影响，因此从事 LLM 预训练或相关研究的外部团队需要评估其工作是否会触发限制。\n\n**「社区讨论」** Hacker News 上有评论者认为 Opus 5.6 在 3D 建模和物理模拟上优于 Astra 6.3，也有人表示希望其他厂商尽快在智能和订阅配额上超越 Anthropic，并称 Opus 现在“被削弱且不可信”。另有评论者询问 Claude 5.6 与 Astra 6.3 的视频生成能力是否已使 Veo、Runway 等专用模型不再必要。\n\n<details><summary>参考链接</summary>\n<ul>\n<li><a href=\"https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6\">Introducing Claude Opus 5 . 6 and Claude Sonnet 5 . 6 \\ Anthropic</a></li>\n<li><a href=\"https://artificialanalysis.ai/models/claude-opus-5-6\">Claude Opus 5 . 6 Models - Intelligence, Performance &amp; Price ...</a></li>\n<li><a href=\"https://www.anthropic.com/news/expanding-safeguards-ai-research\">Expanding our safeguards on AI research \\ Anthropic</a></li>\n<li><a href=\"https://gizmodo.com/some-legitimate-research-will-be-blocked-anthropic-adds-unpopular-new-safegaurd-2000854556\">Anthropic Adds Unpopular New Pre - Training Restrictions to Claude</a></li>\n\n</ul>\n</details>\n\n**标签**: `#Anthropic`, `#Claude`, `#AI models`, `#AI policy`, `#model release`\n\n---\n\n<a id=\"item-tech-news-2\"></a>\n### [Anthropic 拒绝提供 Claude 分词器，引发研究访问争议](https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1) ⭐️ 7.0/10\n\nHacker News 上的一则讨论显示，Anthropic 拒绝向用户提供 Claude 的分词器，相关对话涉及研究访问、非标准分词方式以及供应商对预训练相关工作的限制。评论者指出，Anthropic 已公开表示将从下一代 Opus 模型开始，在所有模型规模上阻止涉及 LLM 预训练数据、分词器、模型架构、优化器和扩展的工作。由于链接来源是聊天分享且证据部分为二手信息，具体拒绝场景的细节尚不明确。\n\nhackernews · ubutler · 12月21日 23:34 · [社区讨论](https://news.ycombinator.com/item?id=50999227)\n\n**「背景」** Anthropic 在 2026 年 12 月宣布扩大 AI 研究保障措施，称将阻止下一代 Opus 模型上的预训练研究，并放缓 Claude 在 LLM 研究与开发方面的提升速度；被阻止的领域包括训练数据、分词器、模型架构、优化器和扩展。分词器负责把文本切分为模型处理的 token，而 Claude 的分词器并非开源，且据评论者称不是标准的 BPE 方案。\n\n**「影响」** 从事分词或预训练研究的开发者可能无法通过 Claude 获取或分析其分词器，需要转向其他模型或自行复现分词行为；评论者还报告在 RAG 应用中遇到类似的服务商限制。\n\n**「社区讨论」** 一位从事分词研究的评论者认为，多数分词研究相比通用 BPE 提升有限，因此分词器未必是 Anthropic 需要重点保护的计算优势，但 Claude 的非标准分词器是例外。另有评论者从软件工程角度批评这类限制使工具行为不可靠，也有人认为 Anthropic 的限制反而暗示了 LLM 研究中可能取得进展的方向。\n\n<details><summary>参考链接</summary>\n<ul>\n<li><a href=\"https://www.anthropic.com/news/expanding-safeguards-ai-research\">Expanding our safeguards on AI research \\ Anthropic</a></li>\n<li><a href=\"https://www.cnbc.com/2026/12/19/anthropic-expands-claude-safeguards-on-ai-research.html\">Anthropic expands Claude safeguards on AI research</a></li>\n\n</ul>\n</details>\n\n**标签**: `#tokenization`, `#Anthropic`, `#AI policy`, `#LLM research`, `#open source`\n\n---\n\n<a id=\"item-tech-news-3\"></a>\n### [Show HN：0.7 MB 蒸馏版 KokoroTTS 宣称 600–1200 倍实时](https://mesmer.tools/free-tools/tts-generator) ⭐️ 7.0/10\n\n作者在 Show HN 发布了一个 0.7 MB 的蒸馏版 KokoroTTS 模型，宣称可在 Apache-2.0 许可下以 600–1200 倍实时速度运行。该模型沿 Kokoro-82M → Paradee-8M → 本模型的蒸馏谱系，作者称本轮改用 Google Colab 进行蒸馏，并转向 NEON 测试，以观察迭代爬山能推进多远。速度数字来自作者自述，尚未经独立验证；评论者反馈其在引号与对话段落的韵律处理上仍不理想。\n\nhackernews · mesmertech · 12月22日 00:48 · [社区讨论](https://news.ycombinator.com/item?id=51000025)\n\n**「背景」** Paradee-8M 是 Sahil Mahendrakar 将 Kokoro-82M 蒸馏到约 8M 参数的英文 24 kHz TTS 模型，保留了 Kokoro 的架构但层宽更窄，两个部分分别针对冻结的教师模型训练。\n\n**「影响」** 评论者指出，模型、引擎、JavaScript、misaki 词典和九个新声音均采用 Apache-2.0 许可，但要求保留 Paradee-8M 与 Kokoro-82M 的署名，因此实际商用前需核对这条蒸馏链上的署名与许可条件。\n\n**「社区讨论」** 有评论者认为速度很快，但朗读《爱丽丝》片段时引号内对话的语调不像有声书那样自然；另一位评论者则指出，现有开源模型对英语以外语言的支持普遍差得多。\n\n<details><summary>参考链接</summary>\n<ul>\n<li><a href=\"https://huggingface.co/FluidInference/paradee-8m-coreml\">FluidInference/ paradee - 8 m -coreml · Hugging Face</a></li>\n<li><a href=\"https://arxiv.org/abs/2610.06817\">[2610.06817] Paradee : Distilling Kokoro - 82 M into an 8 M -Parameter...</a></li>\n<li><a href=\"https://github.com/FluidInference/FluidAudio/blob/main/Documentation/TTS/Paradee.md\">FluidAudio/Documentation/ TTS / Paradee .md at main...</a></li>\n\n</ul>\n</details>\n\n**标签**: `#text-to-speech`, `#model-distillation`, `#open-source`, `#edge-inference`, `#kokoro`\n\n---\n\n## 中文科技与 AI 情报\n\n<a id=\"item-cn-tech-1\"></a>\n### [OpenAI 推出 Voyager 计划与 GPT-Ada](https://sspai.com/post/121210) ⭐️ 8.0/10\n\nOpenAI 于 12 月 21 日宣布推出 Voyager 计划，允许部分企业和研究机构提前使用尚未向公众开放的前沿模型，首个模型为 GPT-Ada，合作伙伴可通过 Codex、OpenAI API 及合作伙伴平台使用。OpenAI 称，在芯片设计测试中，GPT-Ada 在最高推理强度下有 90% 的设计满足全部要求，合格设计的平均估算指令吞吐量达到参考核心的 5 倍，高于 GPT-6.3 Astra 的 2.1 倍和 GPT-6.2 Astra 的 1.6 倍；AMD、Shopify、Epic Games 等企业已参与早期测试。按 OpenAI 安全评估框架，GPT-Ada 的网络安全能力达到「严重」阈值，生物与化学能力及 AI 自我改进能力达到「高」阈值，OpenAI 将按具体用途授予访问权限，并计划未来将其中多项能力引入面向普通用户的模型。同日 OpenAI 还发布网络安全专用模型 GPT-6.2 Cyber，仅向部分 Daybreak Red 客户与 Amazon Bedrock 开放，计划明年扩大范围。\n\nrss · 少数派 · 12月22日 00:17\n\n**「背景」** Voyager 计划是 OpenAI 面向企业与合作研究机构的前沿模型提前访问通道，GPT-Ada 以英国数学家 Ada Lovelace 命名。GPT-6.2 Cyber 则通过 OpenAI 旗下网络安全计划 Daybreak 向部分客户开放，OpenAI 称其为目前在漏洞利用、漏洞修复及补丁可靠性测试方面能力最强的模型。\n\n**「实际影响」** GPT-6.2 Cyber 在 ExploitBench Plus 基准测试中利用已知漏洞在 Chrome 渲染进程中执行任意代码的成功率为 82.7%，高于 Gemini Titanium 的 63.5% 和 Mythos 5.2 的 36.5%，且输出 Token 消耗量不到 Gemini Titanium 的五分之一；OpenAI 称该模型即使无法获取源代码，也能自主分析和修复已编译的软件及固件，可用于维护已停止获得厂商支持的旧设备，或在官方补丁发布前提供临时修复方案。\n\n**标签**: `#OpenAI`, `#模型发布`, `#AI安全`, `#基准测试`, `#早报`\n\n---\n\n"
   }
 }

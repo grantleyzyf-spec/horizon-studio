@@ -1,17 +1,24 @@
 {
-  "updated_at": "2026-12-22T08:53:29.199542+00:00",
+  "updated_at": "2026-12-22T08:58:47.105598+00:00",
   "count": 1,
   "digests": [
     {
       "date": "2026-12-22",
-      "generated_at": "2026-12-22T08:53:29.199542+00:00",
+      "generated_at": "2026-12-22T08:58:47.105598+00:00",
       "languages": [
         "zh"
       ],
-      "total_fetched": 37,
-      "selected_count": 0,
-      "profiles": [],
-      "top_titles": [],
+      "total_fetched": 36,
+      "selected_count": 4,
+      "profiles": [
+        "cn-tech",
+        "tech-news"
+      ],
+      "top_titles": [
+        "Anthropic 发布 Claude Sonnet 5.6 与 Opus 5.6，并限制预训练研究",
+        "OpenAI 推出 Voyager 计划与 GPT-Ada",
+        "Anthropic 拒绝提供 Claude 分词器，引发研究访问争议"
+      ],
       "path": "digests/2026-12-22.json"
     }
   ]
