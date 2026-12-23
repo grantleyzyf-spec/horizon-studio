@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-23T03:30:57.558216+00:00",
+  "updated_at": "2026-12-23T23:01:48.326847+00:00",
   "runs": [
     {
       "date": "2026-12-23",
-      "generated_at": "2026-12-23T03:30:57.558216+00:00",
+      "generated_at": "2026-12-23T23:01:48.326847+00:00",
       "status": "success",
       "languages": [
         "zh"
       ],
-      "total_fetched": 34,
-      "selected_count": 2,
+      "total_fetched": 28,
+      "selected_count": 3,
       "fetch_report": {
         "status": "success",
         "attempted": 6,
@@ -17,17 +17,17 @@
         "empty": 2,
         "failed": 0,
         "partial_failure": 0,
-        "item_count": 34,
+        "item_count": 28,
         "sources": [
           {
             "source": "Hacker News",
             "status": "success",
-            "item_count": 12
+            "item_count": 5
           },
           {
             "source": "RSS Feeds",
             "status": "success",
-            "item_count": 7
+            "item_count": 9
           },
           {
             "source": "Reddit",
@@ -42,7 +42,7 @@
           {
             "source": "Chinese Sources",
             "status": "success",
-            "item_count": 9
+            "item_count": 8
           },
           {
             "source": "real200 Truth Index",
@@ -52,14 +52,14 @@
         ]
       },
       "token_usage": {
-        "total_tokens": 41067,
-        "input_tokens": 35017,
-        "output_tokens": 6050,
+        "total_tokens": 40474,
+        "input_tokens": 34764,
+        "output_tokens": 5710,
         "per_provider": {
           "deepseek": {
-            "total": 41067,
-            "input_tokens": 35017,
-            "output_tokens": 6050
+            "total": 40474,
+            "input_tokens": 34764,
+            "output_tokens": 5710
           }
         }
       },
@@ -95,8 +95,8 @@
       ],
       "real200_guard": {
         "enabled": true,
-        "checked": 28,
-        "passed": 28,
+        "checked": 22,
+        "passed": 22,
         "dropped": 0,
         "skipped": 6,
         "dropped_items": []

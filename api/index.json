@@ -1,21 +1,22 @@
 {
-  "updated_at": "2026-12-23T03:30:57.558216+00:00",
+  "updated_at": "2026-12-23T23:01:48.326847+00:00",
   "count": 2,
   "digests": [
     {
       "date": "2026-12-23",
-      "generated_at": "2026-12-23T03:30:57.558216+00:00",
+      "generated_at": "2026-12-23T23:01:48.326847+00:00",
       "languages": [
         "zh"
       ],
-      "total_fetched": 34,
-      "selected_count": 2,
+      "total_fetched": 28,
+      "selected_count": 3,
       "profiles": [
         "tech-news"
       ],
       "top_titles": [
-        "Mistral 推出 Discovery 科学合作计划",
-        "Aurora Silicon 发布 Apple Silicon M1-M6 Linux 公测版"
+        "Shellvetica",
+        "普通 Rust 配合 SIMD 在特定负载上胜过优化 CUDA",
+        "Boris Cherny 称 Claude Code 已写出 Anthropic 近全部合并代码"
       ],
       "path": "digests/2026-12-23.json"
     },
