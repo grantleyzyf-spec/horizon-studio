@@ -1,23 +1,39 @@
 {
-  "updated_at": "2026-12-22T23:41:04.265629+00:00",
-  "count": 1,
+  "updated_at": "2026-12-23T03:30:57.558216+00:00",
+  "count": 2,
   "digests": [
     {
-      "date": "2026-12-22",
-      "generated_at": "2026-12-22T23:41:04.265629+00:00",
+      "date": "2026-12-23",
+      "generated_at": "2026-12-23T03:30:57.558216+00:00",
       "languages": [
         "zh"
       ],
-      "total_fetched": 32,
-      "selected_count": 5,
+      "total_fetched": 34,
+      "selected_count": 2,
+      "profiles": [
+        "tech-news"
+      ],
+      "top_titles": [
+        "Mistral 推出 Discovery 科学合作计划",
+        "Aurora Silicon 发布 Apple Silicon M1-M6 Linux 公测版"
+      ],
+      "path": "digests/2026-12-23.json"
+    },
+    {
+      "date": "2026-12-22",
+      "generated_at": "2026-12-22T00:00:00+00:00",
+      "languages": [
+        "zh"
+      ],
+      "total_fetched": 42,
+      "selected_count": 2,
       "profiles": [
         "cn-tech",
         "tech-news"
       ],
       "top_titles": [
-        "OpenAI 推出 Voyager 计划与 GPT-Ada",
-        "Mistral 推出面向科学家的 Discovery 研究团队",
-        "Anthropic 开源 crypto-notes：AI 辅助的密码学下界证明笔记"
+        "示例条目：Horizon Studio 零服务器控制台初始化完成",
+        "示例条目：多通道推送与中文源采集已就绪"
       ],
       "path": "digests/2026-12-22.json"
     }
