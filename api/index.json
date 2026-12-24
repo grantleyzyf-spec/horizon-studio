@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-23T23:01:48.326847+00:00",
+  "updated_at": "2026-12-24T03:35:47.751777+00:00",
   "count": 2,
   "digests": [
     {
-      "date": "2026-12-23",
-      "generated_at": "2026-12-23T23:01:48.326847+00:00",
+      "date": "2026-12-24",
+      "generated_at": "2026-12-24T03:35:47.751777+00:00",
       "languages": [
         "zh"
       ],
-      "total_fetched": 28,
-      "selected_count": 3,
+      "total_fetched": 32,
+      "selected_count": 6,
       "profiles": [
         "tech-news"
       ],
       "top_titles": [
         "Shellvetica",
-        "普通 Rust 配合 SIMD 在特定负载上胜过优化 CUDA",
-        "Boris Cherny 称 Claude Code 已写出 Anthropic 近全部合并代码"
+        "逆向解析1980年代圣诞曲芯片",
+        "Paged Out 第 10 期发布：系统编程短文合集"
       ],
-      "path": "digests/2026-12-23.json"
+      "path": "digests/2026-12-24.json"
     },
     {
       "date": "2026-12-22",
