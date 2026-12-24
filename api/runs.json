@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-24T03:35:47.751777+00:00",
+  "updated_at": "2026-12-24T23:02:10.195339+00:00",
   "runs": [
     {
       "date": "2026-12-24",
-      "generated_at": "2026-12-24T03:35:47.751777+00:00",
+      "generated_at": "2026-12-24T23:02:10.195339+00:00",
       "status": "success",
       "languages": [
         "zh"
       ],
-      "total_fetched": 32,
-      "selected_count": 6,
+      "total_fetched": 28,
+      "selected_count": 3,
       "fetch_report": {
         "status": "success",
         "attempted": 6,
@@ -17,17 +17,17 @@
         "empty": 2,
         "failed": 0,
         "partial_failure": 0,
-        "item_count": 32,
+        "item_count": 28,
         "sources": [
           {
             "source": "Hacker News",
             "status": "success",
-            "item_count": 11
+            "item_count": 6
           },
           {
             "source": "RSS Feeds",
             "status": "success",
-            "item_count": 5
+            "item_count": 6
           },
           {
             "source": "Reddit",
@@ -42,24 +42,24 @@
           {
             "source": "Chinese Sources",
             "status": "success",
-            "item_count": 10
+            "item_count": 11
           },
           {
             "source": "real200 Truth Index",
             "status": "success",
-            "item_count": 6
+            "item_count": 5
           }
         ]
       },
       "token_usage": {
-        "total_tokens": 53752,
-        "input_tokens": 45432,
-        "output_tokens": 8320,
+        "total_tokens": 38245,
+        "input_tokens": 32236,
+        "output_tokens": 6009,
         "per_provider": {
           "deepseek": {
-            "total": 53752,
-            "input_tokens": 45432,
-            "output_tokens": 8320
+            "total": 38245,
+            "input_tokens": 32236,
+            "output_tokens": 6009
           }
         }
       },
@@ -95,10 +95,10 @@
       ],
       "real200_guard": {
         "enabled": true,
-        "checked": 26,
-        "passed": 26,
+        "checked": 23,
+        "passed": 23,
         "dropped": 0,
-        "skipped": 6,
+        "skipped": 5,
         "dropped_items": []
       }
     },
