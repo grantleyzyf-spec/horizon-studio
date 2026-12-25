@@ -1,0 +1,436 @@
+{
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T03:18:05.789628+00:00",
+  "languages": [
+    "zh"
+  ],
+  "total_fetched": 26,
+  "selected_count": 6,
+  "profiles": [
+    "cn-tech",
+    "tech-news"
+  ],
+  "categories": [
+    "cn-tech",
+    "global-tech"
+  ],
+  "items": [
+    {
+      "id": "hackernews:story:51043148",
+      "title": "A full 0-click AirDrop chain from a TLS bug",
+      "url": "https://calif.io/research/airdrop",
+      "source_type": "hackernews",
+      "source_label": "tech234a",
+      "category": "global-tech",
+      "profile": "tech-news",
+      "author": "tech234a",
+      "published_at": "2026-12-24T21:42:31+00:00",
+      "score": 8.0,
+      "reason": "A detailed technical write-up of a novel 0-click AirDrop exploit chain combining a TLS flaw with a PDF viewer vulnerability, with concrete discussion of iOS sandboxing and Lockdown Mode mitigations. High value for security and systems engineers, though it is a research disclosure rather than a platform-wide paradigm shift.",
+      "analysis_summary": "A researcher documents a full zero-click AirDrop attack chain built from a TLS bug plus a PDF viewer exploit, including discussion of iOS mitigations like Lockdown Mode.",
+      "tags": [
+        "security",
+        "iOS",
+        "AirDrop",
+        "TLS",
+        "exploit-research"
+      ],
+      "comments_count": 3,
+      "merged_sources": [],
+      "artifacts": {
+        "zh": {
+          "title": "研究者披露基于 TLS 漏洞的完整零点击 AirDrop 攻击链",
+          "blocks": [
+            {
+              "id": "summary",
+              "title": "核心摘要",
+              "content": "一名研究者公开了一条完整的零点击 AirDrop 攻击链：先利用 TLS 漏洞伪造身份，使 AirDrop 接受并自动打开恶意 PDF，再结合 PDF 查看器漏洞、沙箱逃逸和内核漏洞实现代码执行。该研究属于漏洞披露与演示，而非已确认的大规模在野利用；研究者同时讨论了 iOS 的沙箱机制和 Lockdown Mode 等缓解措施。",
+              "primary": true,
+              "source_refs": []
+            },
+            {
+              "id": "background",
+              "title": "背景",
+              "content": "该攻击链由五个环节组成：TLS 漏洞让攻击设备冒充手机所有者，AirDrop 因此接受并打开 PDF，随后串联 PDF 查看器漏洞、沙箱逃逸和内核漏洞。Lockdown Mode 会限制 iOS 和 iPadOS 应用的安全相关功能，并在接收 AirDrop 文件时要求用户确认，但研究者指出伪造身份仍可生效。",
+              "primary": false,
+              "source_refs": [
+                "tool-1-1",
+                "tool-1-2",
+                "tool-2-1"
+              ]
+            },
+            {
+              "id": "impact",
+              "title": "影响",
+              "content": "对 iOS 用户而言，开启 Lockdown Mode 可阻止 AirDrop 自动接收文件，但无法阻止攻击者伪造身份发起请求，因此仍需对看似来自自己设备或联系人的 AirDrop 请求保持警惕。",
+              "primary": false,
+              "source_refs": []
+            },
+            {
+              "id": "community_discussion",
+              "title": "社区讨论",
+              "content": "有评论者质疑 iOS 为何频繁受到 PDF 查看器类漏洞影响，并认为该组件应被沙箱隔离；也有人指出此类 PDF 漏洞并非 iOS 独有，但 AirDrop 漏洞与 PDF 漏洞的组合尤其危险。另有评论者关注研究者是否已向 Apple 披露其持有的三个关键 iOS 漏洞，包括一个沙箱逃逸。",
+              "primary": false,
+              "source_refs": []
+            }
+          ],
+          "sources": [
+            {
+              "id": "tool-1-1",
+              "title": "A full 0 - click AirDrop chain from a TLS bug , plus a second attack...",
+              "url": "https://calif.io/research/airdrop"
+            },
+            {
+              "id": "tool-1-2",
+              "title": "A full 0 - click AirDrop chain from a TLS bug | Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51043148"
+            },
+            {
+              "id": "tool-2-1",
+              "title": "About Lockdown Mode - Apple Support",
+              "url": "https://support.apple.com/en-us/105120"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hackernews:story:51041924",
+      "title": "Backdoor in upstream anacron since Dec 2025",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+      "source_type": "hackernews",
+      "source_label": "amlweems",
+      "category": "global-tech",
+      "profile": "tech-news",
+      "author": "amlweems",
+      "published_at": "2026-12-24T19:48:05+00:00",
+      "score": 8.0,
+      "reason": "A concrete upstream supply-chain backdoor in a widely packaged system utility, with specific affected version ranges, distribution impact, and detection guidance. The technical detail and community analysis make it high-value security news, though the limited affected versions and package scope keep it below a paradigm-shifting score.",
+      "analysis_summary": "An upstream anacron backdoor affecting versions 2.3-46 through 2.3-53 was reported, with discussion of which distributions shipped it and how to detect the payload.",
+      "tags": [
+        "security",
+        "supply-chain",
+        "linux",
+        "open-source",
+        "vulnerability"
+      ],
+      "comments_count": 5,
+      "merged_sources": [],
+      "artifacts": {
+        "zh": {
+          "title": "上游 anacron 自 2025 年 12 月起被植入后门",
+          "blocks": [
+            {
+              "id": "summary",
+              "title": "事件概要",
+              "content": "一份 oss-security 报告披露，上游 anacron 的 2.3-46 至 2.3-53 版本存在后门，攻击者可让一个符合特定 SHA-256 哈希的 4KB 载荷以 root 身份运行。受影响范围仅限这些较新版本，Debian 稳定版（trixie 为 2.3-43）不受影响，但 Ubuntu 26.10 和 Kali Linux 已发布受影响软件包。",
+              "primary": true,
+              "source_refs": []
+            },
+            {
+              "id": "background",
+              "title": "背景",
+              "content": "anacron 是面向不常开机的桌面和笔记本系统的定时任务工具，常作为 task-desktop、task-laptop 等默认任务的依赖被安装。据 oss-security 报告，该后门是在审计 Debian 软件包时发现的，影响 2.3-46 至 2.3-53 版本，可让攻击者以 root 身份运行一个匹配特定 SHA-256 哈希的 4KB 载荷。",
+              "primary": false,
+              "source_refs": [
+                "tool-2-1"
+              ]
+            },
+            {
+              "id": "impact",
+              "title": "影响与排查",
+              "content": "Debian 稳定版用户不受影响，但 Ubuntu 26.10 桌面版默认安装 anacron，Ubuntu 27.04 每日构建和 Debian testing 的 live 镜像也包含该软件包，这些环境的用户应核对版本。有评论者指出，按 4096 字节大小在 /tmp 中查找载荷可能失效，因为 anacron 会为文件添加邮件头，使其增长到约 4300 字节；他建议改用 grep 搜索载荷中的特定 Message-ID 字符串，前提是文件尚未被删除。",
+              "primary": false,
+              "source_refs": [
+                "tool-3-1",
+                "tool-3-2",
+                "tool-3-3"
+              ]
+            },
+            {
+              "id": "community_discussion",
+              "title": "社区讨论",
+              "content": "有评论者质疑，为何这样一个老旧稳定软件包会合入如此大的改动，并怀疑审查流于形式。另有评论者好奇攻击目标：该后门需要攻击者能向 /tmp 写入文件，且依赖多个环节，因此其实际利用场景并不明确。",
+              "primary": false,
+              "source_refs": []
+            }
+          ],
+          "sources": [
+            {
+              "id": "tool-2-1",
+              "title": "oss - security - backdoor in upstream anacron since Dec 2025",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+            },
+            {
+              "id": "tool-3-1",
+              "title": "Anacron: a backdoor hidden in Debian for a year, Ubuntu 26.10 ...",
+              "url": "https://berryheberg.com/blog/anacron-backdoor-debian-ubuntu-26-10"
+            },
+            {
+              "id": "tool-3-2",
+              "title": "Anacron Backdoor CVE-2026-159651 Hits Ubuntu 26.10, Debian",
+              "url": "https://www.cyberkendra.com/2026/12/anacron-backdoor-cve-2026-159651.html"
+            },
+            {
+              "id": "tool-3-3",
+              "title": "Anacron Backdoor in Debian and Ubuntu Can Run Code as Root",
+              "url": "https://securityonline.info/anacron-backdoor-debian-ubuntu/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hackernews:story:51039008",
+      "title": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs",
+      "url": "https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/",
+      "source_type": "hackernews",
+      "source_label": "trollied",
+      "category": "global-tech",
+      "profile": "tech-news",
+      "author": "trollied",
+      "published_at": "2026-12-24T15:42:51+00:00",
+      "score": 7.0,
+      "reason": "A detailed, hands-on engineering account of building an Arm Hackintosh with a custom Metal driver for AMD RDNA3 GPUs. Writing a Metal driver is technically novel and difficult given the lack of public specs, and the write-up offers concrete implementation detail plus a community-provided conformance suite (metal2vulkan) for validation. Impact is niche—Hackintosh work is a small, enthusiast domain—but the technical depth and novelty make it worth prompt attention.",
+      "analysis_summary": "Jeff Geerling documents getting an Arm-based Hackintosh running with a custom Metal driver for AMD RDNA3 GPUs, a technically novel feat given Metal's undocumented driver requirements.",
+      "tags": [
+        "hackintosh",
+        "gpu-drivers",
+        "metal",
+        "arm",
+        "amd-rdna3"
+      ],
+      "comments_count": 5,
+      "merged_sources": [],
+      "artifacts": {
+        "zh": {
+          "title": "Arm Hackintosh 搭配 AMD RDNA3 的自定义 Metal 驱动",
+          "blocks": [
+            {
+              "id": "summary",
+              "title": "核心变化",
+              "content": "Jeff Geerling 记录了一台基于 Arm 的 Hackintosh，通过自定义 Metal 驱动让 AMD RDNA3 GPU 在 macOS 下工作。由于 Metal 的驱动要求没有公开文档，这一实现属于技术上的新尝试；文章给出了具体实现细节，并提到可用社区提供的 metal2vulkan 一致性测试套件进行验证。该方案面向 Hackintosh 爱好者，属于小众领域。",
+              "primary": true,
+              "source_refs": []
+            },
+            {
+              "id": "background",
+              "title": "背景",
+              "content": "Metal 是苹果的图形与计算 API，但苹果并未向 GPU 驱动作者公开其驱动接口规范，因此为第三方 GPU 编写 Metal 驱动需要大量逆向工作。Hackintosh 社区此前主要围绕 Intel 平台，苹果转向自研 Arm 芯片并逐步放弃 Intel 支持后，这类项目一度被认为难以为继。",
+              "primary": false,
+              "source_refs": []
+            },
+            {
+              "id": "impact",
+              "title": "影响",
+              "content": "对 Hackintosh 用户而言，这意味着在 Arm 平台上使用 AMD 独立显卡成为可能，但该方案不受苹果支持，且依赖未公开的驱动接口，兼容性和稳定性需要自行验证。",
+              "primary": false,
+              "source_refs": []
+            },
+            {
+              "id": "community_discussion",
+              "title": "社区讨论",
+              "content": "评论者 steelbrain 指出 Metal 缺少面向 GPU 驱动作者的规范，并建议用其 metal2vulkan 一致性测试套件验证该驱动。另有评论者认为，苹果放弃 Intel 支持后 Hackintosh 并未终结，但成本可能更高；也有人质疑这一方向，认为苹果硬件本身已是最佳选择。",
+              "primary": false,
+              "source_refs": []
+            }
+          ],
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "hackernews:story:51032936",
+      "title": "The IBM mainframe: How it runs and why it survives (2023)",
+      "url": "https://arstechnica.com/information-technology/2023/07/the-ibm-mainframe-how-it-runs-and-why-it-survives/",
+      "source_type": "hackernews",
+      "source_label": "abixb",
+      "category": "global-tech",
+      "profile": "tech-news",
+      "author": "abixb",
+      "published_at": "2026-12-24T03:58:11+00:00",
+      "score": 7.0,
+      "reason": "A substantive technical deep-dive on IBM mainframe architecture and its continued relevance, with concrete detail on z/OS, LPARs, Linux on s390x, and reliability features. The 2023 article is somewhat dated (z16 superseded by z17) and the discussion adds useful practitioner perspective, but it is valuable explanatory analysis rather than a breaking development.",
+      "analysis_summary": "An Ars Technica explainer on how IBM mainframes operate and why they remain in use, covering z/OS, LPARs, Linux on s390x, and fault tolerance, accompanied by practitioner discussion on mainframe and Power reliability.",
+      "tags": [
+        "mainframes",
+        "IBM",
+        "Linux",
+        "systems architecture",
+        "high availability"
+      ],
+      "comments_count": 5,
+      "merged_sources": [],
+      "artifacts": {
+        "zh": {
+          "title": "IBM 大型机如何运行并延续至今",
+          "blocks": [
+            {
+              "id": "summary",
+              "title": "摘要",
+              "content": "Ars Technica 的一篇技术解析文章介绍了 IBM 大型机的运行方式及其持续使用的原因，内容涵盖 z/OS、逻辑分区（LPAR）、s390x 上的 Linux 以及容错特性。文章发表于 2023 年，其中将 z16 描述为最新机型，但评论者指出该机型已被 z17 取代。",
+              "primary": true,
+              "source_refs": []
+            },
+            {
+              "id": "background",
+              "title": "背景",
+              "content": "大型机长期用于银行和金融等对可靠性要求高的场景，其架构通过逻辑分区和专用操作系统支持多工作负载隔离运行。该文章在 2023 年 7 月曾于 Hacker News 引发讨论，本次是同一文章的再次分享。",
+              "primary": false,
+              "source_refs": []
+            },
+            {
+              "id": "impact",
+              "title": "影响",
+              "content": "对于评估大型机平台的用户，文章中的机型信息已过时，需以 z17 等当前产品为准；同时，评论者提到 s390x 上的 Linux 使用正在增加，并可与 LPAR 结合复用硬件资源。",
+              "primary": false,
+              "source_refs": []
+            },
+            {
+              "id": "community_discussion",
+              "title": "社区讨论",
+              "content": "有评论者认为文章已略显过时，并分享在大型机上运行 OpenShift 和安装 RHEL 的正面体验，称 LPAR 与 Linux 的组合能复用大量硬件。另有从业者指出，高端 Power 服务器也具备类似大型机的容错能力，例如在时钟、服务处理器或整个 CPU 核心失效时继续运行，但该评论者提醒这并非其专业领域。还有评论者询问大型机是否用于银行金融之外的科研或工程计算，以及可靠性优势是否值得。",
+              "primary": false,
+              "source_refs": []
+            }
+          ],
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": "hackernews:story:51036098",
+      "title": "Dutch court orders Meta to halt sales of smart glasses in the Netherlands",
+      "url": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/",
+      "source_type": "hackernews",
+      "source_label": "jacquesm",
+      "category": "global-tech",
+      "profile": "tech-news",
+      "author": "jacquesm",
+      "published_at": "2026-12-24T11:23:22+00:00",
+      "score": 7.0,
+      "reason": "A court-ordered sales halt for a major consumer AI/wearable product is a significant legal and industry development with implications for privacy, surveillance, and hardware design; the large, substantive community debate adds context, though the item itself is a news report rather than a technical deep-dive.",
+      "analysis_summary": "A Dutch court has ordered Meta to stop selling its smart glasses in the Netherlands, raising questions about covert recording and bystander privacy.",
+      "tags": [
+        "privacy",
+        "wearables",
+        "regulation",
+        "Meta",
+        "surveillance"
+      ],
+      "comments_count": 5,
+      "merged_sources": [],
+      "artifacts": {
+        "zh": {
+          "title": "荷兰法院下令Meta停止在荷兰销售智能眼镜",
+          "blocks": [
+            {
+              "id": "summary",
+              "title": "事件概要",
+              "content": "荷兰一家法院于12月24日下令Meta立即停止在荷兰销售其智能眼镜，裁定这些内置摄像头的设备对隐私构成威胁。法院认为，消费者日常佩戴Meta眼镜会使旁观者不得不自行判断对方戴的是普通眼镜还是Meta眼镜，并检查能否看到LED指示灯，以确认自己是否正在被拍摄。该命令要求立即执行，但报道未说明禁令的适用范围、期限或Meta是否会上诉。",
+              "primary": true,
+              "source_refs": []
+            },
+            {
+              "id": "background",
+              "title": "背景",
+              "content": "Meta的智能眼镜将摄像头集成在Ray-Ban等外观接近普通眼镜的镜框中，并配有用于提示拍摄状态的LED指示灯。此前荷兰消费者团体已就此类设备提起诉讼，法院此次裁定正是围绕旁观者难以分辨设备是否在录制这一问题展开。",
+              "primary": false,
+              "source_refs": [
+                "tool-1-1",
+                "tool-1-2",
+                "tool-1-3"
+              ]
+            },
+            {
+              "id": "impact",
+              "title": "影响",
+              "content": "对荷兰消费者而言，该命令意味着Meta智能眼镜的销售渠道需立即中止，购买和佩戴相关产品的可得性受到影响；对Meta而言，这是其可穿戴设备在欧盟市场遭遇的直接销售限制。",
+              "primary": false,
+              "source_refs": []
+            },
+            {
+              "id": "community_discussion",
+              "title": "社区讨论",
+              "content": "有评论者援引判决理由，认为要求旁观者自行辨认眼镜类型和LED指示灯，把判断是否被拍摄的负担转嫁给了公众。另一些评论者质疑，商店监控和口袋里的手机摄像头同样在拍摄，为何只针对Meta眼镜；也有人指出，荷兰刑法第139a–b条和第441b条已禁止秘密拍摄陌生人及录制音频，相关行为本就违法。还有评论者提到，诉讼对象除Meta外还包括眼镜制造商Luxottica，而Meta设备所依托的Ray-Ban品牌在男性中颇具号召力。",
+              "primary": false,
+              "source_refs": []
+            }
+          ],
+          "sources": [
+            {
+              "id": "tool-1-1",
+              "title": "Dutch court orders Meta to halt sales of smart glasses in ...",
+              "url": "https://www.cnbc.com/2026/12/24/dutch-court-meta-halt-sales-smart-glasses-netherlands.html"
+            },
+            {
+              "id": "tool-1-2",
+              "title": "Meta ordered to halt sales of smart glasses in the Netherlands",
+              "url": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/"
+            },
+            {
+              "id": "tool-1-3",
+              "title": "Dutch court bans sales of Meta glasses in the Netherlands ...",
+              "url": "https://wtop.com/world/2026/12/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-citing-privacy-concerns/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rss:sspai.com_feed:592f923e56cdc7be",
+      "title": "派早报：腾讯混元发布 Hy4.1 flash 模型等",
+      "url": "https://sspai.com/post/121513",
+      "source_type": "rss",
+      "source_label": "少数派",
+      "category": "cn-tech",
+      "profile": "cn-tech",
+      "author": "少数派编辑部",
+      "published_at": "2026-12-25T00:49:03+00:00",
+      "score": 7.0,
+      "reason": "主流厂商模型迭代并开放权重，含具体架构参数、上下文长度、基准成绩与成本变化，信息密度高；但属常规版本迭代而非重大突破，且部分数据来自厂商自述。",
+      "analysis_summary": "腾讯混元发布并开放 Hy4.1 flash 模型权重，MoE 架构约 2200 亿总参数、100 万 Token 上下文，办公与电脑操作能力提升且维持原 API 定价，但单次任务中位成本翻倍。",
+      "tags": [
+        "腾讯混元",
+        "MoE",
+        "模型发布",
+        "Agent",
+        "基准评测"
+      ],
+      "comments_count": 0,
+      "merged_sources": [],
+      "artifacts": {
+        "zh": {
+          "title": "腾讯混元发布 Hy4.1 flash 并开放权重",
+          "blocks": [
+            {
+              "id": "summary",
+              "title": "核心变化",
+              "content": "腾讯混元于 12 月 24 日发布并开放 Hy4.1 flash 模型权重。该模型采用 MoE 架构，总参数约 2200 亿（含约 640 亿 Engram 参数），每 Token 激活约 120 亿，原生支持文本与图像输入，上下文窗口最长 100 万 Token。官方称其在办公、前端编程和自动电脑操作上较 Hy4 flash 提升，OSWorld 2.1 任务成功率由 68.1% 升至 74.9%，API 定价维持每百万 Token 输入 0.5 元、输出 2 元、缓存命中 0.02 元。第三方 Arena 数据显示其 Agent Arena Index 为 1106 分、82 款模型中排第 39，但单次任务中位成本由 0.03 美元升至 0.06 美元。",
+              "primary": true,
+              "source_refs": []
+            },
+            {
+              "id": "background",
+              "title": "背景",
+              "content": "Hy4.1 flash 是 Hy4 flash 的迭代版本，腾讯称此次扩大了后训练规模，并将 WorkBuddy 的智能体运行框架引入强化学习过程。模型已接入 WorkBuddy、元宝、ima、企业微信智能助理大圆、QQ、Marvis 和腾讯新闻等产品，并通过腾讯云 TokenHub、OpenRouter 提供 API，同时支持 OpenCode、Hermes Agent 等开发工具。",
+              "primary": false,
+              "source_refs": []
+            },
+            {
+              "id": "impact",
+              "title": "实际影响",
+              "content": "开发者可通过 Hugging Face、ModelScope 和 AtomGit 获取标准版及 INT4 量化版权重，vLLM 和 SGLang 已完成适配，本地部署与自建推理的门槛降低。但按 Arena 数据，单次任务中位成本翻倍，长上下文与智能体场景的实际开销需自行评估。",
+              "primary": false,
+              "source_refs": []
+            }
+          ],
+          "sources": []
+        }
+      }
+    }
+  ],
+  "markdown": {
+    "zh": "# Horizon 每日速递 - 2026-12-25\n\n> 从 26 条内容中筛选出 6 条重要资讯。\n\n---\n\n**科技新闻**\n1. [研究者披露基于 TLS 漏洞的完整零点击 AirDrop 攻击链](#item-tech-news-1) ⭐️ 8.0/10\n2. [上游 anacron 自 2025 年 12 月起被植入后门](#item-tech-news-2) ⭐️ 8.0/10\n3. [Arm Hackintosh 搭配 AMD RDNA3 的自定义 Metal 驱动](#item-tech-news-3) ⭐️ 7.0/10\n4. [IBM 大型机如何运行并延续至今](#item-tech-news-4) ⭐️ 7.0/10\n5. [荷兰法院下令 Meta 停止在荷兰销售智能眼镜](#item-tech-news-5) ⭐️ 7.0/10\n\n**中文科技与 AI 情报**\n1. [腾讯混元发布 Hy4.1 flash 并开放权重](#item-cn-tech-1) ⭐️ 7.0/10\n\n---\n\n## 科技新闻\n\n<a id=\"item-tech-news-1\"></a>\n### [研究者披露基于 TLS 漏洞的完整零点击 AirDrop 攻击链](https://calif.io/research/airdrop) ⭐️ 8.0/10\n\n一名研究者公开了一条完整的零点击 AirDrop 攻击链：先利用 TLS 漏洞伪造身份，使 AirDrop 接受并自动打开恶意 PDF，再结合 PDF 查看器漏洞、沙箱逃逸和内核漏洞实现代码执行。该研究属于漏洞披露与演示，而非已确认的大规模在野利用；研究者同时讨论了 iOS 的沙箱机制和 Lockdown Mode 等缓解措施。\n\nhackernews · tech234a · 12月24日 21:42 · [社区讨论](https://news.ycombinator.com/item?id=51043148)\n\n**「背景」** 该攻击链由五个环节组成：TLS 漏洞让攻击设备冒充手机所有者，AirDrop 因此接受并打开 PDF，随后串联 PDF 查看器漏洞、沙箱逃逸和内核漏洞。Lockdown Mode 会限制 iOS 和 iPadOS 应用的安全相关功能，并在接收 AirDrop 文件时要求用户确认，但研究者指出伪造身份仍可生效。\n\n**「影响」** 对 iOS 用户而言，开启 Lockdown Mode 可阻止 AirDrop 自动接收文件，但无法阻止攻击者伪造身份发起请求，因此仍需对看似来自自己设备或联系人的 AirDrop 请求保持警惕。\n\n**「社区讨论」** 有评论者质疑 iOS 为何频繁受到 PDF 查看器类漏洞影响，并认为该组件应被沙箱隔离；也有人指出此类 PDF 漏洞并非 iOS 独有，但 AirDrop 漏洞与 PDF 漏洞的组合尤其危险。另有评论者关注研究者是否已向 Apple 披露其持有的三个关键 iOS 漏洞，包括一个沙箱逃逸。\n\n<details><summary>参考链接</summary>\n<ul>\n<li><a href=\"https://calif.io/research/airdrop\">A full 0 - click AirDrop chain from a TLS bug , plus a second attack...</a></li>\n<li><a href=\"https://news.ycombinator.com/item?id=51043148\">A full 0 - click AirDrop chain from a TLS bug | Hacker News</a></li>\n<li><a href=\"https://support.apple.com/en-us/105120\">About Lockdown Mode - Apple Support</a></li>\n\n</ul>\n</details>\n\n**标签**: `#security`, `#iOS`, `#AirDrop`, `#TLS`, `#exploit-research`\n\n---\n\n<a id=\"item-tech-news-2\"></a>\n### [上游 anacron 自 2025 年 12 月起被植入后门](https://www.openwall.com/lists/oss-security/2026/12/24/12) ⭐️ 8.0/10\n\n一份 oss-security 报告披露，上游 anacron 的 2.3-46 至 2.3-53 版本存在后门，攻击者可让一个符合特定 SHA-256 哈希的 4KB 载荷以 root 身份运行。受影响范围仅限这些较新版本，Debian 稳定版（trixie 为 2.3-43）不受影响，但 Ubuntu 26.10 和 Kali Linux 已发布受影响软件包。\n\nhackernews · amlweems · 12月24日 19:48 · [社区讨论](https://news.ycombinator.com/item?id=51041924)\n\n**「背景」** anacron 是面向不常开机的桌面和笔记本系统的定时任务工具，常作为 task-desktop、task-laptop 等默认任务的依赖被安装。据 oss-security 报告，该后门是在审计 Debian 软件包时发现的，影响 2.3-46 至 2.3-53 版本，可让攻击者以 root 身份运行一个匹配特定 SHA-256 哈希的 4KB 载荷。\n\n**「影响与排查」** Debian 稳定版用户不受影响，但 Ubuntu 26.10 桌面版默认安装 anacron，Ubuntu 27.04 每日构建和 Debian testing 的 live 镜像也包含该软件包，这些环境的用户应核对版本。有评论者指出，按 4096 字节大小在 /tmp 中查找载荷可能失效，因为 anacron 会为文件添加邮件头，使其增长到约 4300 字节；他建议改用 grep 搜索载荷中的特定 Message-ID 字符串，前提是文件尚未被删除。\n\n**「社区讨论」** 有评论者质疑，为何这样一个老旧稳定软件包会合入如此大的改动，并怀疑审查流于形式。另有评论者好奇攻击目标：该后门需要攻击者能向 /tmp 写入文件，且依赖多个环节，因此其实际利用场景并不明确。\n\n<details><summary>参考链接</summary>\n<ul>\n<li><a href=\"https://www.openwall.com/lists/oss-security/2026/12/24/12\">oss - security - backdoor in upstream anacron since Dec 2025</a></li>\n<li><a href=\"https://berryheberg.com/blog/anacron-backdoor-debian-ubuntu-26-10\">Anacron: a backdoor hidden in Debian for a year, Ubuntu 26.10 ...</a></li>\n<li><a href=\"https://www.cyberkendra.com/2026/12/anacron-backdoor-cve-2026-159651.html\">Anacron Backdoor CVE-2026-159651 Hits Ubuntu 26.10, Debian</a></li>\n<li><a href=\"https://securityonline.info/anacron-backdoor-debian-ubuntu/\">Anacron Backdoor in Debian and Ubuntu Can Run Code as Root</a></li>\n\n</ul>\n</details>\n\n**标签**: `#security`, `#supply-chain`, `#linux`, `#open-source`, `#vulnerability`\n\n---\n\n<a id=\"item-tech-news-3\"></a>\n### [Arm Hackintosh 搭配 AMD RDNA3 的自定义 Metal 驱动](https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/) ⭐️ 7.0/10\n\nJeff Geerling 记录了一台基于 Arm 的 Hackintosh，通过自定义 Metal 驱动让 AMD RDNA3 GPU 在 macOS 下工作。由于 Metal 的驱动要求没有公开文档，这一实现属于技术上的新尝试；文章给出了具体实现细节，并提到可用社区提供的 metal2vulkan 一致性测试套件进行验证。该方案面向 Hackintosh 爱好者，属于小众领域。\n\nhackernews · trollied · 12月24日 15:42 · [社区讨论](https://news.ycombinator.com/item?id=51039008)\n\n**「背景」** Metal 是苹果的图形与计算 API，但苹果并未向 GPU 驱动作者公开其驱动接口规范，因此为第三方 GPU 编写 Metal 驱动需要大量逆向工作。Hackintosh 社区此前主要围绕 Intel 平台，苹果转向自研 Arm 芯片并逐步放弃 Intel 支持后，这类项目一度被认为难以为继。\n\n**「影响」** 对 Hackintosh 用户而言，这意味着在 Arm 平台上使用 AMD 独立显卡成为可能，但该方案不受苹果支持，且依赖未公开的驱动接口，兼容性和稳定性需要自行验证。\n\n**「社区讨论」** 评论者 steelbrain 指出 Metal 缺少面向 GPU 驱动作者的规范，并建议用其 metal2vulkan 一致性测试套件验证该驱动。另有评论者认为，苹果放弃 Intel 支持后 Hackintosh 并未终结，但成本可能更高；也有人质疑这一方向，认为苹果硬件本身已是最佳选择。\n\n**标签**: `#hackintosh`, `#gpu-drivers`, `#metal`, `#arm`, `#amd-rdna3`\n\n---\n\n<a id=\"item-tech-news-4\"></a>\n### [IBM 大型机如何运行并延续至今](https://arstechnica.com/information-technology/2023/07/the-ibm-mainframe-how-it-runs-and-why-it-survives/) ⭐️ 7.0/10\n\nArs Technica 的一篇技术解析文章介绍了 IBM 大型机的运行方式及其持续使用的原因，内容涵盖 z/OS、逻辑分区（LPAR）、s390x 上的 Linux 以及容错特性。文章发表于 2023 年，其中将 z16 描述为最新机型，但评论者指出该机型已被 z17 取代。\n\nhackernews · abixb · 12月24日 03:58 · [社区讨论](https://news.ycombinator.com/item?id=51032936)\n\n**「背景」** 大型机长期用于银行和金融等对可靠性要求高的场景，其架构通过逻辑分区和专用操作系统支持多工作负载隔离运行。该文章在 2023 年 7 月曾于 Hacker News 引发讨论，本次是同一文章的再次分享。\n\n**「影响」** 对于评估大型机平台的用户，文章中的机型信息已过时，需以 z17 等当前产品为准；同时，评论者提到 s390x 上的 Linux 使用正在增加，并可与 LPAR 结合复用硬件资源。\n\n**「社区讨论」** 有评论者认为文章已略显过时，并分享在大型机上运行 OpenShift 和安装 RHEL 的正面体验，称 LPAR 与 Linux 的组合能复用大量硬件。另有从业者指出，高端 Power 服务器也具备类似大型机的容错能力，例如在时钟、服务处理器或整个 CPU 核心失效时继续运行，但该评论者提醒这并非其专业领域。还有评论者询问大型机是否用于银行金融之外的科研或工程计算，以及可靠性优势是否值得。\n\n**标签**: `#mainframes`, `#IBM`, `#Linux`, `#systems architecture`, `#high availability`\n\n---\n\n<a id=\"item-tech-news-5\"></a>\n### [荷兰法院下令 Meta 停止在荷兰销售智能眼镜](https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/) ⭐️ 7.0/10\n\n荷兰一家法院于 12 月 24 日下令 Meta 立即停止在荷兰销售其智能眼镜，裁定这些内置摄像头的设备对隐私构成威胁。法院认为，消费者日常佩戴 Meta 眼镜会使旁观者不得不自行判断对方戴的是普通眼镜还是 Meta 眼镜，并检查能否看到 LED 指示灯，以确认自己是否正在被拍摄。该命令要求立即执行，但报道未说明禁令的适用范围、期限或 Meta 是否会上诉。\n\nhackernews · jacquesm · 12月24日 11:23 · [社区讨论](https://news.ycombinator.com/item?id=51036098)\n\n**「背景」** Meta 的智能眼镜将摄像头集成在 Ray-Ban 等外观接近普通眼镜的镜框中，并配有用于提示拍摄状态的 LED 指示灯。此前荷兰消费者团体已就此类设备提起诉讼，法院此次裁定正是围绕旁观者难以分辨设备是否在录制这一问题展开。\n\n**「影响」** 对荷兰消费者而言，该命令意味着 Meta 智能眼镜的销售渠道需立即中止，购买和佩戴相关产品的可得性受到影响；对 Meta 而言，这是其可穿戴设备在欧盟市场遭遇的直接销售限制。\n\n**「社区讨论」** 有评论者援引判决理由，认为要求旁观者自行辨认眼镜类型和 LED 指示灯，把判断是否被拍摄的负担转嫁给了公众。另一些评论者质疑，商店监控和口袋里的手机摄像头同样在拍摄，为何只针对 Meta 眼镜；也有人指出，荷兰刑法第 139a–b 条和第 441b 条已禁止秘密拍摄陌生人及录制音频，相关行为本就违法。还有评论者提到，诉讼对象除 Meta 外还包括眼镜制造商 Luxottica，而 Meta 设备所依托的 Ray-Ban 品牌在男性中颇具号召力。\n\n<details><summary>参考链接</summary>\n<ul>\n<li><a href=\"https://www.cnbc.com/2026/12/24/dutch-court-meta-halt-sales-smart-glasses-netherlands.html\">Dutch court orders Meta to halt sales of smart glasses in ...</a></li>\n<li><a href=\"https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/\">Meta ordered to halt sales of smart glasses in the Netherlands</a></li>\n<li><a href=\"https://wtop.com/world/2026/12/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-citing-privacy-concerns/\">Dutch court bans sales of Meta glasses in the Netherlands ...</a></li>\n\n</ul>\n</details>\n\n**标签**: `#privacy`, `#wearables`, `#regulation`, `#Meta`, `#surveillance`\n\n---\n\n## 中文科技与 AI 情报\n\n<a id=\"item-cn-tech-1\"></a>\n### [腾讯混元发布 Hy4.1 flash 并开放权重](https://sspai.com/post/121513) ⭐️ 7.0/10\n\n腾讯混元于 12 月 24 日发布并开放 Hy4.1 flash 模型权重。该模型采用 MoE 架构，总参数约 2200 亿（含约 640 亿 Engram 参数），每 Token 激活约 120 亿，原生支持文本与图像输入，上下文窗口最长 100 万 Token。官方称其在办公、前端编程和自动电脑操作上较 Hy4 flash 提升，OSWorld 2.1 任务成功率由 68.1% 升至 74.9%，API 定价维持每百万 Token 输入 0.5 元、输出 2 元、缓存命中 0.02 元。第三方 Arena 数据显示其 Agent Arena Index 为 1106 分、82 款模型中排第 39，但单次任务中位成本由 0.03 美元升至 0.06 美元。\n\nrss · 少数派 · 12月25日 00:49\n\n**「背景」** Hy4.1 flash 是 Hy4 flash 的迭代版本，腾讯称此次扩大了后训练规模，并将 WorkBuddy 的智能体运行框架引入强化学习过程。模型已接入 WorkBuddy、元宝、ima、企业微信智能助理大圆、QQ、Marvis 和腾讯新闻等产品，并通过腾讯云 TokenHub、OpenRouter 提供 API，同时支持 OpenCode、Hermes Agent 等开发工具。\n\n**「实际影响」** 开发者可通过 Hugging Face、ModelScope 和 AtomGit 获取标准版及 INT4 量化版权重，vLLM 和 SGLang 已完成适配，本地部署与自建推理的门槛降低。但按 Arena 数据，单次任务中位成本翻倍，长上下文与智能体场景的实际开销需自行评估。\n\n**标签**: `#腾讯混元`, `#MoE`, `#模型发布`, `#Agent`, `#基准评测`\n\n---\n\n"
+  }
+}
