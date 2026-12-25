@@ -1,23 +1,23 @@
 {
-  "updated_at": "2026-12-25T03:18:05.789628+00:00",
+  "updated_at": "2026-12-25T23:01:59.883478+00:00",
   "count": 2,
   "digests": [
     {
       "date": "2026-12-25",
-      "generated_at": "2026-12-25T03:18:05.789628+00:00",
+      "generated_at": "2026-12-25T23:01:59.883478+00:00",
       "languages": [
         "zh"
       ],
-      "total_fetched": 26,
-      "selected_count": 6,
+      "total_fetched": 25,
+      "selected_count": 3,
       "profiles": [
         "cn-tech",
         "tech-news"
       ],
       "top_titles": [
-        "研究者披露基于 TLS 漏洞的完整零点击 AirDrop 攻击链",
-        "上游 anacron 自 2025 年 12 月起被植入后门",
-        "Arm Hackintosh 搭配 AMD RDNA3 的自定义 Metal 驱动"
+        "Freenet 1.0 发布：Rust/WebAssembly 重写版",
+        "《Grug Brained Developer》重被热议：复杂性是软件开发的头号敌人",
+        "腾讯混元开放 Hy4.1 flash 权重"
       ],
       "path": "digests/2026-12-25.json"
     },

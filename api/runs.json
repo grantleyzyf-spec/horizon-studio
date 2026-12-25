@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-25T03:18:05.789628+00:00",
+  "updated_at": "2026-12-25T23:01:59.883478+00:00",
   "runs": [
     {
       "date": "2026-12-25",
-      "generated_at": "2026-12-25T03:18:05.789628+00:00",
+      "generated_at": "2026-12-25T23:01:59.883478+00:00",
       "status": "success",
       "languages": [
         "zh"
       ],
-      "total_fetched": 26,
-      "selected_count": 6,
+      "total_fetched": 25,
+      "selected_count": 3,
       "fetch_report": {
         "status": "success",
         "attempted": 6,
@@ -17,17 +17,17 @@
         "empty": 2,
         "failed": 0,
         "partial_failure": 0,
-        "item_count": 26,
+        "item_count": 25,
         "sources": [
           {
             "source": "Hacker News",
             "status": "success",
-            "item_count": 7
+            "item_count": 5
           },
           {
             "source": "RSS Feeds",
             "status": "success",
-            "item_count": 5
+            "item_count": 7
           },
           {
             "source": "Reddit",
@@ -42,24 +42,24 @@
           {
             "source": "Chinese Sources",
             "status": "success",
-            "item_count": 9
+            "item_count": 7
           },
           {
             "source": "real200 Truth Index",
             "status": "success",
-            "item_count": 5
+            "item_count": 6
           }
         ]
       },
       "token_usage": {
-        "total_tokens": 56147,
-        "input_tokens": 48701,
-        "output_tokens": 7446,
+        "total_tokens": 42245,
+        "input_tokens": 37724,
+        "output_tokens": 4521,
         "per_provider": {
           "deepseek": {
-            "total": 56147,
-            "input_tokens": 48701,
-            "output_tokens": 7446
+            "total": 42245,
+            "input_tokens": 37724,
+            "output_tokens": 4521
           }
         }
       },
@@ -95,11 +95,18 @@
       ],
       "real200_guard": {
         "enabled": true,
-        "checked": 21,
-        "passed": 21,
-        "dropped": 0,
-        "skipped": 5,
-        "dropped_items": []
+        "checked": 19,
+        "passed": 18,
+        "dropped": 1,
+        "skipped": 6,
+        "dropped_items": [
+          {
+            "id": "chinese:juejin:7722795138578219058",
+            "title": "jquick-pdf 工程竣工结算书实战",
+            "url": "https://juejin.cn/post/7722795138578219058",
+            "reason": "empty_spa_shell_words_2"
+          }
+        ]
       }
     },
     {
