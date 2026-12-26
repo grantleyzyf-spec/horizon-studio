@@ -1,25 +1,23 @@
 {
-  "updated_at": "2026-12-25T23:01:59.883478+00:00",
+  "updated_at": "2026-12-26T03:15:48.875072+00:00",
   "count": 2,
   "digests": [
     {
-      "date": "2026-12-25",
-      "generated_at": "2026-12-25T23:01:59.883478+00:00",
+      "date": "2026-12-26",
+      "generated_at": "2026-12-26T03:15:48.875072+00:00",
       "languages": [
         "zh"
       ],
       "total_fetched": 25,
-      "selected_count": 3,
+      "selected_count": 2,
       "profiles": [
-        "cn-tech",
         "tech-news"
       ],
       "top_titles": [
-        "Freenet 1.0 发布：Rust/WebAssembly 重写版",
-        "《Grug Brained Developer》重被热议：复杂性是软件开发的头号敌人",
-        "腾讯混元开放 Hy4.1 flash 权重"
+        "Freenet 1.0 发布：Rust 重写的去中心化网络",
+        "《Grug Brained Developer》：反对不必要复杂度的经典文章"
       ],
-      "path": "digests/2026-12-25.json"
+      "path": "digests/2026-12-26.json"
     },
     {
       "date": "2026-12-22",

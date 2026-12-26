@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-25T23:01:59.883478+00:00",
+  "updated_at": "2026-12-26T03:15:48.875072+00:00",
   "runs": [
     {
-      "date": "2026-12-25",
-      "generated_at": "2026-12-25T23:01:59.883478+00:00",
+      "date": "2026-12-26",
+      "generated_at": "2026-12-26T03:15:48.875072+00:00",
       "status": "success",
       "languages": [
         "zh"
       ],
       "total_fetched": 25,
-      "selected_count": 3,
+      "selected_count": 2,
       "fetch_report": {
         "status": "success",
         "attempted": 6,
@@ -22,12 +22,12 @@
           {
             "source": "Hacker News",
             "status": "success",
-            "item_count": 5
+            "item_count": 9
           },
           {
             "source": "RSS Feeds",
             "status": "success",
-            "item_count": 7
+            "item_count": 4
           },
           {
             "source": "Reddit",
@@ -47,19 +47,19 @@
           {
             "source": "real200 Truth Index",
             "status": "success",
-            "item_count": 6
+            "item_count": 5
           }
         ]
       },
       "token_usage": {
-        "total_tokens": 42245,
-        "input_tokens": 37724,
-        "output_tokens": 4521,
+        "total_tokens": 29768,
+        "input_tokens": 25592,
+        "output_tokens": 4176,
         "per_provider": {
           "deepseek": {
-            "total": 42245,
-            "input_tokens": 37724,
-            "output_tokens": 4521
+            "total": 29768,
+            "input_tokens": 25592,
+            "output_tokens": 4176
           }
         }
       },
@@ -95,18 +95,11 @@
       ],
       "real200_guard": {
         "enabled": true,
-        "checked": 19,
-        "passed": 18,
-        "dropped": 1,
-        "skipped": 6,
-        "dropped_items": [
-          {
-            "id": "chinese:juejin:7722795138578219058",
-            "title": "jquick-pdf 工程竣工结算书实战",
-            "url": "https://juejin.cn/post/7722795138578219058",
-            "reason": "empty_spa_shell_words_2"
-          }
-        ]
+        "checked": 20,
+        "passed": 20,
+        "dropped": 0,
+        "skipped": 5,
+        "dropped_items": []
       }
     },
     {

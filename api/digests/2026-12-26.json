@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T03:15:48.875072+00:00",
+  "languages": [
+    "zh"
+  ],
+  "total_fetched": 25,
+  "selected_count": 2,
+  "profiles": [
+    "tech-news"
+  ],
+  "categories": [
+    "global-tech"
+  ],
+  "items": [
+    {
+      "id": "hackernews:story:51052051",
+      "title": "Freenet 1.0",
+      "url": "https://freenet.org/about/news/freenet-1-0/",
+      "source_type": "hackernews",
+      "source_label": "theanonymousone",
+      "category": "global-tech",
+      "profile": "tech-news",
+      "author": "theanonymousone",
+      "published_at": "2026-12-25T18:01:56+00:00",
+      "score": 7.0,
+      "reason": "A 1.0 release of a long-running decentralized peer-to-peer platform is a notable milestone, and the discussion adds substantive context (the Rust rewrite, the Hyphanet rename, and concrete usability complaints about intrusive installation and uninstall behavior). It is high-value for readers interested in decentralized systems and open source, though the supplied content is thin on technical detail and the release's broader impact is uncertain.",
+      "analysis_summary": "Freenet 1.0 marks the 1.0 release of the Rust-based successor to the original Freenet/Hyphanet project, drawing community discussion on its anonymity goals, architecture, and rough-edged installation experience.",
+      "tags": [
+        "decentralized systems",
+        "open source",
+        "peer-to-peer",
+        "rust",
+        "privacy"
+      ],
+      "comments_count": 5,
+      "merged_sources": [],
+      "artifacts": {
+        "zh": {
+          "title": "Freenet 1.0 发布：Rust 重写的去中心化网络",
+          "blocks": [
+            {
+              "id": "summary",
+              "title": "核心变化",
+              "content": "Freenet 1.0 已发布，这是由 Ian Clarke 主导、以 Rust 重写的去中心化网络项目，定位为“去中心化的万维网替代品”，允许开发者在不依赖服务器的情况下构建实时应用。该项目与早期 Java 实现的 Freenet 并非同一代码库：原项目已更名为 Hyphanet，而名为 Locutus 的项目改用了 Freenet 这一名称。社区讨论集中在匿名性是否足够、WebAssembly 架构，以及安装与卸载体验过于侵入等问题上。",
+              "primary": true,
+              "source_refs": []
+            },
+            {
+              "id": "background",
+              "title": "背景",
+              "content": "Hyphanet 自 2000 年起持续开发，其 0.7 版本于 2008 年发布，引入了对 darknet 运行模式的支持。据社区评论，今天的 Freenet 是同一作者 Ian Clarke 的 Rust 重写版本，而原项目已改名为 Hyphanet。",
+              "primary": false,
+              "source_refs": [
+                "tool-2-1"
+              ]
+            },
+            {
+              "id": "impact",
+              "title": "影响",
+              "content": "据 Freenet 官方说明，该平台让开发者无需服务器即可构建实时应用，且包括应用创建者在内的任何人都不会对用户拥有固有控制权；其模型更接近一个可编程的分布式哈希表，数据更新规则由应用开发者以 WebAssembly 指定。",
+              "primary": false,
+              "source_refs": [
+                "tool-3-1",
+                "tool-3-2"
+              ]
+            },
+            {
+              "id": "community_discussion",
+              "title": "社区讨论",
+              "content": "有评论者认为，若 Freenet 无法提供强匿名性，它相对现有互联网就缺乏独特价值，并指出匿名性同时带来言论自由与有害内容。另有用户报告，执行 `freenet service uninstall` 并关闭 macOS 应用后服务仍在运行，最终需要手动删除 root 所有的符号链接，认为当前版本过于侵入。还有评论者赞赏其基于 WebAssembly，但抱怨各平台使用各自定制的 ABI，使工具链难以自动支持宿主平台。",
+              "primary": false,
+              "source_refs": []
+            }
+          ],
+          "sources": [
+            {
+              "id": "tool-2-1",
+              "title": "Hyphanet - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Hyphanet"
+            },
+            {
+              "id": "tool-3-1",
+              "title": "Freenet 1 . 0 | Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51052051"
+            },
+            {
+              "id": "tool-3-2",
+              "title": "Freenet 1 . 0 | Freenet",
+              "url": "https://freenet.org/about/news/freenet-1-0/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hackernews:story:51049398",
+      "title": "The Grug Brained Developer (2022)",
+      "url": "https://grugbrain.dev/",
+      "source_type": "hackernews",
+      "source_label": "tosh",
+      "category": "global-tech",
+      "profile": "tech-news",
+      "author": "tosh",
+      "published_at": "2026-12-25T13:35:44+00:00",
+      "score": 7.0,
+      "reason": "A well-known, substantive essay on software complexity and engineering judgment, with a distinctive voice and concrete heuristics. It is valuable and widely discussed, though it is an opinion piece rather than a new technical development or research result.",
+      "analysis_summary": "The Grug Brained Developer is a widely read essay arguing for simplicity and against unnecessary complexity in software engineering, drawing on hard-won experience.",
+      "tags": [
+        "software engineering",
+        "complexity",
+        "programming",
+        "architecture",
+        "developer culture"
+      ],
+      "comments_count": 5,
+      "merged_sources": [],
+      "artifacts": {
+        "zh": {
+          "title": "《Grug Brained Developer》：反对不必要复杂度的经典文章",
+          "blocks": [
+            {
+              "id": "summary",
+              "title": "核心内容",
+              "content": "《Grug Brained Developer》是一篇广为流传的软件工程随笔，主张以简单对抗不必要的复杂度，并给出若干来自长期实践的具体经验法则。文章以独特的“原始人”口吻写成，强调工程判断而非新技术或研究结果，因此更适合作为观点性读物而非可验证的技术进展。",
+              "primary": true,
+              "source_refs": []
+            },
+            {
+              "id": "background",
+              "title": "背景",
+              "content": "该文最初发表于 2022 年，长期被开发者社区当作讨论软件复杂度的入门读物。它讨论的是代码可维护性与架构取舍这类长期存在的问题，而非某个具体产品或版本的变化。",
+              "primary": false,
+              "source_refs": []
+            },
+            {
+              "id": "impact",
+              "title": "实际影响",
+              "content": "对开发者而言，文章的价值在于提供可操作的判断标准：在编写代码时考虑五年后接手维护的人，并在毫秒级性能并非关键时优先选择简单、显式的实现。",
+              "primary": false,
+              "source_refs": []
+            },
+            {
+              "id": "community_discussion",
+              "title": "社区讨论",
+              "content": "有评论者认同“复杂度非常非常糟糕”和显式表达的原则，并建议初级工程师在写代码时设想五年后维护者的处境。也有评论者提出不同看法，认为许多“意大利面式”代码库恰恰源于过多简单增量改动的层层叠加，即抽象和架构不足，而非过度设计。",
+              "primary": false,
+              "source_refs": []
+            }
+          ],
+          "sources": []
+        }
+      }
+    }
+  ],
+  "markdown": {
+    "zh": "# Horizon 每日速递 - 2026-12-26\n\n> 从 25 条内容中筛选出 2 条重要资讯。\n\n---\n\n**科技新闻**\n1. [Freenet 1.0 发布：Rust 重写的去中心化网络](#item-tech-news-1) ⭐️ 7.0/10\n2. [《Grug Brained Developer》：反对不必要复杂度的经典文章](#item-tech-news-2) ⭐️ 7.0/10\n\n---\n\n## 科技新闻\n\n<a id=\"item-tech-news-1\"></a>\n### [Freenet 1.0 发布：Rust 重写的去中心化网络](https://freenet.org/about/news/freenet-1-0/) ⭐️ 7.0/10\n\nFreenet 1.0 已发布，这是由 Ian Clarke 主导、以 Rust 重写的去中心化网络项目，定位为“去中心化的万维网替代品”，允许开发者在不依赖服务器的情况下构建实时应用。该项目与早期 Java 实现的 Freenet 并非同一代码库：原项目已更名为 Hyphanet，而名为 Locutus 的项目改用了 Freenet 这一名称。社区讨论集中在匿名性是否足够、WebAssembly 架构，以及安装与卸载体验过于侵入等问题上。\n\nhackernews · theanonymousone · 12月25日 18:01 · [社区讨论](https://news.ycombinator.com/item?id=51052051)\n\n**「背景」** Hyphanet 自 2000 年起持续开发，其 0.7 版本于 2008 年发布，引入了对 darknet 运行模式的支持。据社区评论，今天的 Freenet 是同一作者 Ian Clarke 的 Rust 重写版本，而原项目已改名为 Hyphanet。\n\n**「影响」** 据 Freenet 官方说明，该平台让开发者无需服务器即可构建实时应用，且包括应用创建者在内的任何人都不会对用户拥有固有控制权；其模型更接近一个可编程的分布式哈希表，数据更新规则由应用开发者以 WebAssembly 指定。\n\n**「社区讨论」** 有评论者认为，若 Freenet 无法提供强匿名性，它相对现有互联网就缺乏独特价值，并指出匿名性同时带来言论自由与有害内容。另有用户报告，执行 \\`freenet service uninstall\\` 并关闭 macOS 应用后服务仍在运行，最终需要手动删除 root 所有的符号链接，认为当前版本过于侵入。还有评论者赞赏其基于 WebAssembly，但抱怨各平台使用各自定制的 ABI，使工具链难以自动支持宿主平台。\n\n<details><summary>参考链接</summary>\n<ul>\n<li><a href=\"https://en.wikipedia.org/wiki/Hyphanet\">Hyphanet - Wikipedia</a></li>\n<li><a href=\"https://news.ycombinator.com/item?id=51052051\">Freenet 1 . 0 | Hacker News</a></li>\n<li><a href=\"https://freenet.org/about/news/freenet-1-0/\">Freenet 1 . 0 | Freenet</a></li>\n\n</ul>\n</details>\n\n**标签**: `#decentralized systems`, `#open source`, `#peer-to-peer`, `#rust`, `#privacy`\n\n---\n\n<a id=\"item-tech-news-2\"></a>\n### [《Grug Brained Developer》：反对不必要复杂度的经典文章](https://grugbrain.dev/) ⭐️ 7.0/10\n\n《Grug Brained Developer》是一篇广为流传的软件工程随笔，主张以简单对抗不必要的复杂度，并给出若干来自长期实践的具体经验法则。文章以独特的“原始人”口吻写成，强调工程判断而非新技术或研究结果，因此更适合作为观点性读物而非可验证的技术进展。\n\nhackernews · tosh · 12月25日 13:35 · [社区讨论](https://news.ycombinator.com/item?id=51049398)\n\n**「背景」** 该文最初发表于 2022 年，长期被开发者社区当作讨论软件复杂度的入门读物。它讨论的是代码可维护性与架构取舍这类长期存在的问题，而非某个具体产品或版本的变化。\n\n**「实际影响」** 对开发者而言，文章的价值在于提供可操作的判断标准：在编写代码时考虑五年后接手维护的人，并在毫秒级性能并非关键时优先选择简单、显式的实现。\n\n**「社区讨论」** 有评论者认同“复杂度非常非常糟糕”和显式表达的原则，并建议初级工程师在写代码时设想五年后维护者的处境。也有评论者提出不同看法，认为许多“意大利面式”代码库恰恰源于过多简单增量改动的层层叠加，即抽象和架构不足，而非过度设计。\n\n**标签**: `#software engineering`, `#complexity`, `#programming`, `#architecture`, `#developer culture`\n\n---\n\n"
+  }
+}
