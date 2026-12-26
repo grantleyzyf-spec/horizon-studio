@@ -6,58 +6,39 @@ lang: zh
 ---
 
 {% raw %}
-> 从 25 条内容中筛选出 2 条重要资讯。
+> 从 23 条内容中筛选出 1 条重要资讯。
 
 ---
 
 **科技新闻**
-1. [Freenet 1.0 发布：Rust 重写的去中心化网络](#item-tech-news-1) ⭐️ 7.0/10
-2. [《Grug Brained Developer》：反对不必要复杂度的经典文章](#item-tech-news-2) ⭐️ 7.0/10
+1. [生物学的苦涩教训：算力并非总能取胜](#item-tech-news-1) ⭐️ 7.0/10
 
 ---
 
 ## 科技新闻
 
 <a id="item-tech-news-1"></a>
-### [Freenet 1.0 发布：Rust 重写的去中心化网络](https://freenet.org/about/news/freenet-1-0/) ⭐️ 7.0/10
+### [生物学的苦涩教训：算力并非总能取胜](https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology) ⭐️ 7.0/10
 
-Freenet 1.0 已发布，这是由 Ian Clarke 主导、以 Rust 重写的去中心化网络项目，定位为“去中心化的万维网替代品”，允许开发者在不依赖服务器的情况下构建实时应用。该项目与早期 Java 实现的 Freenet 并非同一代码库：原项目已更名为 Hyphanet，而名为 Locutus 的项目改用了 Freenet 这一名称。社区讨论集中在匿名性是否足够、WebAssembly 架构，以及安装与卸载体验过于侵入等问题上。
+一篇评论文章认为，生物学混乱、非标准化的物理基质限制了“苦涩教训”所代表的算力驱动 AI 范式。作者指出，生物系统缺乏计算机领域习以为常的简化与标准化条件，因此单纯扩大算力未必能像在软件任务中那样奏效。该文是观点性论述而非突破性研究或一手实验结果，其论证主要依赖从业者经验与概念分析。
 
-hackernews · theanonymousone · 12月25日 18:01 · [社区讨论](https://news.ycombinator.com/item?id=51052051)
+hackernews · JohnHammersley · 12月26日 14:51 · [社区讨论](https://news.ycombinator.com/item?id=51061657)
 
-**「背景」** Hyphanet 自 2000 年起持续开发，其 0.7 版本于 2008 年发布，引入了对 darknet 运行模式的支持。据社区评论，今天的 Freenet 是同一作者 Ian Clarke 的 Rust 重写版本，而原项目已改名为 Hyphanet。
+**「背景」** “苦涩教训”通常指：随着算力增长，依赖大规模计算和通用学习的方法往往胜过手工设计的领域知识。近期一篇预印本论文《Inductive Biases in Natural Systems》讨论了自然系统中的四类归纳偏置及其对人工系统的启示，包括模块化组织、感官通路对行为相关信号的压缩编码，以及局部与长程连接对空间地图的组织。
 
-**「影响」** 据 Freenet 官方说明，该平台让开发者无需服务器即可构建实时应用，且包括应用创建者在内的任何人都不会对用户拥有固有控制权；其模型更接近一个可编程的分布式哈希表，数据更新规则由应用开发者以 WebAssembly 指定。
+**「对实践者的影响」** 对计算生物学和 AI 系统开发者而言，这意味着在生物数据上直接套用软件工程式的接口抽象和标准化假设可能失效，需要针对物理基质、噪声结构和时间动态设计专门的建模与数据采集方案。
 
-**「社区讨论」** 有评论者认为，若 Freenet 无法提供强匿名性，它相对现有互联网就缺乏独特价值，并指出匿名性同时带来言论自由与有害内容。另有用户报告，执行 \`freenet service uninstall\` 并关闭 macOS 应用后服务仍在运行，最终需要手动删除 root 所有的符号链接，认为当前版本过于侵入。还有评论者赞赏其基于 WebAssembly，但抱怨各平台使用各自定制的 ABI，使工具链难以自动支持宿主平台。
+**「社区讨论」** 一位有五年合成生物学经验的评论者认为作者说到了点子上，并指出生物学没有“API”边界：DNA 是物理分子，RNA 有时充当酶，蛋白质和酶的功能受多种因素影响。一位时间生物学背景的评论者补充说，多数研究默认只取单一时间点，或把数据点分散在一天中，导致连续变化的昼夜节律信号被抹平，单时间点数据中的“噪声”其实包含有意义的相位与时间结构。另有评论者认为文章把每款药物 10 亿美元算力当作大数目，但当前算力建设投入已达数千亿美元量级，并主张“苦涩教训”就是投入更多算力。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/Hyphanet">Hyphanet - Wikipedia</a></li>
-<li><a href="https://news.ycombinator.com/item?id=51052051">Freenet 1 . 0 | Hacker News</a></li>
-<li><a href="https://freenet.org/about/news/freenet-1-0/">Freenet 1 . 0 | Freenet</a></li>
+<li><a href="https://arxiv.org/abs/2612.36167">[2612.36167] Inductive Biases in Natural Systems - arXiv.org</a></li>
+<li><a href="https://arxiv.org/pdf/2612.36167">Inductive Biases in Natural Systems - arXiv.org</a></li>
 
 </ul>
 </details>
 
-**标签**: `#decentralized systems`, `#open source`, `#peer-to-peer`, `#rust`, `#privacy`
-
----
-
-<a id="item-tech-news-2"></a>
-### [《Grug Brained Developer》：反对不必要复杂度的经典文章](https://grugbrain.dev/) ⭐️ 7.0/10
-
-《Grug Brained Developer》是一篇广为流传的软件工程随笔，主张以简单对抗不必要的复杂度，并给出若干来自长期实践的具体经验法则。文章以独特的“原始人”口吻写成，强调工程判断而非新技术或研究结果，因此更适合作为观点性读物而非可验证的技术进展。
-
-hackernews · tosh · 12月25日 13:35 · [社区讨论](https://news.ycombinator.com/item?id=51049398)
-
-**「背景」** 该文最初发表于 2022 年，长期被开发者社区当作讨论软件复杂度的入门读物。它讨论的是代码可维护性与架构取舍这类长期存在的问题，而非某个具体产品或版本的变化。
-
-**「实际影响」** 对开发者而言，文章的价值在于提供可操作的判断标准：在编写代码时考虑五年后接手维护的人，并在毫秒级性能并非关键时优先选择简单、显式的实现。
-
-**「社区讨论」** 有评论者认同“复杂度非常非常糟糕”和显式表达的原则，并建议初级工程师在写代码时设想五年后维护者的处境。也有评论者提出不同看法，认为许多“意大利面式”代码库恰恰源于过多简单增量改动的层层叠加，即抽象和架构不足，而非过度设计。
-
-**标签**: `#software engineering`, `#complexity`, `#programming`, `#architecture`, `#developer culture`
+**标签**: `#AI`, `#machine learning`, `#computational biology`, `#scientific computing`, `#research analysis`
 
 ---
 {% endraw %}

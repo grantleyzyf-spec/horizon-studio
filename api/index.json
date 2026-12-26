@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-26T03:15:48.875072+00:00",
+  "updated_at": "2026-12-26T23:01:31.886220+00:00",
   "count": 2,
   "digests": [
     {
       "date": "2026-12-26",
-      "generated_at": "2026-12-26T03:15:48.875072+00:00",
+      "generated_at": "2026-12-26T23:01:31.886220+00:00",
       "languages": [
         "zh"
       ],
-      "total_fetched": 25,
+      "total_fetched": 23,
       "selected_count": 2,
       "profiles": [
         "tech-news"
       ],
       "top_titles": [
-        "Freenet 1.0 发布：Rust 重写的去中心化网络",
-        "《Grug Brained Developer》：反对不必要复杂度的经典文章"
+        "Proxmox VE flaw lets container console users run commands as root on the host",
+        "生物学的苦涩教训：算力并非总能取胜"
       ],
       "path": "digests/2026-12-26.json"
     },
