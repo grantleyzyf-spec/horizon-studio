@@ -1,21 +1,22 @@
 {
-  "updated_at": "2026-12-27T02:43:30.468178+00:00",
+  "updated_at": "2026-12-27T23:01:30.613681+00:00",
   "count": 2,
   "digests": [
     {
       "date": "2026-12-27",
-      "generated_at": "2026-12-27T02:43:30.468178+00:00",
+      "generated_at": "2026-12-27T23:01:30.613681+00:00",
       "languages": [
         "zh"
       ],
-      "total_fetched": 26,
-      "selected_count": 2,
+      "total_fetched": 29,
+      "selected_count": 3,
       "profiles": [
         "tech-news"
       ],
       "top_titles": [
-        "Proxmox VE flaw lets container console users run commands as root on the host",
-        "生物学的“苦涩教训”：算力并非总能取胜"
+        "Asahi Linux 7.4 进展报告详解 Apple 硬件逆向工程",
+        "JSON Huang：在 GPU 上并行解析 JSON 的算法",
+        "Dav1d 1.6.0 Concorde"
       ],
       "path": "digests/2026-12-27.json"
     },
