@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-26T23:01:31.886220+00:00",
+  "updated_at": "2026-12-27T02:43:30.468178+00:00",
   "runs": [
     {
-      "date": "2026-12-26",
-      "generated_at": "2026-12-26T23:01:31.886220+00:00",
+      "date": "2026-12-27",
+      "generated_at": "2026-12-27T02:43:30.468178+00:00",
       "status": "success",
       "languages": [
         "zh"
       ],
-      "total_fetched": 23,
+      "total_fetched": 26,
       "selected_count": 2,
       "fetch_report": {
         "status": "success",
@@ -17,12 +17,12 @@
         "empty": 2,
         "failed": 0,
         "partial_failure": 0,
-        "item_count": 23,
+        "item_count": 26,
         "sources": [
           {
             "source": "Hacker News",
             "status": "success",
-            "item_count": 7
+            "item_count": 9
           },
           {
             "source": "RSS Feeds",
@@ -47,19 +47,19 @@
           {
             "source": "real200 Truth Index",
             "status": "success",
-            "item_count": 4
+            "item_count": 5
           }
         ]
       },
       "token_usage": {
-        "total_tokens": 29067,
-        "input_tokens": 24305,
-        "output_tokens": 4762,
+        "total_tokens": 32128,
+        "input_tokens": 27082,
+        "output_tokens": 5046,
         "per_provider": {
           "deepseek": {
-            "total": 29067,
-            "input_tokens": 24305,
-            "output_tokens": 4762
+            "total": 32128,
+            "input_tokens": 27082,
+            "output_tokens": 5046
           }
         }
       },
@@ -95,10 +95,10 @@
       ],
       "real200_guard": {
         "enabled": true,
-        "checked": 19,
-        "passed": 19,
+        "checked": 21,
+        "passed": 21,
         "dropped": 0,
-        "skipped": 4,
+        "skipped": 5,
         "dropped_items": []
       }
     },
