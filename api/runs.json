@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-28T03:05:36.638344+00:00",
+  "updated_at": "2026-12-28T23:01:43.862903+00:00",
   "runs": [
     {
       "date": "2026-12-28",
-      "generated_at": "2026-12-28T03:05:36.638344+00:00",
+      "generated_at": "2026-12-28T23:01:43.862903+00:00",
       "status": "success",
       "languages": [
         "zh"
@@ -22,12 +22,12 @@
           {
             "source": "Hacker News",
             "status": "success",
-            "item_count": 10
+            "item_count": 11
           },
           {
             "source": "RSS Feeds",
             "status": "success",
-            "item_count": 5
+            "item_count": 4
           },
           {
             "source": "Reddit",
@@ -52,14 +52,14 @@
         ]
       },
       "token_usage": {
-        "total_tokens": 42839,
-        "input_tokens": 36209,
-        "output_tokens": 6630,
+        "total_tokens": 44925,
+        "input_tokens": 37846,
+        "output_tokens": 7079,
         "per_provider": {
           "deepseek": {
-            "total": 42839,
-            "input_tokens": 36209,
-            "output_tokens": 6630
+            "total": 44925,
+            "input_tokens": 37846,
+            "output_tokens": 7079
           }
         }
       },
@@ -101,10 +101,10 @@
         "skipped": 5,
         "dropped_items": [
           {
-            "id": "chinese:juejin:7723798138158809097",
-            "title": "顶，某公司资深测开被裁，发版系统当场停摆了？",
-            "url": "https://juejin.cn/post/7723798138158809097",
-            "reason": "empty_spa_shell_words_2"
+            "id": "hackernews:story:51086611",
+            "title": "Anthropic is stealing researchers' work and banning their accounts?",
+            "url": "https://twitter.com/centendwiz/status/2137249654743941211",
+            "reason": "empty_spa_shell_words_1"
           }
         ]
       }

@@ -6,119 +6,89 @@ lang: zh
 ---
 
 {% raw %}
-> 从 31 条内容中筛选出 4 条重要资讯。
+> 从 31 条内容中筛选出 3 条重要资讯。
 
 ---
 
 **科技新闻**
-1. [Asahi Linux 7.4 进展报告：触控板与音频逆向工程](#item-tech-news-1) ⭐️ 8.0/10
-2. [M4 Max 运行 Linux：空闲功耗更低，续航最高 2.8 倍](#item-tech-news-2) ⭐️ 7.0/10
-3. [JSON Huang：面向 GPU 的 JSON 解析算法](#item-tech-news-3) ⭐️ 7.0/10
-4. [SHA-512 缩减轮碰撞攻击推进至 38 步](#item-tech-news-4) ⭐️ 7.0/10
+1. [Linux man-pages 项目因缺乏资金停止维护](#item-tech-news-1) ⭐️ 8.0/10
+2. [Ansible 官方 Galaxy 仓库遭入侵，12 月 7 日后下载的集合受影响](#item-tech-news-2) ⭐️ 8.0/10
+3. [OpenSSH 10.7 发布：大量安全修复与经典密码学应对](#item-tech-news-3) ⭐️ 8.0/10
 
 ---
 
 ## 科技新闻
 
 <a id="item-tech-news-1"></a>
-### [Asahi Linux 7.4 进展报告：触控板与音频逆向工程](https://asahilinux.org/2026/12/progress-report-7-4/) ⭐️ 8.0/10
+### [Linux man-pages 项目因缺乏资金停止维护](https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/) ⭐️ 8.0/10
 
-Asahi Linux 发布了 Linux 7.4 进展报告，重点介绍针对 Apple 硬件的逆向工程工作，包括 Taptic Engine 触控板行为与音频采样率处理。报告详细说明了触控板中 Taptic Engine 的波前时序机制，以及音频采样率相关问题的处理细节。该报告属于项目进展更新，而非已发布的行业级突破。
+Linux man-pages 项目因缺乏资金而不再维护。该项目是 Linux 手册页的主要来源之一，其维护中断意味着这一广泛使用的文档资源将不再获得持续更新。
 
-hackernews · hjun1052 · 12月27日 10:13 · [社区讨论](https://news.ycombinator.com/item?id=51072336)
+hackernews · LawnGnome · 12月28日 20:16 · [社区讨论](https://news.ycombinator.com/item?id=51093501)
 
-**「背景」** Asahi Linux 长期为 Apple Silicon 设备提供 Linux 支持，其进展报告通常记录内核驱动与硬件逆向工程的最新成果。据外部报道，本次报告还涉及 M1 笔记本崩溃修复、Apple Media Scaler 与 Rotator 的新 V4L2 驱动，以及触控板 Taptic Engine 的硬件细节。
+**「背景」** 手册页（man page）是 Unix 及类 Unix 系统中常见的软件文档形式，Linux man-pages 项目则提供这些手册页的 HTML 渲染版本，并汇集了多个自由软件项目的页面。
 
-**「社区讨论」** 有评论者认为 Asahi 的更新信息量很大，尤其赞赏其对 Apple 触控板的拆解比以往所见更深入，并提到 Taptic Engine 通过精确时序使波前在触控板表面相长干涉。另有用户表示因电池续航和睡眠问题（sleep bug）的历史顾虑，尚未在 M1 Air 上安装，并询问近期版本的改进情况；也有人表示在 M1 Pro 上使用 NixOS 的体验优于 Aurora Silicon，但会等到 Touch ID 支持后再考虑安装。
+**「社区讨论」** 有评论者认为，文档工程岗位受 AI 冲击最严重，许多从业者已被裁员且难以再就业；也有人回忆手册页清晰写作风格的价值，并指出 LLM 虽能辅助写作，但难以稳定复现这种风格。另有评论者提到，Linux man-pages 项目在 2004 至 2021 年间由 Michael Kerrisk 维护，此后交接给继任者，如今继任者也已停止维护，并称这是巨大损失。
 
 <details><summary>参考链接</summary>
 <ul>
-<li>Progress Report: Linux 7.4 - Asahi Linux</li>
-<li>Asahi Linux Progress Linux 7.4 (asahilinux.org) | Tech Bytes</li>
-<li>Asahi Linux&#x27;s Linux 7.4 report spans M3 VMs, MSR video offload, and trackpad fixes | LavX News</li>
+<li><a href="https://en.wikipedia.org/wiki/Man_page">man page - Wikipedia</a></li>
+<li><a href="https://man7.org/linux/man-pages/">Linux man pages online</a></li>
 
 </ul>
 </details>
 
-**标签**: `#Asahi Linux`, `#Linux kernel`, `#Apple Silicon`, `#reverse engineering`, `#open source`
+**标签**: `#linux`, `#open-source`, `#documentation`, `#maintenance`, `#funding`
 
 ---
 
 <a id="item-tech-news-2"></a>
-### [M4 Max 运行 Linux：空闲功耗更低，续航最高 2.8 倍](https://axxzywastaken.github.io/aurora-feed/) ⭐️ 7.0/10
+### [Ansible 官方 Galaxy 仓库遭入侵，12 月 7 日后下载的集合受影响](https://lava.security/blog/ansible-galaxy-compromise) ⭐️ 8.0/10
 
-一份报告称，在 M4 Max MacBook 上运行 Linux 时，空闲功耗为 2.56W，而 macOS 为 4.78W，降低约 46%，对应空闲续航约 39 小时对 21 小时；报告还称静态桌面下 GPU 无唤醒，后台任务运行在能效核上。作者同时说明测试条件有限：屏幕亮度较低，采样间隔为 12 秒，因此“最高 2.8 倍”的标题结论在现有材料中并未得到完整支撑。
+Ansible 官方 Galaxy 仓库发生安全入侵，自 12 月 7 日以来下载的集合（collections）受到影响。据 Lava 披露，攻击者利用一个零日漏洞入侵了 Galaxy 的生产基础设施，并于 12 月 26 日被发现，Lava 当天向 Red Hat 报告。凡自 12 月 7 日起直接或经由镜像、缓存下载过 Galaxy 集合的组织，都应校验其完整性。
 
-hackernews · cwaffles · 12月28日 00:56 · [社区讨论](https://news.ycombinator.com/item?id=51080048)
+hackernews · geerlingguy · 12月28日 17:00 · [社区讨论](https://news.ycombinator.com/item?id=51090466)
 
-**「背景」** 在 Apple Silicon 上运行 Linux 需要专门的内核与电源管理支持，休眠状态和空闲功耗调优会直接影响续航表现。Linux 7.5 的开发周期已引入 Apple M4 Pro、M4 Max 和 M5 的初步硬件描述，覆盖九种 MacBook 与桌面配置，为原生支持打下基础。
+**「背景」** Ansible Galaxy 是 Ansible 官方的集合与角色分发仓库，被广泛用于软件供应链。Lava 称其研究团队于 2026 年 12 月 26 日发现攻击者利用零日漏洞入侵了 Galaxy 的生产基础设施，并指出该入侵提高了恶意更新通过受信任集合分发的风险。
 
-**「影响」** 如果这些空闲功耗数据在更广泛的负载和亮度条件下成立，M4 Max MacBook 上的 Linux 用户可能获得明显更长的离电使用时间；但当前结果仅来自低亮度、12 秒采样的窄范围测试，尚不足以作为日常续航的保证。
+**「影响」** Lava 将此次事件定性为影响全球组织的供应链风险，并称其发现了一个被利用的零日漏洞。受影响组织需要核查自 12 月 7 日起安装的集合及其来源，包括通过镜像或缓存获取的副本。
 
-**「社区讨论」** 有评论者认为，若数据成立，Linux 会让 MacBook 成为更强的开发者笔记本，但也指出 macOS 需要安装大量后台工具来修正设计问题。另有评论者回忆早期笔记本在 Windows 下过热、在 Linux 下明显更凉的经历，并有人询问 M1 Max 是否有类似进展。
+**「社区讨论」** 有评论者认为，包管理器仓库目前处于最高风险之中，并提到自己已将使用的三个 Ansible Galaxy 模块本地化（vendored），同时避免 linter 调用集合安装器或下载校验模式。另有评论者转发了在 Ansible 论坛上查询已安装集合、版本、路径、来源和日期的说明，因为原评论已无法访问。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://www.linuxjournal.com/content/linux-75-lays-groundwork-native-apple-m4-pro-m4-max-and-m5-mac-support">Linux 7.5 Lays the Groundwork for Native Apple M4 Pro, M4 Max ...</a></li>
+<li><a href="https://lava.security/blog/ansible-galaxy-compromise">Lava Uncovers Breach of Ansible ’s Official Registry | LAVA</a></li>
+<li><a href="https://lava.security/blog/ansible-galaxy-compromise">Lava Uncovers Breach of Ansible ’s Official Registry | LAVA</a></li>
 
 </ul>
 </details>
 
-**标签**: `#linux`, `#apple-silicon`, `#power-management`, `#hardware`, `#battery-life`
+**标签**: `#security`, `#supply-chain`, `#ansible`, `#open-source`, `#incident-response`
 
 ---
 
 <a id="item-tech-news-3"></a>
-### [JSON Huang：面向 GPU 的 JSON 解析算法](http://chunkofcoal.com/posts/gpu-json/) ⭐️ 7.0/10
+### [OpenSSH 10.7 发布：大量安全修复与经典密码学应对](https://www.openssh.org/releasenotes.html) ⭐️ 8.0/10
 
-技术博客文章《JSON Huang》介绍了一种在 GPU 上解析 JSON 的算法，其核心是把并行前缀和（prefix sum）与状态机结合，用于并行处理 JSON 结构。作者在评论中说明，该系列的目的是分享 GPU 解析 JSON 的底层算法，并顺带展示其项目 pleasant；他正在本地尝试让该解析器在原始吞吐量和能效上超过 simdjson，并用 graph.profile\(\) 分析计算图各阶段的 GPU 耗时。目前与 simdjson 的基准测试尚未公布，因此这仍是一个算法演示，而非已验证的性能突破。
+OpenSSH 10.7 已发布，包含数量空前的缺陷修复，其中部分具有安全影响。发布说明称，在 10.6 到 10.7 之间的 2.5 个月里，提交的变更数量超过了整个 2025 年。该版本也是 OpenSSH 项目对经典密码学日益增长的不确定性的初步回应，重点关注有限域密码学和 256 位素数域上的椭圆曲线密码学。
 
-hackernews · matthewmatthew · 12月27日 16:51 · [社区讨论](https://news.ycombinator.com/item?id=51075712)
+hackernews · hellcow · 12月28日 13:41 · [社区讨论](https://news.ycombinator.com/item?id=51087429)
 
-**「背景」** GPU 上的 JSON 解析并非全新方向：cuJSON 已在 ASPLOS &\#x27;26 发表，提出一种面向 GPU 架构、减少分支并最大化并行度的 JSON 解析算法（tool-1-1、tool-1-2）。此外，StringZilla v6 的候选版本已在主分支提供 SIMD CPU 与 GPU（NVIDIA、AMD、Apple）后端（tool-2-1、tool-2-2）。本文的贡献在于用前缀和与状态机解释其算法思路，而非宣称首个 GPU JSON 解析器。
+**「背景」** 椭圆曲线密码学是一种基于有限域上椭圆曲线代数结构的公钥密码方法，相比基于有限域模幂运算的密码系统，它可以用更小的密钥提供同等安全性。OpenSSH 10.7 的发布说明明确将有限域密码学和 256 位素数域上的椭圆曲线密码学列为项目初步回应的对象。
 
-**「实际影响」** 对考虑在 GPU 上解析 JSON 的工程师而言，关键限制是数据传输开销：评论指出小文档上 GPU 很难带来收益，更有意义的是确定大文件或批处理的阈值，尤其是解析结果能留在 GPU 上时。作者也承认，与 simdjson 的吞吐量和能效对比仍在本地进行，尚无公开测量结果，因此目前不宜据此做选型决策。
+**「影响」** 由于 OpenSSH 广泛部署于基础设施，且该版本包含具有安全影响的修复，运维方需要关注升级路径；评论者指出，安全补丁传播到部分发行版可能需要数月，而且通信两端都需要升级。
 
-**「社区讨论」** 有评论者认为这是对并行前缀和的很好讲解，并称把前缀和用于状态机的 monad 很有意思；另一位评论者质疑这是否在重复 cuJSON 的工作。还有评论者分享了实际用例：StringZilla v6 候选版本已提供 SIMD CPU 与 GPU 后端，用于在其 UStore 数据库引擎中把行式 JSON 文档经 io\_uring/SPDK/cuFile 暂存到 GPU 常驻缓冲区，以衔接 OLTP 与 OLAP。
+**「社区讨论」** 有评论者认为，在这一层放弃压缩是值得欢迎的，并称压缩长期存在关注点分离问题，后来还带来了严重的密码学影响。另有评论者询问，在转向 ECDSA 后是否需要再次担心 nonce 重用，并提到 Linux 已修复多数与启动时 urandom 初始化相关的怪癖，同时建议考虑诸如确保所有虚拟机使用 virtio-rng 之类的运维指引。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://github.com/AutomataLab/cuJSON">GitHub - AutomataLab/cuJSON: cuJSON: A Highly Parallel JSON ...</a></li>
-<li><a href="https://dl.acm.org/doi/10.1145/3760250.3762222">cuJSON: A Highly Parallel JSON Parser for GPUs</a></li>
-<li><a href="https://github.com/ashvardanian/StringZilla">GitHub - ashvardanian/ StringZilla : SIMD , SWAR &amp; GPU kernels for...</a></li>
-<li><a href="https://news.ycombinator.com/item?id=51075712">JSON Huang: an algorithm for parsing JSON on GPUs | Hacker News</a></li>
-<li><a href="http://chunkofcoal.com/posts/gpu-json/">JSON Huang: an algorithm for parsing JSON on GPUs Part 1 ...</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography">Elliptic - curve cryptography - Wikipedia</a></li>
+<li><a href="https://www.openssh.org/txt/release-10.7">openssh .org/txt/ release - 10 . 7</a></li>
 
 </ul>
 </details>
 
-**标签**: `#gpu-computing`, `#json-parsing`, `#parallel-algorithms`, `#performance-engineering`, `#simd`
-
----
-
-<a id="item-tech-news-4"></a>
-### [SHA-512 缩减轮碰撞攻击推进至 38 步](https://eprint.iacr.org/2026/3595) ⭐️ 7.0/10
-
-一篇新的密码分析论文报告了针对 37 步和 38 步 SHA-512 的首个实用标准初始值碰撞攻击，并给出了针对 39 步 SHA-512 的改进理论攻击。据社区评论转述，38 步碰撞的代价从 2^99 降至 2^53.58（约 1,479 V100 小时），而 2024 年的实用攻击仅覆盖 28 步。完整 80 步 SHA-512 并未被攻破，因此该结果属于缩减轮密码分析的进展，而非对已部署算法的实际破解。
-
-hackernews · quantumauditlab · 12月27日 11:10 · [社区讨论](https://news.ycombinator.com/item?id=51072633)
-
-**「背景」** SHA-512 是 NIST SHA-2 家族中的 64 位成员，完整算法包含 80 步（rounds）。此前公开的实用碰撞攻击记录为 36 步，本次工作将实用攻击推进到 37 步和 38 步，并改进了 39 步的理论攻击。
-
-**「影响」** 由于攻击仅适用于缩减步数的 SHA-512，部署中的完整 80 步 SHA-512 目前无需采取迁移或更换措施；该结果主要影响对 SHA-2 安全余量的评估，以及后续缩减轮密码分析的研究方向。
-
-**「社区讨论」** 评论者普遍指出标题夸大了结果：完整 80 步 SHA-512 未被攻破，且已有针对 57 步 SHA-512 的已知攻击，因此 38 步攻击距离实用破解仍很远。有评论者认为过去两年进展显著，并主张在算法选择上偏好更大的密钥和内部状态以保留安全余量；另有评论者询问为何哈希文献使用“steps”而非“rounds”这一术语。
-
-<details><summary>参考链接</summary>
-<ul>
-<li><a href="https://eprint.iacr.org/2026/3595">New Collision Attacks on SHA-512 - eprint.iacr.org</a></li>
-<li><a href="https://quantumauditlab.com/en/articles/sha-512-38-step-collision-attack-explained/">SHA-512 38-Step Collision Attack: Is SHA-512 Broken?</a></li>
-<li><a href="https://bytesprint.io/blog/sha512-collision-attack">SHA-512 Collision Attack Hits 38 Steps: What It Means</a></li>
-
-</ul>
-</details>
-
-**标签**: `#cryptography`, `#SHA-512`, `#collision attacks`, `#security research`, `#hash functions`
+**标签**: `#OpenSSH`, `#cryptography`, `#security`, `#open source`, `#infrastructure`
 
 ---
 {% endraw %}

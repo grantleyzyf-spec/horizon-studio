@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-28T03:05:36.638344+00:00",
+  "updated_at": "2026-12-28T23:01:43.862903+00:00",
   "count": 2,
   "digests": [
     {
       "date": "2026-12-28",
-      "generated_at": "2026-12-28T03:05:36.638344+00:00",
+      "generated_at": "2026-12-28T23:01:43.862903+00:00",
       "languages": [
         "zh"
       ],
@@ -14,9 +14,9 @@
         "tech-news"
       ],
       "top_titles": [
-        "Asahi Linux 7.4 进展报告：触控板与音频逆向工程",
-        "M4 Max 运行 Linux：空闲功耗更低，续航最高 2.8 倍",
-        "JSON Huang：面向 GPU 的 JSON 解析算法"
+        "Linux man-pages 项目因缺乏资金停止维护",
+        "Ansible 官方 Galaxy 仓库遭入侵，12 月 7 日后下载的集合受影响",
+        "OpenSSH 10.7 发布：大量安全修复与经典密码学应对"
       ],
       "path": "digests/2026-12-28.json"
     },
