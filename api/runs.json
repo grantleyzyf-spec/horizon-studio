@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-27T23:01:30.613681+00:00",
+  "updated_at": "2026-12-28T03:05:36.638344+00:00",
   "runs": [
     {
-      "date": "2026-12-27",
-      "generated_at": "2026-12-27T23:01:30.613681+00:00",
+      "date": "2026-12-28",
+      "generated_at": "2026-12-28T03:05:36.638344+00:00",
       "status": "success",
       "languages": [
         "zh"
       ],
-      "total_fetched": 29,
-      "selected_count": 3,
+      "total_fetched": 31,
+      "selected_count": 4,
       "fetch_report": {
         "status": "success",
         "attempted": 6,
@@ -17,17 +17,17 @@
         "empty": 2,
         "failed": 0,
         "partial_failure": 0,
-        "item_count": 29,
+        "item_count": 31,
         "sources": [
           {
             "source": "Hacker News",
             "status": "success",
-            "item_count": 11
+            "item_count": 10
           },
           {
             "source": "RSS Feeds",
             "status": "success",
-            "item_count": 4
+            "item_count": 5
           },
           {
             "source": "Reddit",
@@ -42,7 +42,7 @@
           {
             "source": "Chinese Sources",
             "status": "success",
-            "item_count": 9
+            "item_count": 11
           },
           {
             "source": "real200 Truth Index",
@@ -52,14 +52,14 @@
         ]
       },
       "token_usage": {
-        "total_tokens": 36523,
-        "input_tokens": 30692,
-        "output_tokens": 5831,
+        "total_tokens": 42839,
+        "input_tokens": 36209,
+        "output_tokens": 6630,
         "per_provider": {
           "deepseek": {
-            "total": 36523,
-            "input_tokens": 30692,
-            "output_tokens": 5831
+            "total": 42839,
+            "input_tokens": 36209,
+            "output_tokens": 6630
           }
         }
       },
@@ -95,16 +95,16 @@
       ],
       "real200_guard": {
         "enabled": true,
-        "checked": 24,
-        "passed": 23,
+        "checked": 26,
+        "passed": 25,
         "dropped": 1,
         "skipped": 5,
         "dropped_items": [
           {
-            "id": "hackernews:story:51072633",
-            "title": "New Collision Attacks on SHA-512",
-            "url": "https://eprint.iacr.org/2026/3595",
-            "reason": "http_521"
+            "id": "chinese:juejin:7723798138158809097",
+            "title": "顶，某公司资深测开被裁，发版系统当场停摆了？",
+            "url": "https://juejin.cn/post/7723798138158809097",
+            "reason": "empty_spa_shell_words_2"
           }
         ]
       }

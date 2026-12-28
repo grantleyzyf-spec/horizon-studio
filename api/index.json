@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-27T23:01:30.613681+00:00",
+  "updated_at": "2026-12-28T03:05:36.638344+00:00",
   "count": 2,
   "digests": [
     {
-      "date": "2026-12-27",
-      "generated_at": "2026-12-27T23:01:30.613681+00:00",
+      "date": "2026-12-28",
+      "generated_at": "2026-12-28T03:05:36.638344+00:00",
       "languages": [
         "zh"
       ],
-      "total_fetched": 29,
-      "selected_count": 3,
+      "total_fetched": 31,
+      "selected_count": 4,
       "profiles": [
         "tech-news"
       ],
       "top_titles": [
-        "Asahi Linux 7.4 进展报告详解 Apple 硬件逆向工程",
-        "JSON Huang：在 GPU 上并行解析 JSON 的算法",
-        "Dav1d 1.6.0 Concorde"
+        "Asahi Linux 7.4 进展报告：触控板与音频逆向工程",
+        "M4 Max 运行 Linux：空闲功耗更低，续航最高 2.8 倍",
+        "JSON Huang：面向 GPU 的 JSON 解析算法"
       ],
-      "path": "digests/2026-12-27.json"
+      "path": "digests/2026-12-28.json"
     },
     {
       "date": "2026-12-22",
