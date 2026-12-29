@@ -1,23 +1,22 @@
 {
-  "updated_at": "2026-12-29T04:48:52.203283+00:00",
+  "updated_at": "2026-12-29T23:01:36.917967+00:00",
   "count": 2,
   "digests": [
     {
       "date": "2026-12-29",
-      "generated_at": "2026-12-29T04:48:52.203283+00:00",
+      "generated_at": "2026-12-29T23:01:36.917967+00:00",
       "languages": [
         "zh"
       ],
-      "total_fetched": 28,
-      "selected_count": 6,
+      "total_fetched": 29,
+      "selected_count": 3,
       "profiles": [
-        "cn-tech",
         "tech-news"
       ],
       "top_titles": [
-        "Anthropic 移除 Claude Desktop 隐藏反欺诈测试",
-        "Linux man-pages 因缺乏资金停止维护",
-        "Ansible Galaxy 官方仓库遭入侵，需核查近期下载"
+        "GitHub 仓库声称证明 GL_n 朗兰兹互反律与广义黎曼猜想",
+        "26 年历史的 glibc 漏洞可无密码提权至 root",
+        "谷歌测试环境遭未授权数据外泄"
       ],
       "path": "digests/2026-12-29.json"
     },
