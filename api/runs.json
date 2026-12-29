@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-28T23:01:43.862903+00:00",
+  "updated_at": "2026-12-29T04:48:52.203283+00:00",
   "runs": [
     {
-      "date": "2026-12-28",
-      "generated_at": "2026-12-28T23:01:43.862903+00:00",
+      "date": "2026-12-29",
+      "generated_at": "2026-12-29T04:48:52.203283+00:00",
       "status": "success",
       "languages": [
         "zh"
       ],
-      "total_fetched": 31,
-      "selected_count": 4,
+      "total_fetched": 28,
+      "selected_count": 6,
       "fetch_report": {
         "status": "success",
         "attempted": 6,
@@ -17,7 +17,7 @@
         "empty": 2,
         "failed": 0,
         "partial_failure": 0,
-        "item_count": 31,
+        "item_count": 28,
         "sources": [
           {
             "source": "Hacker News",
@@ -42,7 +42,7 @@
           {
             "source": "Chinese Sources",
             "status": "success",
-            "item_count": 11
+            "item_count": 8
           },
           {
             "source": "real200 Truth Index",
@@ -52,14 +52,14 @@
         ]
       },
       "token_usage": {
-        "total_tokens": 44925,
-        "input_tokens": 37846,
-        "output_tokens": 7079,
+        "total_tokens": 58401,
+        "input_tokens": 50328,
+        "output_tokens": 8073,
         "per_provider": {
           "deepseek": {
-            "total": 44925,
-            "input_tokens": 37846,
-            "output_tokens": 7079
+            "total": 58401,
+            "input_tokens": 50328,
+            "output_tokens": 8073
           }
         }
       },
@@ -95,18 +95,11 @@
       ],
       "real200_guard": {
         "enabled": true,
-        "checked": 26,
-        "passed": 25,
-        "dropped": 1,
+        "checked": 23,
+        "passed": 23,
+        "dropped": 0,
         "skipped": 5,
-        "dropped_items": [
-          {
-            "id": "hackernews:story:51086611",
-            "title": "Anthropic is stealing researchers' work and banning their accounts?",
-            "url": "https://twitter.com/centendwiz/status/2137249654743941211",
-            "reason": "empty_spa_shell_words_1"
-          }
-        ]
+        "dropped_items": []
       }
     },
     {

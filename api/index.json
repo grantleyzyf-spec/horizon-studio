@@ -1,24 +1,25 @@
 {
-  "updated_at": "2026-12-28T23:01:43.862903+00:00",
+  "updated_at": "2026-12-29T04:48:52.203283+00:00",
   "count": 2,
   "digests": [
     {
-      "date": "2026-12-28",
-      "generated_at": "2026-12-28T23:01:43.862903+00:00",
+      "date": "2026-12-29",
+      "generated_at": "2026-12-29T04:48:52.203283+00:00",
       "languages": [
         "zh"
       ],
-      "total_fetched": 31,
-      "selected_count": 4,
+      "total_fetched": 28,
+      "selected_count": 6,
       "profiles": [
+        "cn-tech",
         "tech-news"
       ],
       "top_titles": [
-        "Linux man-pages 项目因缺乏资金停止维护",
-        "Ansible 官方 Galaxy 仓库遭入侵，12 月 7 日后下载的集合受影响",
-        "OpenSSH 10.7 发布：大量安全修复与经典密码学应对"
+        "Anthropic 移除 Claude Desktop 隐藏反欺诈测试",
+        "Linux man-pages 因缺乏资金停止维护",
+        "Ansible Galaxy 官方仓库遭入侵，需核查近期下载"
       ],
-      "path": "digests/2026-12-28.json"
+      "path": "digests/2026-12-29.json"
     },
     {
       "date": "2026-12-22",
