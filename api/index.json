@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-29T23:01:36.917967+00:00",
+  "updated_at": "2026-12-30T03:38:49.389332+00:00",
   "count": 2,
   "digests": [
     {
-      "date": "2026-12-29",
-      "generated_at": "2026-12-29T23:01:36.917967+00:00",
+      "date": "2026-12-30",
+      "generated_at": "2026-12-30T03:38:49.389332+00:00",
       "languages": [
         "zh"
       ],
-      "total_fetched": 29,
-      "selected_count": 3,
+      "total_fetched": 34,
+      "selected_count": 4,
       "profiles": [
         "tech-news"
       ],
       "top_titles": [
-        "GitHub 仓库声称证明 GL_n 朗兰兹互反律与广义黎曼猜想",
-        "26 年历史的 glibc 漏洞可无密码提权至 root",
-        "谷歌测试环境遭未授权数据外泄"
+        "glibc 潜伏 26 年的本地提权漏洞：无需密码即可获得 root",
+        "ConfusedTCP：Linux 默认配置下的远程内核内存破坏漏洞",
+        "谷歌披露AI测试环境遭未授权数据外泄"
       ],
-      "path": "digests/2026-12-29.json"
+      "path": "digests/2026-12-30.json"
     },
     {
       "date": "2026-12-22",
