@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-30T03:38:49.389332+00:00",
+  "updated_at": "2026-12-30T23:01:59.709672+00:00",
   "runs": [
     {
       "date": "2026-12-30",
-      "generated_at": "2026-12-30T03:38:49.389332+00:00",
+      "generated_at": "2026-12-30T23:01:59.709672+00:00",
       "status": "success",
       "languages": [
         "zh"
       ],
-      "total_fetched": 34,
-      "selected_count": 4,
+      "total_fetched": 30,
+      "selected_count": 1,
       "fetch_report": {
         "status": "success",
         "attempted": 6,
@@ -17,17 +17,17 @@
         "empty": 2,
         "failed": 0,
         "partial_failure": 0,
-        "item_count": 34,
+        "item_count": 30,
         "sources": [
           {
             "source": "Hacker News",
             "status": "success",
-            "item_count": 13
+            "item_count": 6
           },
           {
             "source": "RSS Feeds",
             "status": "success",
-            "item_count": 7
+            "item_count": 8
           },
           {
             "source": "Reddit",
@@ -42,24 +42,24 @@
           {
             "source": "Chinese Sources",
             "status": "success",
-            "item_count": 9
+            "item_count": 10
           },
           {
             "source": "real200 Truth Index",
             "status": "success",
-            "item_count": 5
+            "item_count": 6
           }
         ]
       },
       "token_usage": {
-        "total_tokens": 53464,
-        "input_tokens": 45499,
-        "output_tokens": 7965,
+        "total_tokens": 32112,
+        "input_tokens": 27818,
+        "output_tokens": 4294,
         "per_provider": {
           "deepseek": {
-            "total": 53464,
-            "input_tokens": 45499,
-            "output_tokens": 7965
+            "total": 32112,
+            "input_tokens": 27818,
+            "output_tokens": 4294
           }
         }
       },
@@ -95,18 +95,11 @@
       ],
       "real200_guard": {
         "enabled": true,
-        "checked": 29,
-        "passed": 28,
-        "dropped": 1,
-        "skipped": 5,
-        "dropped_items": [
-          {
-            "id": "chinese:juejin:7724631263613108251",
-            "title": "Android 18 要改 GC 了，又要整大活了",
-            "url": "https://juejin.cn/post/7724631263613108251",
-            "reason": "empty_spa_shell_words_2"
-          }
-        ]
+        "checked": 24,
+        "passed": 24,
+        "dropped": 0,
+        "skipped": 6,
+        "dropped_items": []
       }
     },
     {

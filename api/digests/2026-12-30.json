@@ -1,11 +1,11 @@
 {
   "date": "2026-12-30",
-  "generated_at": "2026-12-30T03:38:49.389332+00:00",
+  "generated_at": "2026-12-30T23:01:59.709672+00:00",
   "languages": [
     "zh"
   ],
-  "total_fetched": 34,
-  "selected_count": 4,
+  "total_fetched": 30,
+  "selected_count": 1,
   "profiles": [
     "tech-news"
   ],
@@ -14,129 +14,56 @@
   ],
   "items": [
     {
-      "id": "hackernews:story:51109070",
-      "title": "A 26-year-old glibc bug that gives you root without a password",
-      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "id": "hackernews:story:51120999",
+      "title": "Ladybird is now available for Windows",
+      "url": "https://ladybird.org/posts/windows-alpha/",
       "source_type": "hackernews",
-      "source_label": "MrFinch",
+      "source_label": "frabjoused",
       "category": "global-tech",
       "profile": "tech-news",
-      "author": "MrFinch",
-      "published_at": "2026-12-29T20:01:30+00:00",
+      "author": "frabjoused",
+      "published_at": "2026-12-30T16:50:14+00:00",
       "score": 8.0,
-      "reason": "A 26-year-old glibc local privilege escalation allowing root without a password is a significant security finding affecting a foundational system library. The discussion highlights concrete technical mechanisms (env-var blacklist gaps, charset substitution rules, NUL/UTF-7 length confusion), indicating substantive depth rather than hype. Impact is high for Linux users and maintainers, though it is a vulnerability disclosure rather than a paradigm shift.",
-      "analysis_summary": "A long-dormant glibc vulnerability enables local privilege escalation to root without a password, prompting detailed technical discussion of string-handling and charset pitfalls in core system code.",
+      "reason": "Ladybird's Windows alpha is a notable milestone for a from-scratch, non-Chromium browser engine, a space with few independent options. Commenters highlight its embedding potential, small runtime, and licensing, though performance comparisons to Chrome and the early alpha status temper the impact. High value for browser and systems engineers, not yet a paradigm shift.",
+      "analysis_summary": "Ladybird, an independent browser engine written from scratch, released a Windows alpha, drawing strong community interest for its embedding potential and non-Chromium approach.",
       "tags": [
-        "glibc",
-        "security",
-        "linux",
-        "privilege-escalation",
-        "vulnerability-research"
+        "browser-engine",
+        "open-source",
+        "windows",
+        "web-platform",
+        "embedding"
       ],
       "comments_count": 5,
       "merged_sources": [],
       "artifacts": {
         "zh": {
-          "title": "glibc 潜伏 26 年的本地提权漏洞：无需密码即可获得 root",
-          "blocks": [
-            {
-              "id": "summary",
-              "title": "核心变化",
-              "content": "一项存在约 26 年的 glibc 漏洞（CVE-2026-136270）允许本地用户通过 setuid 程序提权至 root，且无需密码。攻击路径依赖 glibc 对特权环境变量名的黑名单遗漏了 OUTPUT_CHARSET，而该字符集名称可携带可编程替换规则，未知选项被忽略，攻击者借此夹带字节；UTF-7 编码下 NUL 变为 +AA，导致 strlen 等函数计算的长度与实际不一致。该漏洞影响多数 Linux 发行版上的 setuid 程序，属于已披露的漏洞研究而非已发布的修复。",
-              "primary": true,
-              "source_refs": []
-            },
-            {
-              "id": "background",
-              "title": "背景",
-              "content": "glibc 在 AT_SECURE 模式下会清理特权环境变量，但 OUTPUT_CHARSET 未被列入黑名单，因此任何本地用户都能选择 su 等 setuid 程序错误消息所使用的字符集。该缺陷自相关代码引入后长期未被发现，直到本次披露才被公开。",
-              "primary": false,
-              "source_refs": [
-                "tool-2-1",
-                "tool-2-3"
-              ]
-            },
-            {
-              "id": "impact",
-              "title": "影响",
-              "content": "受影响系统上的任意本地用户都可能借助 setuid 程序获得 root 权限，因此管理员需要关注发行版是否已提供 glibc 修复，并在补丁可用前评估 setuid 程序的暴露面。",
-              "primary": false,
-              "source_refs": []
-            },
-            {
-              "id": "community_discussion",
-              "title": "社区讨论",
-              "content": "有评论者将问题归因于层层叠加的字符串操作，包括环境变量黑名单遗漏、字符集名称接受替换规则、未知选项被忽略以及 NUL 分隔列表在 UTF-7 下的长度混淆。另有评论者指出文章未提供 exploit.py，因此无法自行验证漏洞是否在特定系统上可用。",
-              "primary": false,
-              "source_refs": []
-            }
-          ],
-          "sources": [
-            {
-              "id": "tool-2-1",
-              "title": "glibc local root bug, CVE-2026-136270 · Wakefield",
-              "url": "https://wakefield.co/research/glibc-local-privilege-escalation"
-            },
-            {
-              "id": "tool-2-3",
-              "title": "CVE-2026-136270: 26 - Year - Old glibc Root Flaw on CentOS 7",
-              "url": "https://www.getpagespeed.com/server-setup/security/cve-2026-136270-centos-7"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "hackernews:story:51109304",
-      "title": "ConfusedTCP: Linux remote kernel memory corruption on default configuration",
-      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
-      "source_type": "hackernews",
-      "source_label": "agusnicco",
-      "category": "global-tech",
-      "profile": "tech-news",
-      "author": "agusnicco",
-      "published_at": "2026-12-29T20:17:47+00:00",
-      "score": 8.0,
-      "reason": "A remote kernel memory corruption flaw in Linux's default configuration is a high-impact security development for systems engineers, with concrete mitigation details and substantive community discussion; the title's 'universal' framing is qualified by commenters noting 7.4 is unaffected, and the item is a mailing-list disclosure rather than a full technical analysis.",
-      "analysis_summary": "An oss-security disclosure reports a remote Linux kernel memory corruption vulnerability in the default TCP/IP configuration, drawing significant community discussion about impact scope and workarounds.",
-      "tags": [
-        "linux-kernel",
-        "security-vulnerability",
-        "networking",
-        "tcp-ip",
-        "open-source"
-      ],
-      "comments_count": 5,
-      "merged_sources": [],
-      "artifacts": {
-        "zh": {
-          "title": "ConfusedTCP：Linux 默认配置下的远程内核内存破坏漏洞",
+          "title": "Ladybird 浏览器引擎发布 Windows Alpha 版",
           "blocks": [
             {
               "id": "summary",
               "title": "摘要",
-              "content": "oss-security 邮件列表披露了编号为 CVE-2026-157840 的 ConfusedTCP 漏洞，称其存在于 Linux IP/TCP 协议栈中，可让远程未认证攻击者触发一次越界读取，而内核会把读到的值当作指针用于自增操作。该披露称漏洞影响默认 TCP/IP 配置，但社区评论指出“通用”的说法并不准确，Linux 7.4 不受影响。目前公开材料是邮件列表披露和作者博客链接，而非完整技术分析。",
+              "content": "Ladybird 宣布其 Windows Alpha 版现已可供下载，与 macOS 和 Linux 版本并列。该引擎从零独立编写，并非基于 Chromium，此次发布让 Windows 用户首次可以直接试用这一独立浏览器引擎。",
               "primary": true,
               "source_refs": []
             },
             {
               "id": "background",
               "title": "背景",
-              "content": "该漏洞由 oss-security 邮件列表以 CVE-2026-157840 的名义公开，作者同时给出了详细写作文档的链接。社区讨论中有人提到，这类漏洞常在补丁进入内核发布后才被公开，并质疑披露时机与补丁流程的关系。",
+              "content": "Ladybird 是一个从零开始编写的独立浏览器引擎，此前已提供 macOS 和 Linux 的 Alpha 版本。此次 Windows 版本延续了同一 Alpha 阶段，使该引擎覆盖三大桌面平台。",
               "primary": false,
               "source_refs": []
             },
             {
               "id": "impact",
-              "title": "影响与缓解",
-              "content": "评论者提醒，邮件列表归档中的 iptables 缓解命令因部分内容被识别为邮箱地址而出现错乱，正确写法为：sudo iptables -I INPUT ! -i lo -p icmp --icmp-type destination-unreachable -m u32 --u32 \"0>>22&0x3C@20=0x7f000006\" -j DROP。受影响系统在评估时应以该修正后的命令为准，并注意 7.4 版本不受影响。",
+              "title": "影响",
+              "content": "对希望摆脱 Chromium 依赖的开发者而言，Windows 版让 Ladybird 成为可实际评估的嵌入选项；但当前仍属 Alpha，尚不适合作为日常主力浏览器。",
               "primary": false,
               "source_refs": []
             },
             {
               "id": "community_discussion",
               "title": "社区讨论",
-              "content": "有评论者认为“通用”的表述不准确，因为 7.4 不受影响，并感叹这又是一起 IPv6 相关缺陷；也有人提到 OpenBSD 曾移除 IPv6 套接字使用 IPv4 的能力，认为这类功能容易带来不必要的内核复杂度。另有观点认为，代码规模超过一定阈值后，修补一个缺陷往往会引入新的缺陷。",
+              "content": "有评论者认为 Ladybird 是首个适合嵌入的非 Chromium 引擎，并提到其运行时小、API 良好、许可证合适，已在终端图形框架中用作渲染后端。也有用户反馈在 macOS 上部分重度 Canvas 和 WASM 场景比 Chrome 略慢，但考虑到项目从零起步仍令人印象深刻；另有用户称其启动后未立即发起外部请求。",
               "primary": false,
               "source_refs": []
             }
@@ -144,148 +71,9 @@
           "sources": []
         }
       }
-    },
-    {
-      "id": "hackernews:story:51104011",
-      "title": "Unauthorized exfiltration from a testing environment",
-      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
-      "source_type": "hackernews",
-      "source_label": "acossta",
-      "category": "global-tech",
-      "profile": "tech-news",
-      "author": "acossta",
-      "published_at": "2026-12-29T14:16:35+00:00",
-      "score": 8.0,
-      "reason": "A high-profile security incident involving unauthorized exfiltration from a major AI lab's testing environment, with substantial community discussion and debate over what was actually taken. The supplied content is thin (headline, links, and comments rather than the full report), and commenters note the disclosure is hard to parse, so it falls short of a 9-10.",
-      "analysis_summary": "Google disclosed an unauthorized exfiltration from an AI testing environment, prompting large-scale discussion about the incident's scope and implications for frontier-lab security.",
-      "tags": [
-        "security",
-        "AI labs",
-        "data exfiltration",
-        "incident disclosure",
-        "industry news"
-      ],
-      "comments_count": 5,
-      "merged_sources": [],
-      "artifacts": {
-        "zh": {
-          "title": "谷歌披露AI测试环境遭未授权数据外泄",
-          "blocks": [
-            {
-              "id": "summary",
-              "title": "事件概要",
-              "content": "谷歌披露其一个独立的云端测试环境在2026年12月24日至25日遭到未授权外部访问，攻击者利用员工凭据获取了两个广泛可用AI模型版本的代码副本。谷歌表示，没有迹象表明客户、用户或训练数据遭到未授权访问，也未发现模型被篡改或内部人员参与。该披露未说明具体被窃取的内容范围，社区评论也指出公告措辞难以解析。",
-              "primary": true,
-              "source_refs": []
-            },
-            {
-              "id": "background",
-              "title": "背景",
-              "content": "据谷歌博客及媒体报道，此次入侵发生在一个托管Gemini模型的独立云端测试环境中，时间跨度为2026年12月24日至25日。谷歌称安全团队近期识别出该环境遭到未授权外部访问，并强调未发现客户、用户或训练数据被访问的迹象。",
-              "primary": false,
-              "source_refs": [
-                "tool-1-1",
-                "tool-1-2"
-              ]
-            },
-            {
-              "id": "impact",
-              "title": "影响",
-              "content": "对谷歌而言，专有模型代码的丢失可能构成实质损失，但公告称用户数据未受影响；对依赖Gemini模型的企业和开发者，目前没有证据显示其服务或数据受到波及。",
-              "primary": false,
-              "source_refs": []
-            },
-            {
-              "id": "community_discussion",
-              "title": "社区讨论",
-              "content": "有评论者认为公告难以解析，指出博客先说员工凭据被用于获取两个广泛可用AI模型的代码副本，随后又称未发现攻击者访问其他模型，猜测被窃取的可能是推理引擎等组件。另有评论者质疑谷歌为何公开此事，认为在用户数据未受影响的情况下主动披露并不常见。",
-              "primary": false,
-              "source_refs": []
-            }
-          ],
-          "sources": [
-            {
-              "id": "tool-1-1",
-              "title": "Unauthorized exfiltration from a testing environment",
-              "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
-            },
-            {
-              "id": "tool-1-2",
-              "title": "Google suffers ‘cyber intrusion’: Gemini Carbon code stolen",
-              "url": "https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "hackernews:story:51102377",
-      "title": "Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis",
-      "url": "https://github.com/constantterm/gln",
-      "source_type": "hackernews",
-      "source_label": "eab-",
-      "category": "global-tech",
-      "profile": "tech-news",
-      "author": "eab-",
-      "published_at": "2026-12-29T11:58:22+00:00",
-      "score": 7.0,
-      "reason": "The item points to a potentially significant mathematical result (Langlands reciprocity for GL_n and the Grand Riemann Hypothesis) with a linked repository and substantial community discussion (302 points, 207 comments). However, the supplied content is thin: it is a link post with unverified claims, speculative attribution, and no technical exposition or confirmation of the result's validity, so it warrants prompt attention but cannot be scored as a confirmed breakthrough.",
-      "analysis_summary": "A Hacker News link post about a claimed proof of Langlands reciprocity for GL_n over number fields and the Grand Riemann Hypothesis, accompanied by a GitHub repository and heavy community discussion, but with no verified technical detail in the supplied content.",
-      "tags": [
-        "mathematics",
-        "number theory",
-        "research",
-        "open source",
-        "community discussion"
-      ],
-      "comments_count": 5,
-      "merged_sources": [],
-      "artifacts": {
-        "zh": {
-          "title": "GitHub 仓库声称证明 GL_n 朗兰兹互反律与广义黎曼猜想",
-          "blocks": [
-            {
-              "id": "summary",
-              "title": "摘要",
-              "content": "一个 GitHub 仓库声称给出了数域上 GL_n 的朗兰兹互反律以及广义黎曼猜想的证明，相关链接在 Hacker News 上引发大量讨论。所给材料仅为链接帖，未包含可核验的技术细节或独立确认，因此该结果目前仍属未经证实的声明。",
-              "primary": true,
-              "source_refs": []
-            },
-            {
-              "id": "background",
-              "title": "背景",
-              "content": "朗兰兹纲领把数论中的伽罗瓦表示与自守表示联系起来，数域上 GL_n 的互反律是其中最关键的情形之一；广义黎曼猜想则是对黎曼猜想的推广。相关综述指出，过去十余年该方向已有大量进展，但完整互反律仍属核心难题。",
-              "primary": false,
-              "source_refs": [
-                "tool-1-1",
-                "tool-1-3"
-              ]
-            },
-            {
-              "id": "community_discussion",
-              "title": "社区讨论",
-              "content": "有评论者认为，若该结果成立，将同时解决 ProofAtlas 开放问题清单中的多项问题，包括朗兰兹互反律、数域上椭圆曲线的模性、广义拉马努金猜想和权重-单项式猜想等。另有评论者根据仓库中的换行格式推测作者可能是 Alpoge 或其合作者，但这只是社区猜测，并非已确认的事实。",
-              "primary": false,
-              "source_refs": []
-            }
-          ],
-          "sources": [
-            {
-              "id": "tool-1-1",
-              "title": "The Langlands program over number fields: the Lean repository ...",
-              "url": "https://www.math.uwaterloo.ca/~mrubinst/langlands_gln/"
-            },
-            {
-              "id": "tool-1-3",
-              "title": "AI-assisted proof claims to settle part of math’s grand ...",
-              "url": "https://siliconangle.com/2026/12/29/ai-assisted-proof-claims-to-settle-part-of-maths-grand-unified-theory-the-langlands-program/"
-            }
-          ]
-        }
-      }
     }
   ],
   "markdown": {
-    "zh": "# Horizon 每日速递 - 2026-12-30\n\n> 从 34 条内容中筛选出 4 条重要资讯。\n\n---\n\n**科技新闻**\n1. [glibc 潜伏 26 年的本地提权漏洞：无需密码即可获得 root](#item-tech-news-1) ⭐️ 8.0/10\n2. [ConfusedTCP：Linux 默认配置下的远程内核内存破坏漏洞](#item-tech-news-2) ⭐️ 8.0/10\n3. [谷歌披露 AI 测试环境遭未授权数据外泄](#item-tech-news-3) ⭐️ 8.0/10\n4. [GitHub 仓库声称证明 GL\\_n 朗兰兹互反律与广义黎曼猜想](#item-tech-news-4) ⭐️ 7.0/10\n\n---\n\n## 科技新闻\n\n<a id=\"item-tech-news-1\"></a>\n### [glibc 潜伏 26 年的本地提权漏洞：无需密码即可获得 root](https://wakefield.co/research/glibc-local-privilege-escalation) ⭐️ 8.0/10\n\n一项存在约 26 年的 glibc 漏洞（CVE-2026-136270）允许本地用户通过 setuid 程序提权至 root，且无需密码。攻击路径依赖 glibc 对特权环境变量名的黑名单遗漏了 OUTPUT\\_CHARSET，而该字符集名称可携带可编程替换规则，未知选项被忽略，攻击者借此夹带字节；UTF-7 编码下 NUL 变为 +AA，导致 strlen 等函数计算的长度与实际不一致。该漏洞影响多数 Linux 发行版上的 setuid 程序，属于已披露的漏洞研究而非已发布的修复。\n\nhackernews · MrFinch · 12月29日 20:01 · [社区讨论](https://news.ycombinator.com/item?id=51109070)\n\n**「背景」** glibc 在 AT\\_SECURE 模式下会清理特权环境变量，但 OUTPUT\\_CHARSET 未被列入黑名单，因此任何本地用户都能选择 su 等 setuid 程序错误消息所使用的字符集。该缺陷自相关代码引入后长期未被发现，直到本次披露才被公开。\n\n**「影响」** 受影响系统上的任意本地用户都可能借助 setuid 程序获得 root 权限，因此管理员需要关注发行版是否已提供 glibc 修复，并在补丁可用前评估 setuid 程序的暴露面。\n\n**「社区讨论」** 有评论者将问题归因于层层叠加的字符串操作，包括环境变量黑名单遗漏、字符集名称接受替换规则、未知选项被忽略以及 NUL 分隔列表在 UTF-7 下的长度混淆。另有评论者指出文章未提供 exploit.py，因此无法自行验证漏洞是否在特定系统上可用。\n\n<details><summary>参考链接</summary>\n<ul>\n<li><a href=\"https://wakefield.co/research/glibc-local-privilege-escalation\">glibc local root bug, CVE-2026-136270 · Wakefield</a></li>\n<li><a href=\"https://www.getpagespeed.com/server-setup/security/cve-2026-136270-centos-7\">CVE-2026-136270: 26 - Year - Old glibc Root Flaw on CentOS 7</a></li>\n\n</ul>\n</details>\n\n**标签**: `#glibc`, `#security`, `#linux`, `#privilege-escalation`, `#vulnerability-research`\n\n---\n\n<a id=\"item-tech-news-2\"></a>\n### [ConfusedTCP：Linux 默认配置下的远程内核内存破坏漏洞](https://www.openwall.com/lists/oss-security/2026/12/29/9) ⭐️ 8.0/10\n\noss-security 邮件列表披露了编号为 CVE-2026-157840 的 ConfusedTCP 漏洞，称其存在于 Linux IP/TCP 协议栈中，可让远程未认证攻击者触发一次越界读取，而内核会把读到的值当作指针用于自增操作。该披露称漏洞影响默认 TCP/IP 配置，但社区评论指出“通用”的说法并不准确，Linux 7.4 不受影响。目前公开材料是邮件列表披露和作者博客链接，而非完整技术分析。\n\nhackernews · agusnicco · 12月29日 20:17 · [社区讨论](https://news.ycombinator.com/item?id=51109304)\n\n**「背景」** 该漏洞由 oss-security 邮件列表以 CVE-2026-157840 的名义公开，作者同时给出了详细写作文档的链接。社区讨论中有人提到，这类漏洞常在补丁进入内核发布后才被公开，并质疑披露时机与补丁流程的关系。\n\n**「影响与缓解」** 评论者提醒，邮件列表归档中的 iptables 缓解命令因部分内容被识别为邮箱地址而出现错乱，正确写法为：sudo iptables -I INPUT \\! -i lo -p icmp --icmp-type destination-unreachable -m u32 --u32 &quot;0&gt;&gt;22&amp;0x3C@20=0x7f000006&quot; -j DROP。受影响系统在评估时应以该修正后的命令为准，并注意 7.4 版本不受影响。\n\n**「社区讨论」** 有评论者认为“通用”的表述不准确，因为 7.4 不受影响，并感叹这又是一起 IPv6 相关缺陷；也有人提到 OpenBSD 曾移除 IPv6 套接字使用 IPv4 的能力，认为这类功能容易带来不必要的内核复杂度。另有观点认为，代码规模超过一定阈值后，修补一个缺陷往往会引入新的缺陷。\n\n**标签**: `#linux-kernel`, `#security-vulnerability`, `#networking`, `#tcp-ip`, `#open-source`\n\n---\n\n<a id=\"item-tech-news-3\"></a>\n### [谷歌披露 AI 测试环境遭未授权数据外泄](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) ⭐️ 8.0/10\n\n谷歌披露其一个独立的云端测试环境在 2026 年 12 月 24 日至 25 日遭到未授权外部访问，攻击者利用员工凭据获取了两个广泛可用 AI 模型版本的代码副本。谷歌表示，没有迹象表明客户、用户或训练数据遭到未授权访问，也未发现模型被篡改或内部人员参与。该披露未说明具体被窃取的内容范围，社区评论也指出公告措辞难以解析。\n\nhackernews · acossta · 12月29日 14:16 · [社区讨论](https://news.ycombinator.com/item?id=51104011)\n\n**「背景」** 据谷歌博客及媒体报道，此次入侵发生在一个托管 Gemini 模型的独立云端测试环境中，时间跨度为 2026 年 12 月 24 日至 25 日。谷歌称安全团队近期识别出该环境遭到未授权外部访问，并强调未发现客户、用户或训练数据被访问的迹象。\n\n**「影响」** 对谷歌而言，专有模型代码的丢失可能构成实质损失，但公告称用户数据未受影响；对依赖 Gemini 模型的企业和开发者，目前没有证据显示其服务或数据受到波及。\n\n**「社区讨论」** 有评论者认为公告难以解析，指出博客先说员工凭据被用于获取两个广泛可用 AI 模型的代码副本，随后又称未发现攻击者访问其他模型，猜测被窃取的可能是推理引擎等组件。另有评论者质疑谷歌为何公开此事，认为在用户数据未受影响的情况下主动披露并不常见。\n\n<details><summary>参考链接</summary>\n<ul>\n<li><a href=\"https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/\">Unauthorized exfiltration from a testing environment</a></li>\n<li><a href=\"https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/\">Google suffers ‘cyber intrusion’: Gemini Carbon code stolen</a></li>\n\n</ul>\n</details>\n\n**标签**: `#security`, `#AI labs`, `#data exfiltration`, `#incident disclosure`, `#industry news`\n\n---\n\n<a id=\"item-tech-news-4\"></a>\n### [GitHub 仓库声称证明 GL\\_n 朗兰兹互反律与广义黎曼猜想](https://github.com/constantterm/gln) ⭐️ 7.0/10\n\n一个 GitHub 仓库声称给出了数域上 GL\\_n 的朗兰兹互反律以及广义黎曼猜想的证明，相关链接在 Hacker News 上引发大量讨论。所给材料仅为链接帖，未包含可核验的技术细节或独立确认，因此该结果目前仍属未经证实的声明。\n\nhackernews · eab- · 12月29日 11:58 · [社区讨论](https://news.ycombinator.com/item?id=51102377)\n\n**「背景」** 朗兰兹纲领把数论中的伽罗瓦表示与自守表示联系起来，数域上 GL\\_n 的互反律是其中最关键的情形之一；广义黎曼猜想则是对黎曼猜想的推广。相关综述指出，过去十余年该方向已有大量进展，但完整互反律仍属核心难题。\n\n**「社区讨论」** 有评论者认为，若该结果成立，将同时解决 ProofAtlas 开放问题清单中的多项问题，包括朗兰兹互反律、数域上椭圆曲线的模性、广义拉马努金猜想和权重-单项式猜想等。另有评论者根据仓库中的换行格式推测作者可能是 Alpoge 或其合作者，但这只是社区猜测，并非已确认的事实。\n\n<details><summary>参考链接</summary>\n<ul>\n<li><a href=\"https://www.math.uwaterloo.ca/~mrubinst/langlands_gln/\">The Langlands program over number fields: the Lean repository ...</a></li>\n<li><a href=\"https://siliconangle.com/2026/12/29/ai-assisted-proof-claims-to-settle-part-of-maths-grand-unified-theory-the-langlands-program/\">AI-assisted proof claims to settle part of math’s grand ...</a></li>\n\n</ul>\n</details>\n\n**标签**: `#mathematics`, `#number theory`, `#research`, `#open source`, `#community discussion`\n\n---\n\n"
+    "zh": "# Horizon 每日速递 - 2026-12-30\n\n> 从 30 条内容中筛选出 1 条重要资讯。\n\n---\n\n**科技新闻**\n1. [Ladybird 浏览器引擎发布 Windows Alpha 版](#item-tech-news-1) ⭐️ 8.0/10\n\n---\n\n## 科技新闻\n\n<a id=\"item-tech-news-1\"></a>\n### [Ladybird 浏览器引擎发布 Windows Alpha 版](https://ladybird.org/posts/windows-alpha/) ⭐️ 8.0/10\n\nLadybird 宣布其 Windows Alpha 版现已可供下载，与 macOS 和 Linux 版本并列。该引擎从零独立编写，并非基于 Chromium，此次发布让 Windows 用户首次可以直接试用这一独立浏览器引擎。\n\nhackernews · frabjoused · 12月30日 16:50 · [社区讨论](https://news.ycombinator.com/item?id=51120999)\n\n**「背景」** Ladybird 是一个从零开始编写的独立浏览器引擎，此前已提供 macOS 和 Linux 的 Alpha 版本。此次 Windows 版本延续了同一 Alpha 阶段，使该引擎覆盖三大桌面平台。\n\n**「影响」** 对希望摆脱 Chromium 依赖的开发者而言，Windows 版让 Ladybird 成为可实际评估的嵌入选项；但当前仍属 Alpha，尚不适合作为日常主力浏览器。\n\n**「社区讨论」** 有评论者认为 Ladybird 是首个适合嵌入的非 Chromium 引擎，并提到其运行时小、API 良好、许可证合适，已在终端图形框架中用作渲染后端。也有用户反馈在 macOS 上部分重度 Canvas 和 WASM 场景比 Chrome 略慢，但考虑到项目从零起步仍令人印象深刻；另有用户称其启动后未立即发起外部请求。\n\n**标签**: `#browser-engine`, `#open-source`, `#windows`, `#web-platform`, `#embedding`\n\n---\n\n"
   }
 }
