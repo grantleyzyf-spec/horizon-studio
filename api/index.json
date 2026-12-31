@@ -1,22 +1,25 @@
 {
-  "updated_at": "2026-12-30T23:01:59.709672+00:00",
+  "updated_at": "2026-12-31T03:48:08.870783+00:00",
   "count": 2,
   "digests": [
     {
-      "date": "2026-12-30",
-      "generated_at": "2026-12-30T23:01:59.709672+00:00",
+      "date": "2026-12-31",
+      "generated_at": "2026-12-31T03:48:08.870783+00:00",
       "languages": [
         "zh"
       ],
-      "total_fetched": 30,
-      "selected_count": 1,
+      "total_fetched": 32,
+      "selected_count": 5,
       "profiles": [
+        "cn-tech",
         "tech-news"
       ],
       "top_titles": [
+        "NIST 发布加密算法迁移时间表",
+        "Terminal Graphics Kit：在终端内渲染动态图形",
         "Ladybird 浏览器引擎发布 Windows Alpha 版"
       ],
-      "path": "digests/2026-12-30.json"
+      "path": "digests/2026-12-31.json"
     },
     {
       "date": "2026-12-22",
