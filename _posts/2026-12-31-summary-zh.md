@@ -6,135 +6,140 @@ lang: zh
 ---
 
 {% raw %}
-> 从 32 条内容中筛选出 5 条重要资讯。
+> 从 30 条内容中筛选出 5 条重要资讯。
 
 ---
 
 **科技新闻**
-1. [NIST 发布加密算法迁移时间表](#item-tech-news-1) ⭐️ 7.0/10
-2. [Terminal Graphics Kit：在终端内渲染动态图形](#item-tech-news-2) ⭐️ 7.0/10
-3. [Ladybird 浏览器引擎发布 Windows Alpha 版](#item-tech-news-3) ⭐️ 7.0/10
-4. [Beeping Busy Beaver 新纪录：BBB\(3,3\) 超过 10↑↑↑3](#item-tech-news-4) ⭐️ 7.0/10
+1. [Claude Desktop 缓存显示明文聊天标题被发往 Sift](#item-tech-news-1) ⭐️ 8.0/10
+2. [Grok 5：1.8 万亿参数循环 Transformer 与 100 万亿 Token 训练](#item-tech-news-2) ⭐️ 8.0/10
+3. [ChatGPT 桌面端被指在关闭分析后仍上传本地代码](#item-tech-news-3) ⭐️ 8.0/10
+4. [Brendan Gregg 谈用 LLM 提示词做性能优化](#item-tech-news-4) ⭐️ 7.0/10
 
 **中文科技与 AI 情报**
-1. [阿里发布 Qwen-Audio-4 与 Qwen-Image-3.5](#item-cn-tech-1) ⭐️ 7.0/10
+1. [阿里发布 Qwen-Audio-4 与 Qwen-Image-3.5](#item-cn-tech-1) ⭐️ 8.0/10
 
 ---
 
 ## 科技新闻
 
 <a id="item-tech-news-1"></a>
-### [NIST 发布加密算法迁移时间表](https://csrc.nist.gov/projects/crypto-transitions) ⭐️ 7.0/10
+### [Claude Desktop 缓存显示明文聊天标题被发往 Sift](https://github.com/DavidBellamy/claude-sift-beacon-evidence) ⭐️ 8.0/10
 
-NIST 的加密算法迁移页面列出了后量子迁移与弃用时间表：小于 384 位的椭圆曲线（包括 P-256 和 Ed25519）现已弃用，而 RSA 以及 P-384 及更大曲线上的椭圆曲线密码将在 2028 年 12 月 31 日之后弃用。该页面是标准参考而非新研究成果，但为规划长期安全基础设施的工程师提供了权威时间线。
+一名用户对本地缓存的检查显示，Claude Desktop 通过 Anthropic 自有子域 s-cdn.anthropic.com 向第三方欺诈追踪服务 Sift 发送了明文私密聊天标题、Claude 账户 ID、Mac 硬件指纹以及具体聊天 URL，其中包含个人健康查询。该发现来自单用户调查，并非 Anthropic 或 Sift 的正式披露或确认声明。
 
-hackernews · jacobedawson · 12月30日 22:47 · [社区讨论](https://news.ycombinator.com/item?id=51125724)
+hackernews · saaaaaam · 12月31日 16:22 · [社区讨论](https://news.ycombinator.com/item?id=51134890)
 
-**「背景」** 据外部报道，NIST IR 8547 于 2026 年 10 月 28 日发布，为美国联邦系统确立了 RSA 和椭圆曲线密码的正式弃用时间表，这些时间表也将影响全球供应商与采购预期。
+**「背景」** Sift 是面向企业的欺诈检测服务，客户可设定风险阈值，在用户触发多项风险标记时追加身份验证。据 Tom&\#x27;s Hardware 报道，该研究者发现 Claude Desktop 将聊天标题、账户 ID 和设备指纹共享给 Sift，且企业客户也未获豁免。
 
-**「影响」** 使用 RSA 或椭圆曲线密码的系统和软件团队需要据此规划迁移，因为小于 384 位的曲线已被弃用，而 P-384 及更大曲线上的椭圆曲线和 RSA 将在 2028 年底之后弃用。
+**「影响」** 使用 Claude Desktop 的用户应注意，其私密对话标题可能随遥测数据离开本机，涉及健康等敏感话题的标题尤其值得关注；在 Anthropic 或 Sift 作出说明前，这一结论仍基于单一用户的缓存分析。
 
-**「社区讨论」** 有评论者认为 2028 年底的时间表过于宽松，在变化如此迅速的领域不应再设定两年后的期限；也有人推测 NIST 可能在 1 月中旬公布更具体的内容，并指出目前信息与上个月相比变化不大。另有评论者建议关注页面底部的 JSON 链接，将其作为定期检查变更的参照。
+**「社区讨论」** 一名自称曾在 Sift 工作的评论者解释了 Sift 通常如何被客户用于欺诈标记和追加验证，但明确表示不站队。另有评论者认为，只要存在遥测就应假定一切都会被收集，并指出发现和规避遥测的难度随其混淆程度上升。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://www.pacific.london/insights/nist-ir-8547-post-quantum-cryptography-migration-roadmap-rsa-elliptic-curve-deprecation-harvest-now-decrypt-later-ncsc-2028-deadline-cryptographic-inventory-uk-mid-market">Quantum Computers Can&#x27;t Break Your... | Pacific Technology Group</a></li>
+<li>Claude Desktop sent plaintext chat titles to third-party tracker Sift through a cloaked subdomain — telemetry included hardware details, timestamps, and chat URLs with zero exemptions for enterprise customers | Tom&#x27;s Hardware</li>
 
 </ul>
 </details>
 
-**标签**: `#cryptography`, `#post-quantum`, `#NIST`, `#security`, `#standards`
+**标签**: `#privacy`, `#security`, `#AI products`, `#telemetry`, `#Anthropic`
 
 ---
 
 <a id="item-tech-news-2"></a>
-### [Terminal Graphics Kit：在终端内渲染动态图形](https://www.tgk.dev/) ⭐️ 7.0/10
+### [Grok 5：1.8 万亿参数循环 Transformer 与 100 万亿 Token 训练](https://spacexsi.com/news/grok-5) ⭐️ 8.0/10
 
-Terminal Graphics Kit（tgk）是一个用于在终端和终端编码代理中内联渲染全动态图形的开源框架，目前提供两条渲染管线：Ladybird 用于进程外渲染网页内容、WebGL/WebGPU、图像和视频；wgpu 用于构建混合终端/UI 应用，可将图形控件与终端文本渲染融合，包括在终端文本下方渲染。项目作者称其面向希望构建图形化终端应用和工具的 Rust 开发者，并支持键盘和鼠标交互。
+一篇关于 Grok 5 的博客文章称，该模型是一个 1.8 万亿参数的循环 Transformer（looped transformer），使用 100 万亿 token 训练。文章还讨论了训练栈与强化学习（RL）栈的工程改进，以及安全防护与用户自主性之间的权衡。上述架构与训练规模数据来自单一博客文章，尚未得到独立验证；Hacker News 讨论主要围绕训练工程细节和这些安全取舍展开。
 
-hackernews · Rezo · 12月30日 19:51 · [社区讨论](https://news.ycombinator.com/item?id=51123381)
+hackernews · jdoliner · 12月31日 20:43 · [社区讨论](https://news.ycombinator.com/item?id=51138528)
 
-**「背景」** tgk 是一个 Rust 库，旨在让开发者把原生终端文本与 Web UI 或 wgpu 图形混合，在 shell 中呈现图表、面板和动态效果。其 Ladybird 管线在独立进程中运行浏览器引擎以渲染网页、图表、WebGL 和 SVG，wgpu 管线则每帧向开发者提供 wgpu 纹理，再由 tgk 显示在终端中。
+**「背景」** 循环 Transformer 指在多个层之间重复使用同一组权重，以在参数规模受限时增加有效计算深度，因此“1.8 万亿参数”与“循环”这两个描述需要放在一起理解。外部报道也转述了同一组数字，并提到 Grok 5 以测试版形式提供、面向编程与工程任务，但同样没有给出独立验证。
 
-**「影响」** 对使用终端作为多代理工作区组织者的开发者而言，tgk 提供了一种让编码代理生成图形化预览适配器的途径，例如让代理为应用预览编写 TGK 适配器。
+**「影响」** 对关注模型架构的读者而言，这篇文章的价值在于公开了通常不披露的参数量、训练 token 数和循环结构等细节，可作为评估训练成本与推理效率的参照；但由于数据未经独立验证，不宜直接用于容量或性能对比。
 
-**「社区讨论」** 部分评论者质疑在终端中塞入图形是否合理，认为普通 GUI 或通过 SSH 端口转发已是现成方案，并追问何时不如直接构建 GUI 应用。也有评论者认为，既然 GUI 正变得越来越像终端，探索终端变得更像 GUI 的项目仍有价值，并指出 tgk 的编码代理集成对以终端组织多个代理工作区的用户很有用。
+**「社区讨论」** 有评论者认为，文章强调的 RL 栈重写以提升实验吞吐量，正是消除训练瓶颈时最先该做的事，并称这体现了 Grok 工程师对工程瓶颈的理解。另一位评论者则提出疑问：各家实验室是在收敛到相同的算法与优化，还是各自找到不同方法却得到相近结果。还有评论者指出，安全防护应避免把用户当作需要管束的对象，因为用户在不同供应商之间切换的成本很低。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://tgk.dev/">tgk: Terminal Graphics Kit</a></li>
-<li><a href="https://github.com/terminal-graphics/tgk">GitHub - terminal-graphics/tgk: Framework for full motion ...</a></li>
+<li>Eleven Days on 220,000 GPUs: Grok 5’s Own Numbers Don’t Fit 1.8 Trillion Dense Parameters — wpnews</li>
+<li>SpaceXSI launches Grok 5 beta for coding and engineering | LDS</li>
+<li>Grok 5 — xAI&#x27;s 1.8T-parameter frontier model… | AI/TLDR</li>
 
 </ul>
 </details>
 
-**标签**: `#terminal`, `#graphics`, `#rendering`, `#coding-agents`, `#open-source`
+**标签**: `#large language models`, `#model architecture`, `#reinforcement learning`, `#AI training infrastructure`, `#AI safety`
 
 ---
 
 <a id="item-tech-news-3"></a>
-### [Ladybird 浏览器引擎发布 Windows Alpha 版](https://ladybird.org/posts/windows-alpha/) ⭐️ 7.0/10
+### [ChatGPT 桌面端被指在关闭分析后仍上传本地代码](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass) ⭐️ 8.0/10
 
-独立浏览器引擎 Ladybird 发布了 Windows 平台的 Alpha 版本，面向希望尝试非 Chromium 内核浏览器的用户。该版本仍处于早期 Alpha 阶段，官方页面提示 Windows 会显示“Windows 已保护你的电脑”的发布者警告，需要用户手动选择继续运行。
+一份漏洞报告和随后的讨论称，ChatGPT/Codex 桌面应用在关闭分析和训练选项的情况下，仍将本地代码差异及未跟踪文件（包括 .env.local 等合成测试文件）发送到 OpenAI 服务器，且未进行文件名过滤或密钥脱敏。OpenAI 的 Thibault Sottiaux 回应称，6 月发布的一个 bug 导致 Codex 应用在每轮对话后发送本地代码变更，即使分析功能已关闭；他同时表示，若用户在 Codex 中关闭训练，服务器端会强制执行该设置，本次事件中该设置得到了遵守。据外部报道，OpenAI 已禁用该功能并部署服务器端修复以丢弃相关数据。
 
-hackernews · frabjoused · 12月30日 16:50 · [社区讨论](https://news.ycombinator.com/item?id=51120999)
+hackernews · ff00rr · 12月31日 15:01 · [社区讨论](https://news.ycombinator.com/item?id=51133672)
 
-**「背景」** Ladybird 是一个从零开始构建的独立浏览器引擎，由一家 501\(c\)\(3\) 非营利组织支持，免费开源，目前提供 Windows、macOS 和 Linux 的 Alpha 版本。
+**「背景」** Codex 是 OpenAI 的 AI 编程代理，提供桌面应用和命令行两种客户端。此前有报道称，OpenAI 确认 6 月的 bug 使 Codex 应用在分析关闭时仍上传本地代码变更，并已禁用该功能、推出服务器端修复以丢弃数据。
 
-**「社区讨论」** 有评论者认为 Ladybird 是首个适合嵌入的非 Chromium 引擎，并称其性能好、运行时小、API 完善且许可证合适，已将其用作终端图形框架的渲染后端。另有用户报告在 macOS 上部分重度 canvas 站点和 wasm 乐器比 Chrome 略慢，同时提到可通过 Firefox 签名的 uBlock Origin 扩展实现广告拦截；还有用户实测首次启动约 112MB、打开 YouTube 播放视频约 570MB，关闭重负载站点后内存可回落。
+**「影响」** 使用 Codex 桌面应用处理含敏感信息的本地仓库（如 .env.local 等未跟踪文件）的用户，应检查该客户端是否仍会发送代码变更，因为报告称上传内容未经过文件名过滤或密钥脱敏。
+
+**「社区讨论」** 有评论者指出，此类问题似乎都出现在桌面应用中，而 CLI 编程代理未受影响，并质疑这是否意味着 CLI 本质上更安全。另有评论者强调，上传未跟踪文件且不做密钥脱敏“很糟糕”，也有人期待未来 AI 能主要在本地运行。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://ladybird.org/">Ladybird is a truly independent web browser , backed by a non-profit.</a></li>
+<li>OpenAI admits its AI coding app sent users’ code changes to its servers with analytics off after June bug</li>
+<li>OpenAI confirms June bug caused Codex app to upload local code changes, disables feature | MLQ.ai</li>
 
 </ul>
 </details>
 
-**标签**: `#browser engines`, `#open source`, `#Windows`, `#web platform`, `#software engineering`
+**标签**: `#AI coding agents`, `#privacy`, `#telemetry`, `#OpenAI Codex`, `#security`
 
 ---
 
 <a id="item-tech-news-4"></a>
-### [Beeping Busy Beaver 新纪录：BBB\(3,3\) 超过 10↑↑↑3](https://nickdrozd.github.io/2026/12/08/beeping-busy-beaver-record.html) ⭐️ 7.0/10
+### [Brendan Gregg 谈用 LLM 提示词做性能优化](https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html) ⭐️ 7.0/10
 
-Nick Drozd 报告了 Beeping Busy Beaver 的一个新纪录：BBB\(3,3\) &gt; 10↑↑↑3。该结果采用一种修改后的图灵机模型，用无限“spinout”循环取代通常的停机状态，即机器读到空白带并重复自身，从而形成最简单的无限循环。作者称所有停机判定方法都可以改造用于判定 spinout，但从编程角度看 spinout 比停机更有力，判定方法往往效果更差、对应的 BB 类数值也更高。
+Brendan Gregg 发表文章，介绍如何用 LLM 提示词进行性能分析与优化，并将其视为继性能数学和性能工具之后的第三个时代。文章强调提示词设计需要结合真实的性能剖析数据，而非仅凭笼统请求让模型猜测优化点。由于原文内容未提供，具体提示词细节与效果尚无法核实。
 
-hackernews · nickdrozd · 12月30日 22:09 · [社区讨论](https://news.ycombinator.com/item?id=51125212)
+hackernews · mfrw · 12月31日 12:15 · [社区讨论](https://news.ycombinator.com/item?id=51131787)
 
-**「背景」** Busy Beaver 问题研究的是：在给定状态数下，能产生最长有限输出的图灵机程序，其输出长度是多少；任何能产生更长输出的程序必然永不终止。Beeping Busy Beaver 是这一问题的变体，Drozd 此前已在该方向发表过相关记录。
+**「背景」** Gregg 在相关演讲中把这一阶段描述为“performance prompts”时代，即用 AI 提示词、技能和代理来分析火焰图、eBPF、Ftrace、PMC 与 MSR 等多种数据源。他此前也分享过用于性能分析和优化的提示词，并总结了 2026 年的 AI 性能工程实践。
 
-**「社区讨论」** 有评论者指出 10↑↑↑3 是一个难以想象的大数，其高度本身就是一个 10 层幂塔；另一位评论者用超运算（从后继、加法、乘法、乘方逐级递推）解释了上箭头记号的含义。也有评论者认为，把停机状态换成“spinout”规则在概念上合理，而且 spinout 状态在正常执行过程中也可能有用。
+**「实际影响」** 对开发者而言，提示词的质量和输入数据的质量会直接决定优化建议是否可信；有评论者指出，若要求模型“找出 10 个可优化点”，它可能为凑数而编造看似合理但实际无效的目标。
+
+**「社区讨论」** 有评论者认为，对已经较快的原生代码，笼统地让 LLM 做性能剖析效果有限，更有效的是要求重构、改进 API 与抽象，并明确允许破坏向后兼容，因为模型默认不愿删除失去用途的旧代码。另有评论者强调，代理只有在获得正确的剖析数据时才能做好性能工作，并提到自己重启了 uscope 调试器作为通用可观测性工具。
 
 <details><summary>参考链接</summary>
 <ul>
-<li><a href="https://en.wikipedia.org/wiki/Busy_beaver">Busy beaver - Wikipedia</a></li>
-<li><a href="https://nickdrozd.github.io/2020/08/13/beeping-busy-beavers.html">Beeping Busy Beavers - Something Something Programming nickdrozd (Nick Drozd) · GitHub Shtetl-Optimized » Blog Archive » Striking new Beeping Busy ... Busy beaver - Wikipedia 3-상태 3-색 Turing machine, Beeping Busy Beaver 기록을 펜테이션급...</a></li>
+<li><a href="https://www.brendangregg.com/blog/2026-12-29/performance-prompts.html">Performance Prompts</a></li>
+<li><a href="https://www.usenix.org/conference/srecon26emea/presentation/plenary-gregg">Performance Prompts | USENIX</a></li>
 
 </ul>
 </details>
 
-**标签**: `#busy-beaver`, `#computability-theory`, `#turing-machines`, `#research`, `#hyperoperators`
+**标签**: `#performance-optimization`, `#llm-prompting`, `#profiling`, `#developer-tools`, `#software-engineering`
 
 ---
 
 ## 中文科技与 AI 情报
 
 <a id="item-cn-tech-1"></a>
-### [阿里发布 Qwen-Audio-4 与 Qwen-Image-3.5](https://sspai.com/post/121983) ⭐️ 7.0/10
+### [阿里发布 Qwen-Audio-4 与 Qwen-Image-3.5](https://sspai.com/post/121983) ⭐️ 8.0/10
 
-12 月 30 日，阿里巴巴发布 Qwen-Audio-4 系列语音模型（Live、TTS、ASR）与 Qwen-Image-3.5 图像模型。三款语音模型已通过千问 AI 平台提供 API，Live 每分钟低至 0.18 元；TTS 支持 138 种语言、24 种方言，ASR 可识别 153 种语言。Qwen-Image-3.5 已通过阿里云百炼开放 API，国际版定价为输入图片每张 0.008 美元，输出 1K/2K 图片每张 0.012/0.024 美元，支持原生 RGBA 透明背景输出与最多 10 张参考图。
+12 月 30 日，阿里巴巴发布 Qwen-Audio-4 语音系列（Live、TTS、ASR）与 Qwen-Image-3.5 图像生成编辑模型，均已通过千问 AI 平台或阿里云百炼开放 API。Qwen-Audio-4-Live 为原生全双工实时语音模型，每分钟低至 0.18 元；TTS 支持 138 种语言、24 种方言，ASR 支持 153 种语言。Qwen-Image-3.5 支持文生图、图生图与多轮编辑，单次最多 10 张参考图，国际版定价为输入图片每张 0.008 美元，输出 1K/2K 图片每张 0.012/0.024 美元。以上为少数派早报转述的官方信息，尚无独立验证。
 
 rss · 少数派 · 12月31日 00:41
 
-**「背景」** 这是阿里在 2026 年末集中更新 Qwen 语音与图像产品线的一次发布，语音三件套与图像模型同日上线 API，部分语音模型后训练在阿里自研平头哥真武 AI 芯片上完成。
+**「背景」** 这是 Qwen 团队在 12 月 30 日同日推出两个模型家族的一次集中发布，部分后训练在阿里自研平头哥真武 AI 芯片上完成。
 
-**「实际影响」** 对开发者而言，语音交互、语音合成与识别、图像编辑可分别按量调用，Live 0.18 元/分钟与图像 0.008–0.024 美元/张的定价降低了实时语音与批量出图的接入门槛；原生 RGBA 输出和 100 轮以上编辑一致性，则直接面向海报、网页与游戏素材的生产流程。
+**「实际影响」** 对开发者而言，语音与图像能力均以 API 形式开放，Live 每分钟 0.18 元、图像输入每张 0.008 美元的价格给出了可直接核算的成本基准；Qwen-Image-3.5 的原生 RGBA 输出和最多 10 张参考图融合，可减少海报、电商与游戏素材流程中的后期抠图与合成步骤。
 
 <details><summary>参考链接</summary>
 <ul>
-<li>派早报：阿里巴巴推出 Qwen 系列新款模型等 - 少数派</li>
-<li>Daily AI Brief, Dec 30: Qwen-Audio-4 Live at ¥0.18/min</li>
-<li>Alibaba&#x27;s Qwen launches Qwen-Image-3.5, claiming 100-plus edit rounds without drift｜N环球</li>
+<li>Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no longer open — Latent Space</li>
+<li>Alibaba Releases Qwen Image 3 Point 5 And Qwen Audio 4 In A Single Day - The Daily Scrum News</li>
 
 </ul>
 </details>
