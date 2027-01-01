@@ -1,15 +1,15 @@
 {
-  "updated_at": "2027-01-01T03:55:33.385472+00:00",
+  "updated_at": "2027-01-01T23:01:03.223132+00:00",
   "runs": [
     {
       "date": "2027-01-01",
-      "generated_at": "2027-01-01T03:55:33.385472+00:00",
+      "generated_at": "2027-01-01T23:01:03.223132+00:00",
       "status": "success",
       "languages": [
         "zh"
       ],
-      "total_fetched": 28,
-      "selected_count": 7,
+      "total_fetched": 25,
+      "selected_count": 2,
       "fetch_report": {
         "status": "success",
         "attempted": 6,
@@ -17,17 +17,17 @@
         "empty": 2,
         "failed": 0,
         "partial_failure": 0,
-        "item_count": 28,
+        "item_count": 25,
         "sources": [
           {
             "source": "Hacker News",
             "status": "success",
-            "item_count": 9
+            "item_count": 6
           },
           {
             "source": "RSS Feeds",
             "status": "success",
-            "item_count": 5
+            "item_count": 4
           },
           {
             "source": "Reddit",
@@ -47,19 +47,19 @@
           {
             "source": "real200 Truth Index",
             "status": "success",
-            "item_count": 4
+            "item_count": 5
           }
         ]
       },
       "token_usage": {
-        "total_tokens": 54852,
-        "input_tokens": 46735,
-        "output_tokens": 8117,
+        "total_tokens": 28765,
+        "input_tokens": 24864,
+        "output_tokens": 3901,
         "per_provider": {
           "deepseek": {
-            "total": 54852,
-            "input_tokens": 46735,
-            "output_tokens": 8117
+            "total": 28765,
+            "input_tokens": 24864,
+            "output_tokens": 3901
           }
         }
       },
@@ -95,11 +95,18 @@
       ],
       "real200_guard": {
         "enabled": true,
-        "checked": 24,
-        "passed": 24,
-        "dropped": 0,
-        "skipped": 4,
-        "dropped_items": []
+        "checked": 20,
+        "passed": 19,
+        "dropped": 1,
+        "skipped": 5,
+        "dropped_items": [
+          {
+            "id": "hackernews:story:51147905",
+            "title": "The frustrations of Show HN in the AI age",
+            "url": "https://timjansen.id/p/feed/post/21",
+            "reason": "empty_spa_shell_words_2"
+          }
+        ]
       }
     },
     {

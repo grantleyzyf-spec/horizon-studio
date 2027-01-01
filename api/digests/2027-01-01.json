@@ -1,344 +1,20 @@
 {
   "date": "2027-01-01",
-  "generated_at": "2027-01-01T03:55:33.385472+00:00",
+  "generated_at": "2027-01-01T23:01:03.223132+00:00",
   "languages": [
     "zh"
   ],
-  "total_fetched": 28,
-  "selected_count": 7,
+  "total_fetched": 25,
+  "selected_count": 2,
   "profiles": [
     "cn-tech",
     "tech-news"
   ],
   "categories": [
     "ai-tools",
-    "cn-tech",
-    "global-tech"
+    "cn-tech"
   ],
   "items": [
-    {
-      "id": "hackernews:story:51138528",
-      "title": "Grok 5",
-      "url": "https://spacexsi.com/news/grok-5",
-      "source_type": "hackernews",
-      "source_label": "jdoliner",
-      "category": "global-tech",
-      "profile": "tech-news",
-      "author": "jdoliner",
-      "published_at": "2026-12-31T20:43:39+00:00",
-      "score": 8.0,
-      "reason": "A major frontier-model announcement with unusually concrete technical detail (a 1.8T-parameter looped transformer trained on 100T tokens, plus RL-stack and training-infrastructure changes), drawing substantial technical discussion about architecture, training throughput, and safety tradeoffs. The source is a vendor blog post, so claims are unverified, but the specificity and community engagement make it high-value.",
-      "analysis_summary": "Grok 5 is presented as a 1.8-trillion-parameter looped transformer trained on 100 trillion tokens, with highlighted RL-stack and training-efficiency improvements and a safety posture emphasizing autonomy for legitimate work.",
-      "tags": [
-        "LLM architecture",
-        "model training",
-        "reinforcement learning",
-        "AI safety",
-        "frontier models"
-      ],
-      "comments_count": 5,
-      "merged_sources": [],
-      "artifacts": {
-        "zh": {
-          "title": "Grok 5：1.8万亿参数循环Transformer",
-          "blocks": [
-            {
-              "id": "summary",
-              "title": "核心变化",
-              "content": "SpaceXAI 发布 Grok 5，官方将其描述为 1.8 万亿参数的循环 Transformer（looped transformer），在 100 万亿 token 上训练，并强调强化学习栈与训练效率的改进。安全方面，官方称其防护机制旨在阻止严重危害，同时保留用户在网络安全、机器学习、游戏开发、生物医学研究、科学与工程及网络防御等领域的自主性。上述参数、训练规模与效率说法均来自厂商博客，尚无独立验证。",
-              "primary": true,
-              "source_refs": []
-            },
-            {
-              "id": "background",
-              "title": "背景",
-              "content": "据外部报道，Grok 5 延续了公司此前公布的循环架构路线，并在 220,000 块 NVIDIA GPU 上以 11 天完成训练，使用新的自研 C++ 训练栈。",
-              "primary": false,
-              "source_refs": [
-                "tool-2-2",
-                "tool-2-3"
-              ]
-            },
-            {
-              "id": "impact",
-              "title": "影响",
-              "content": "若官方所称的训练效率提升成立，具备足够算力的机构从零训练前沿模型的周期可能明显缩短；但该结论依赖厂商自报数据，尚未得到独立复现。",
-              "primary": false,
-              "source_refs": []
-            },
-            {
-              "id": "community_discussion",
-              "title": "社区讨论",
-              "content": "有评论者认为，相比其他前沿实验室，Grok 团队在博客中展示的训练瓶颈改进更贴近实际工程问题，并赞赏其不把用户当小孩对待的安全取向。也有人指出，1.8 万亿参数、100 万亿 token 这类细节在同类公告中并不常见，并好奇各实验室是否在收敛到相同的算法与优化。",
-              "primary": false,
-              "source_refs": []
-            }
-          ],
-          "sources": [
-            {
-              "id": "tool-2-2",
-              "title": "SpaceX and xAI Announce Grok 5 Model: 1.8 Trillion Parameter ...",
-              "url": "https://kantan.news/news/spacex-and-xai-announce-grok-5-model-18-trillion-parameter-recurrent-architecture"
-            },
-            {
-              "id": "tool-2-3",
-              "title": "SpaceXAI Launches Grok 5 Beta, Beats Opus 5.6, GPT 6.3 Astra ...",
-              "url": "https://officechai.com/ai/spacexai-launches-grok-5-beta-beats-opus-5-6-gpt-6-3-astra-on-many-benchmarks/"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "hackernews:story:51133672",
-      "title": "ChatGPT Desktop uploads local code with training and analytics off",
-      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-      "source_type": "hackernews",
-      "source_label": "ff00rr",
-      "category": "global-tech",
-      "profile": "tech-news",
-      "author": "ff00rr",
-      "published_at": "2026-12-31T15:01:25+00:00",
-      "score": 8.0,
-      "reason": "A well-supported report of a privacy-relevant bug in a widely used AI coding tool, with a vendor response confirming the analytics bug and clarifying server-side training enforcement. High community engagement (1348 points, 475 comments) and concrete technical detail (untracked files, .env.local, git diffs) make it worth prompt attention, though it is a bug fix rather than a paradigm shift.",
-      "analysis_summary": "ChatGPT/Codex desktop app reportedly uploaded local code changes and untracked files despite analytics being disabled, with the vendor confirming a June bug while stating training opt-out is enforced server-side.",
-      "tags": [
-        "privacy",
-        "AI coding agents",
-        "OpenAI Codex",
-        "telemetry",
-        "security"
-      ],
-      "comments_count": 5,
-      "merged_sources": [],
-      "artifacts": {
-        "zh": {
-          "title": "ChatGPT 桌面端被曝关闭分析后仍上传本地代码",
-          "blocks": [
-            {
-              "id": "summary",
-              "title": "事件概要",
-              "content": "据 mooth.ai 的报道，ChatGPT/Codex 桌面应用在用户关闭分析功能后，仍会上传本地代码改动和未跟踪文件，测试中包括 .env.local 等合成文件，且没有文件名过滤或密钥脱敏。OpenAI 的 Tibo Sottiaux 确认，6 月发布的一个 bug 导致 Codex 应用在每轮对话后把本地代码改动发送到服务器，即使分析功能已关闭；他同时表示，训练数据退出选项在服务端强制执行，与客户端发送内容无关，并称此次事件中该设置得到了遵守。",
-              "primary": true,
-              "source_refs": []
-            },
-            {
-              "id": "background",
-              "title": "背景",
-              "content": "该问题由 GitHub issue #71902 提出，核心争议在于：即使用户明确关闭分析功能，Codex 仍会单独收集原始工作区内容。据 Gridinsoft 的报道，OpenAI 表示已禁用该功能，并修改服务器以丢弃收到的本地代码改动报告。",
-              "primary": false,
-              "source_refs": [
-                "tool-2-1",
-                "tool-2-2"
-              ]
-            },
-            {
-              "id": "impact",
-              "title": "影响",
-              "content": "对使用 Codex 桌面应用处理敏感代码库的开发者而言，关闭分析开关并不足以阻止本地改动被上传，未跟踪文件（如 .env.local）也可能被一并发送且未经脱敏，因此需要检查工作区中是否存在不应外传的密钥或配置文件。",
-              "primary": false,
-              "source_refs": []
-            },
-            {
-              "id": "community_discussion",
-              "title": "社区讨论",
-              "content": "有评论者认为上传未跟踪文件且不做文件名过滤或密钥脱敏“很糟糕”；也有人质疑为何此类问题似乎集中在桌面应用，而 CLI 编码代理未受影响，并追问 CLI 是否本质上更安全。另有评论者指出，问题正从“有 bug 的代码”转向“代码本身没问题但伦理上有问题”。",
-              "primary": false,
-              "source_refs": []
-            }
-          ],
-          "sources": [
-            {
-              "id": "tool-2-1",
-              "title": "OpenAI Confirms Codex Sent Code With Analytics Off",
-              "url": "https://blog.gridinsoft.com/codex-sent-code-analytics-off/"
-            },
-            {
-              "id": "tool-2-2",
-              "title": "Codex Desktop sends raw Git diffs to analytics with analytics ...",
-              "url": "https://github.com/openai/codex/issues/71902"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "hackernews:story:51134890",
-      "title": "Claude Sift Beacon Evidence",
-      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
-      "source_type": "hackernews",
-      "source_label": "saaaaaam",
-      "category": "global-tech",
-      "profile": "tech-news",
-      "author": "saaaaaam",
-      "published_at": "2026-12-31T16:22:24+00:00",
-      "score": 8.0,
-      "reason": "A well-evidenced privacy/security finding about a widely used AI desktop client: local cache evidence allegedly shows plaintext conversation titles and hardware fingerprints sent to a third-party fraud tracker via an Anthropic-branded subdomain. High relevance to software engineering and AI systems, with substantive community discussion including an ex-Sift employee explaining how such tracking is typically used. Score is capped below 9 because the evidence is a single researcher's report, the primary sources are social media and a hardware-news writeup, and the claims are not independently verified in the supplied material.",
-      "analysis_summary": "A researcher's report, discussed on Hacker News, alleges that Claude Desktop sent plaintext private chat titles and device fingerprints to third-party tracker Sift through a cloaked anthropic.com subdomain.",
-      "tags": [
-        "privacy",
-        "security",
-        "telemetry",
-        "ai-clients",
-        "third-party-tracking"
-      ],
-      "comments_count": 5,
-      "merged_sources": [],
-      "artifacts": {
-        "zh": {
-          "title": "研究者称 Claude Desktop 经伪装子域向 Sift 发送明文聊天标题",
-          "blocks": [
-            {
-              "id": "summary",
-              "title": "事件概要",
-              "content": "一名研究者发布的报告称，Claude Desktop 通过伪装成 Anthropic 域名的 s-cdn.anthropic.com 子域，向第三方欺诈追踪服务 Sift 发送了明文私密对话标题、账户 ID、设备硬件指纹和具体聊天 URL。据其 Mac 本地缓存证据，这些数据出现在数百次后台请求中，其中包含涉及个人健康查询的对话标题。该说法目前仅来自单一研究者的报告，尚未在现有材料中获得独立验证。",
-              "primary": true,
-              "source_refs": []
-            },
-            {
-              "id": "background",
-              "title": "背景",
-              "content": "Sift（原 Sift Science）是一家第三方欺诈预防服务商，其客户通常用它来评估交易或登录风险。据 Tom's Hardware 报道，该研究者发现 Claude Desktop 将聊天标题、账户 ID 和设备指纹共享给了这家第三方欺诈预防公司。",
-              "primary": false,
-              "source_refs": [
-                "tool-1-1"
-              ]
-            },
-            {
-              "id": "impact",
-              "title": "影响",
-              "content": "若该发现成立，使用 Claude Desktop 的用户在不知情的情况下，其私密对话标题和硬件指纹可能已被发送给第三方服务商，涉及健康等敏感话题的对话尤其值得关注。",
-              "primary": false,
-              "source_refs": []
-            },
-            {
-              "id": "community_discussion",
-              "title": "社区讨论",
-              "content": "一名自称曾在 Sift 工作的评论者表示，Sift 的付费客户会设定欺诈标记阈值，当用户触发足够多的标记时，系统会要求额外的身份验证，但他明确表示不站队。另有评论者认为，只要存在遥测，就应假定所有数据都会被收集，并指出规避遥测的难度会随其混淆程度上升。",
-              "primary": false,
-              "source_refs": []
-            }
-          ],
-          "sources": [
-            {
-              "id": "tool-1-1",
-              "title": "Claude Desktop sent plaintext chat titles to third-party tracker Sift through a cloaked subdomain — telemetry included hardware details, timestamps, and chat URLs with zero exemptions for enterprise customers | Tom's Hardware",
-              "url": "/go/v1/AaULYRdStJ96azcjlAHAlnzf8KlCErTvk-135yI4gNsm-JA2lSeEXdYRtnQOmYX56kiasZnR9TNEiMSW9F8PDuD4ykWxNt3zL02Qecs-O2vSMtFXUCK7VzA7u4T-isGMcslCYSLi3ovl46WeiU87cer4GX0nSpxFBTaDuGDAAQRtYciMA7bLVl1A1W-ssYf0vPDktn0miDy9EMbYOpat1sXLy5VXRk1kpaPBSaoex1qjG9W_2k2jgf8OJLbwCaEzYxExVdBK6fWZOpkA3orUiRhOotMPY8ZB7YdIwiynF_n2MXSCNVcNgIt3DP5V5jQzUc6_HNp3A7WPhHEbRawnrVK5SCIun7eZ8O943CvNYYEigfyIjVdbHbgF0ljK7qnDYQ-ggWf-lMnkZRXWhYmBdn62stRbTfFLlv7x-oOrgjMV9fvmv4OcwxIdb8yIZ1cG5l7RbOBn-CRFnGCA7Pr6JKKY3HFORu-5db50a7lMaiH-wX1j33g-HAc"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "hackernews:story:51136885",
-      "title": "River-1-Base: 2.66T-parameter open-weight model",
-      "url": "https://river.ai/river-1-base",
-      "source_type": "hackernews",
-      "source_label": "jasondavies",
-      "category": "global-tech",
-      "profile": "tech-news",
-      "author": "jasondavies",
-      "published_at": "2026-12-31T18:35:42+00:00",
-      "score": 8.0,
-      "reason": "A 2.66T-parameter open-weight model is a notable release for the open-source AI ecosystem, and the discussion raises substantive points about scale, access, and trace-sharing tradeoffs. However, the supplied content is thin on technical details (architecture, training, benchmarks, license), so the claim of importance rests largely on parameter count and community reaction rather than verified evidence.",
-      "analysis_summary": "River AI announced River-1-Base, a claimed 2.66T-parameter open-weight model, prompting discussion about open-weight scale and a trace-sharing offer for free access to other models.",
-      "tags": [
-        "open-weight models",
-        "large language models",
-        "AI industry",
-        "model access",
-        "privacy"
-      ],
-      "comments_count": 5,
-      "merged_sources": [],
-      "artifacts": {
-        "zh": {
-          "title": "River AI 发布 2.66T 参数开放权重模型 River-1-Base",
-          "blocks": [
-            {
-              "id": "summary",
-              "title": "核心变化",
-              "content": "River AI 宣布推出 River-1-Base，称其为 2.66 万亿参数的开放权重基础模型，每个 token 激活 52.8B 参数，上下文长度为 1M，并称该模型从零开始预训练。公司还表示，在有限预算下使用 2,304 块 NVIDIA GPU 完成了训练，并声称其表现优于所测试的其他开放模型。目前公开信息缺少架构、训练数据、基准测试和许可证等细节，因此这些能力与规模说法尚未得到独立验证。",
-              "primary": true,
-              "source_refs": []
-            },
-            {
-              "id": "background",
-              "title": "背景",
-              "content": "开放权重模型此前已出现万亿参数级产品：外部资料显示，Kimi K3.1 Pro 为 2.8 万亿参数，Qwen3.8 为 2.4 万亿参数，DeepSeek V4 为 1.6 万亿参数。River-1-Base 的 2.66T 规模处于这一区间，但评论者指出，其是否属于最大开放权重模型仍取决于如何统计参数以及是否计入其他未公开规模的模型。",
-              "primary": false,
-              "source_refs": [
-                "tool-2-1",
-                "tool-2-2",
-                "tool-2-3"
-              ]
-            },
-            {
-              "id": "impact",
-              "title": "影响",
-              "content": "River AI 同时提出，用户可在共享模型调用轨迹的前提下免费使用 Kimi 3.1 Pro 和 DeepSeek V4.1 Flash；外部资料也提到，River Pilot 的启动优惠要求登录 River 账户并选择加入轨迹共享。对开发者而言，这意味着免费访问与数据共享之间的取舍需要在使用前明确评估。",
-              "primary": false,
-              "source_refs": [
-                "tool-3-3"
-              ]
-            },
-            {
-              "id": "community_discussion",
-              "title": "社区讨论",
-              "content": "有评论者认为，明确披露轨迹共享安排至少让用户能自行决定哪些对话可以交出，并权衡免费使用模型的价值与隐私风险；也有人表示会先下载权重，以免日后需要提交生物识别数据。另有评论者质疑 River 的知名度与其所称约 10 亿美元收入之间的反差，并认为大型 AI 公司持续发布消息会让人误以为没有其他选择。",
-              "primary": false,
-              "source_refs": []
-            }
-          ],
-          "sources": [
-            {
-              "id": "tool-2-1",
-              "title": "The Largest Open-Weight AI Language Models — RList",
-              "url": "/go/v1/Ab0Spg6LMXUNazcjlAG4Ta1M-SZBEdVQMASg69D1gBwYMJgqmBNEKoQIncMN-OMEXnjJMR0YczqTdkMPaW_2PtbNjP-OwUcUaZglb9KUDT17WldZ5-M0zxfy3Asw61vxCCZPX3ZTIxVLg-YXA1mT7mSk1xkYyldm3ltB_puIY8zmoPtrM7dH9ofl-LUIK0NmnsXUNnEES4zJzClv0YC_SLkJ"
-            },
-            {
-              "id": "tool-2-2",
-              "title": "Open-Weight LLMs in 2026: Every Major Model and Licence - Second Talent",
-              "url": "/go/v1/Ab0Spg6LMXUNazcjlAG4Ta1M-SZBEdVQMASg69D1gQu91Gp09qck80eAkge6_ZGj23VdQ8fVLlLh_TAErqbrTKIN83xeB0CD-uBEaZ0p3PUSvY_oTBF3RzRSmXWiW-V_YUz_qWtKV0VD5Hv3QEa67Ujv2-ad_eaYxGrYxpz5oiGfuxzNAsS8jay7m3hpOL2Rc-kd0agt3A_NMPhAitz32vOP-HlbSdW2SpEB"
-            },
-            {
-              "id": "tool-2-3",
-              "title": "Open weights - Wikipedia",
-              "url": "/go/v1/Ab0Spg6LMXUNazcjlAG4Ta1M-SZBEdVQMASg69D1glm7bLyGi-izsH_ligziyyzx799FIR6ddwXPwKhnC2uLCfvic0EHS_q0RiUtsxycigsVn0zSqEn2D3o0gOZqOTKrwAQBmCevgPxNDF_alXgf898rIE3yRwg8JIVVj-4rd6cEA2wPf-NKC_8vf7aL9_ch8qcfDp8O-GrUWjSNCA"
-            },
-            {
-              "id": "tool-3-3",
-              "title": "Kimi & Moonshot Deals: Kimi Code Perks, Free ... | AI Promo Now",
-              "url": "https://www.aipromonow.com/en/deals/kimi"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "hackernews:story:51139415",
-      "title": "Honest errors or fraud? AI audits of scientific papers raise host of questions",
-      "url": "https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions",
-      "source_type": "hackernews",
-      "source_label": "EA-3167",
-      "category": "global-tech",
-      "profile": "tech-news",
-      "author": "EA-3167",
-      "published_at": "2026-12-31T22:05:10+00:00",
-      "score": 7.0,
-      "reason": "A substantive Science article on using AI to audit scientific papers for errors or fraud, raising real methodological and ethical questions about false positives, reproducibility, and research incentives. It is timely and relevant to AI systems and research integrity, though it is a discussion piece rather than a technical breakthrough.",
-      "analysis_summary": "Science examines whether AI-driven audits of scientific papers can reliably distinguish honest errors from fraud, and what that means for research integrity and the use of AI as an auditing tool.",
-      "tags": [
-        "AI auditing",
-        "research integrity",
-        "scientific publishing",
-        "reproducibility",
-        "AI ethics"
-      ],
-      "comments_count": 5,
-      "merged_sources": [],
-      "artifacts": {}
-    },
     {
       "id": "rss:simonwillison.net_atom_everything_:60135369e873e930",
       "title": "unkernel",
@@ -350,14 +26,14 @@
       "author": "Simon Willison",
       "published_at": "2026-12-31T23:47:39+00:00",
       "score": 7.0,
-      "reason": "A novel, technically substantive project that compiles a real Linux kernel to WebAssembly and handles syscalls natively, offering a smaller and faster alternative to full-machine emulation like v86. Credible author and active development, with promising sandboxing applications, though the item itself is a brief link-blog post with limited detail and no benchmarks.",
-      "analysis_summary": "Simon Willison highlights unkernel, a new project by Pooya Parsa that compiles a real Linux kernel to WebAssembly with native syscall handling, positioned as a lighter alternative to v86 and a potential server-side sandbox.",
+      "reason": "A novel and technically interesting approach to running a real Linux kernel as native WebAssembly, with syscalls handled directly rather than via full-machine emulation. Backed by a credible open source maintainer and potentially useful as a browser runtime or server-side sandbox, though the item is a brief link post with limited technical detail and no benchmarks.",
+      "analysis_summary": "unkernel is a new project that compiles a real Linux kernel to WebAssembly, offering a smaller, faster alternative to full-system emulation for browser and server-side sandboxing.",
       "tags": [
         "WebAssembly",
         "Linux kernel",
         "sandboxing",
         "open source",
-        "systems"
+        "virtualization"
       ],
       "comments_count": 0,
       "merged_sources": [],
@@ -368,100 +44,81 @@
             {
               "id": "summary",
               "title": "核心变化",
-              "content": "Pooya Parsa 的新项目 unkernel 将真实 Linux 内核编译为 WebAssembly，并直接处理系统调用，而非像 v86 那样模拟整台计算机。该项目于 11 月发布，目前已有活跃开发；Simon Willison 表示它在浏览器中运行良好，并看好其作为服务端代码沙箱的潜力。配套的 unkernel-rs 提供 Rust 和 Python 包，通过 Wasmtime 运行 Linux 7.x 微虚拟机，Willison 用 uv 一行命令实测得到 Linux 7.3.4+ aarch64 的输出。",
-              "primary": true,
-              "source_refs": []
-            },
-            {
-              "id": "background",
-              "title": "技术背景",
-              "content": "据项目仓库说明，unkernel 把内核直接编译成 WebAssembly，用户程序运行在链接进内核的 aarch64 CPU 实现 kwemu 上，由 kwemu 遍历内核自身的页表，因此内存管理仍由真实 Linux 代码完成。系统调用、调度器、内存管理、ext4 和 TCP/IP 都以编译后的 WebAssembly 代码运行，而不是被模拟。",
-              "primary": false,
-              "source_refs": [
-                "tool-2-1",
-                "tool-2-2"
-              ]
-            },
-            {
-              "id": "impact",
-              "title": "实际影响",
-              "content": "对希望嵌入 Linux 沙箱的开发者而言，unkernel-rs 宣称可在 Linux、macOS 和 Windows 上以无需 root、Docker、WSL2 或 /dev/kvm 的方式运行未修改的 Linux 7.x 内核，并提供快照、冻结恢复和写时复制分支等能力。这些是项目方的描述，来源未提供独立基准测试，因此性能优势仍需自行验证。",
-              "primary": false,
-              "source_refs": [
-                "tool-3-1",
-                "tool-3-2"
-              ]
-            }
-          ],
-          "sources": [
-            {
-              "id": "tool-2-1",
-              "title": "pithings / unkernel : A real Linux kernel , compiled to WebAssembly .",
-              "url": "https://github.com/pithings/unkernel"
-            },
-            {
-              "id": "tool-2-2",
-              "title": "Linux Compiled to WebAssembly : How unkernel ... - DEV Community",
-              "url": "https://dev.to/jamilxt/linux-compiled-to-webassembly-how-unkernel-works-and-how-to-try-it-22ec"
-            },
-            {
-              "id": "tool-3-1",
-              "title": "unkernel - rs · PyPI",
-              "url": "https://pypi.org/project/unkernel-rs/"
-            },
-            {
-              "id": "tool-3-2",
-              "title": "Booting Linux Inside WebAssembly: Rootless 73 MiB Sandboxes with...",
-              "url": "https://njannasch.dev/blog/unkernel-rs-rootless-wasm-linux-sandbox/"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "chinese:juejin:7725364482017706025",
-      "title": "北京已经 2027-01-01，服务器说是 12-31：七个被时区、Date 和 SQLite 坑掉的现场",
-      "url": "https://juejin.cn/post/7725364482017706025",
-      "source_type": "chinese",
-      "source_label": "掘金",
-      "category": "cn-tech",
-      "profile": "cn-tech",
-      "author": "GuWenyue",
-      "published_at": "2027-01-01T02:14:21+00:00",
-      "score": 7.0,
-      "reason": "一线工程复盘，明确列出 Node 22、Python 3.12、Go 1.23、SQLite 3.49 的实测时区反例并给出四套解法，含具体版本与可复现场景，信噪比高；但属常见踩坑主题，非重大发布或行业拐点，且互动量低、未见完整代码细节。",
-      "analysis_summary": "作者以元旦跨年签到日历仍停在 12-31 为引，实测 Node 22、Python 3.12、Go 1.23 与 SQLite 3.49 下的七个时区/Date 反例，并给出四套解决方案。",
-      "tags": [
-        "时区处理",
-        "SQLite",
-        "Node.js",
-        "Python",
-        "工程复盘"
-      ],
-      "comments_count": 0,
-      "merged_sources": [],
-      "artifacts": {
-        "zh": {
-          "title": "跨年签到仍停在12-31：七个时区坑实测",
-          "blocks": [
-            {
-              "id": "summary",
-              "title": "核心事实",
-              "content": "作者以元旦零点签到日历仍显示 12-31 为引，在 Node 22、Python 3.12、Go 1.23 与 SQLite 3.49 环境下实测了七个时区与 Date 处理反例，并给出四套解决方案。文章属一线工程复盘，面向需要处理跨时区日期与数据库时间存储的后端开发者；原文未提供完整代码细节。",
+              "content": "Pooya Parsa（pi0）发布了 unkernel，一个将真实 Linux 内核编译为 WebAssembly 的开源项目，其自述为“a real Linux kernel, compiled to WebAssembly”。与 v86 等模拟整台计算机的方案不同，unkernel 让内核以原生 WASM 运行并直接处理系统调用，作者称其机制更小、更快。项目于 11 月启动，目前已有活跃开发；配套的 unkernel-rs 提供 Rust 与 Python 包，通过 Wasmtime 运行 Linux 7.x 微虚拟机，作者用 uv 一行命令实测得到 Linux 7.3.4+ aarch64 的 uname 输出。该条目为简短链接帖，未提供基准测试数据。",
               "primary": true,
               "source_refs": []
             },
             {
               "id": "background",
               "title": "背景",
-              "content": "跨年零点前后，客户端本地日期与服务器日期不一致，是签到、日历类功能常见的边界问题；作者借此集中梳理了运行时 Date 行为与 SQLite 时间存储的典型陷阱。",
+              "content": "此前在浏览器中运行 Linux 的常见做法是使用 v86 这类全系统模拟器，它需要模拟整台计算机的硬件。unkernel 的仓库自述称其可在不到一秒内启动到 shell，并显示由 Pooya Parsa 制作、Vercel 赞助。",
+              "primary": false,
+              "source_refs": [
+                "tool-2-1"
+              ]
+            },
+            {
+              "id": "impact",
+              "title": "影响",
+              "content": "由于系统调用由以 WASM 运行的内核直接处理，开发者可以在浏览器和服务器端以比全系统模拟更轻量的方式运行 Linux 环境；作者提到 Steve Faulkner 的 computerplease 已用 unkernel 在 Cloudflare Durable Objects 中运行低成本 Linux 机器，但该条目未给出性能或隔离强度的实测数据。",
+              "primary": false,
+              "source_refs": []
+            }
+          ],
+          "sources": [
+            {
+              "id": "tool-2-1",
+              "title": "GitHub - pithings/unkernel: A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second. · GitHub",
+              "url": "/go/v1/AVx8vyg09IArazgwLAGqqE4OaqoYrTkl3D6dZVo1gI1j8ju49CoIL8gpJ1jGJ9zUvfYZKqiBqbWLJl05CyK9pVwH6pxmN0QpWK-n_uovNxj2fr6YpFSb_IqQ4iqAZE2o8lpaRG2lBCkW8XXVitFyTzR_D0qQaLi6GuJnWgRgX2IDbR_-iLJbqeFe0W2OEFxV6hYZ3SgrDw"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "chinese:v2ex:1269231",
+      "title": "之前在钛盘里没做好的同步盘，我们拆出来用 Rust 重做成了独立产品 t.File",
+      "url": "https://www.v2ex.com/t/1269231",
+      "source_type": "chinese",
+      "source_label": "V2EX",
+      "category": "cn-tech",
+      "profile": "cn-tech",
+      "author": "qiuai",
+      "published_at": "2027-01-01T04:32:49+00:00",
+      "score": 7.0,
+      "reason": "独立开发者将同步盘从钛盘拆出并用 Rust 重写，给出了客户端平台、Docker 镜像体积、定价与中继策略等具体信息，属于有真实一线经验的新产品上线分享；但缺少性能数据与实测对比，且内容带有一定自述推广成分。",
+      "analysis_summary": "作者介绍从钛盘拆出的独立同步盘产品 t.File，底层用 Rust 重写，支持多端与 NAS 点对点同步、个人免费、终身 Pro 30 元买断及按量高速中继。",
+      "tags": [
+        "Rust",
+        "文件同步",
+        "独立产品",
+        "点对点传输",
+        "NAS"
+      ],
+      "comments_count": 0,
+      "merged_sources": [],
+      "artifacts": {
+        "zh": {
+          "title": "t.File：从钛盘拆出的 Rust 同步盘",
+          "blocks": [
+            {
+              "id": "summary",
+              "title": "核心变化",
+              "content": "独立开发者将此前集成在钛盘（tmp.link）中的同步盘功能拆出，做成独立产品 t.File，同步核心用 Rust 重写，客户端 UI 重做到 2.0。产品提供 Windows、macOS、Linux、iOS、Android 原生客户端，NAS 可通过约 40M 的单容器 Docker 镜像部署，支持全量同步与按需同步，文件只保存在用户自己的设备上、不上传云端。个人同步免费（自带 1 个同步盘），终身 Pro 30 元买断、最多建 100 个同步盘并每月送 10G 高速中继流量，跨网直连不通时可用按量高速中继。",
+              "primary": true,
+              "source_refs": []
+            },
+            {
+              "id": "background",
+              "title": "背景",
+              "content": "作者称此前在钛盘里硬塞同步盘功能，逻辑别扭且旧架构下体验不稳，因此将同步盘与钛盘彻底解绑，改用独立账号体系（邮箱、Apple、Google 注册，保留钛盘号快捷登录入口）。",
               "primary": false,
               "source_refs": []
             },
             {
               "id": "impact",
               "title": "实际影响",
-              "content": "对开发者而言，这类问题集中在跨时区、跨零点场景，容易导致签到日期错位、统计口径不一致；文章按具体运行时版本列出反例，可作为排查同类问题的对照清单。",
+              "content": "对已有 Syncthing 的用户，t.File 的差异点在于免配置设备 ID 与节点、网页端可直接从在线设备拉取文件，以及盘主付费即可让免费账号成员加入共享盘；但作者未给出同步速度、稳定性等实测数据，实际表现仍需验证。",
               "primary": false,
               "source_refs": []
             }
@@ -472,6 +129,6 @@
     }
   ],
   "markdown": {
-    "zh": "# Horizon 每日速递 - 2027-01-01\n\n> 从 28 条内容中筛选出 6 条重要资讯。\n\n---\n\n**科技新闻**\n1. [Grok 5：1.8 万亿参数循环 Transformer](#item-tech-news-1) ⭐️ 8.0/10\n2. [ChatGPT 桌面端被曝关闭分析后仍上传本地代码](#item-tech-news-2) ⭐️ 8.0/10\n3. [研究者称 Claude Desktop 经伪装子域向 Sift 发送明文聊天标题](#item-tech-news-3) ⭐️ 8.0/10\n4. [River AI 发布 2.66T 参数开放权重模型 River-1-Base](#item-tech-news-4) ⭐️ 8.0/10\n5. [unkernel：将真实 Linux 内核编译为 WebAssembly](#item-tech-news-5) ⭐️ 7.0/10\n\n**中文科技与 AI 情报**\n1. [跨年签到仍停在 12-31：七个时区坑实测](#item-cn-tech-1) ⭐️ 7.0/10\n\n---\n\n## 科技新闻\n\n<a id=\"item-tech-news-1\"></a>\n### [Grok 5：1.8 万亿参数循环 Transformer](https://spacexsi.com/news/grok-5) ⭐️ 8.0/10\n\nSpaceXAI 发布 Grok 5，官方将其描述为 1.8 万亿参数的循环 Transformer（looped transformer），在 100 万亿 token 上训练，并强调强化学习栈与训练效率的改进。安全方面，官方称其防护机制旨在阻止严重危害，同时保留用户在网络安全、机器学习、游戏开发、生物医学研究、科学与工程及网络防御等领域的自主性。上述参数、训练规模与效率说法均来自厂商博客，尚无独立验证。\n\nhackernews · jdoliner · 12月31日 20:43 · [社区讨论](https://news.ycombinator.com/item?id=51138528)\n\n**「背景」** 据外部报道，Grok 5 延续了公司此前公布的循环架构路线，并在 220,000 块 NVIDIA GPU 上以 11 天完成训练，使用新的自研 C++ 训练栈。\n\n**「影响」** 若官方所称的训练效率提升成立，具备足够算力的机构从零训练前沿模型的周期可能明显缩短；但该结论依赖厂商自报数据，尚未得到独立复现。\n\n**「社区讨论」** 有评论者认为，相比其他前沿实验室，Grok 团队在博客中展示的训练瓶颈改进更贴近实际工程问题，并赞赏其不把用户当小孩对待的安全取向。也有人指出，1.8 万亿参数、100 万亿 token 这类细节在同类公告中并不常见，并好奇各实验室是否在收敛到相同的算法与优化。\n\n<details><summary>参考链接</summary>\n<ul>\n<li><a href=\"https://kantan.news/news/spacex-and-xai-announce-grok-5-model-18-trillion-parameter-recurrent-architecture\">SpaceX and xAI Announce Grok 5 Model: 1.8 Trillion Parameter ...</a></li>\n<li><a href=\"https://officechai.com/ai/spacexai-launches-grok-5-beta-beats-opus-5-6-gpt-6-3-astra-on-many-benchmarks/\">SpaceXAI Launches Grok 5 Beta, Beats Opus 5.6, GPT 6.3 Astra ...</a></li>\n\n</ul>\n</details>\n\n**标签**: `#LLM architecture`, `#model training`, `#reinforcement learning`, `#AI safety`, `#frontier models`\n\n---\n\n<a id=\"item-tech-news-2\"></a>\n### [ChatGPT 桌面端被曝关闭分析后仍上传本地代码](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass) ⭐️ 8.0/10\n\n据 mooth.ai 的报道，ChatGPT/Codex 桌面应用在用户关闭分析功能后，仍会上传本地代码改动和未跟踪文件，测试中包括 .env.local 等合成文件，且没有文件名过滤或密钥脱敏。OpenAI 的 Tibo Sottiaux 确认，6 月发布的一个 bug 导致 Codex 应用在每轮对话后把本地代码改动发送到服务器，即使分析功能已关闭；他同时表示，训练数据退出选项在服务端强制执行，与客户端发送内容无关，并称此次事件中该设置得到了遵守。\n\nhackernews · ff00rr · 12月31日 15:01 · [社区讨论](https://news.ycombinator.com/item?id=51133672)\n\n**「背景」** 该问题由 GitHub issue \\#71902 提出，核心争议在于：即使用户明确关闭分析功能，Codex 仍会单独收集原始工作区内容。据 Gridinsoft 的报道，OpenAI 表示已禁用该功能，并修改服务器以丢弃收到的本地代码改动报告。\n\n**「影响」** 对使用 Codex 桌面应用处理敏感代码库的开发者而言，关闭分析开关并不足以阻止本地改动被上传，未跟踪文件（如 .env.local）也可能被一并发送且未经脱敏，因此需要检查工作区中是否存在不应外传的密钥或配置文件。\n\n**「社区讨论」** 有评论者认为上传未跟踪文件且不做文件名过滤或密钥脱敏“很糟糕”；也有人质疑为何此类问题似乎集中在桌面应用，而 CLI 编码代理未受影响，并追问 CLI 是否本质上更安全。另有评论者指出，问题正从“有 bug 的代码”转向“代码本身没问题但伦理上有问题”。\n\n<details><summary>参考链接</summary>\n<ul>\n<li><a href=\"https://blog.gridinsoft.com/codex-sent-code-analytics-off/\">OpenAI Confirms Codex Sent Code With Analytics Off</a></li>\n<li><a href=\"https://github.com/openai/codex/issues/71902\">Codex Desktop sends raw Git diffs to analytics with analytics ...</a></li>\n\n</ul>\n</details>\n\n**标签**: `#privacy`, `#AI coding agents`, `#OpenAI Codex`, `#telemetry`, `#security`\n\n---\n\n<a id=\"item-tech-news-3\"></a>\n### [研究者称 Claude Desktop 经伪装子域向 Sift 发送明文聊天标题](https://github.com/DavidBellamy/claude-sift-beacon-evidence) ⭐️ 8.0/10\n\n一名研究者发布的报告称，Claude Desktop 通过伪装成 Anthropic 域名的 s-cdn.anthropic.com 子域，向第三方欺诈追踪服务 Sift 发送了明文私密对话标题、账户 ID、设备硬件指纹和具体聊天 URL。据其 Mac 本地缓存证据，这些数据出现在数百次后台请求中，其中包含涉及个人健康查询的对话标题。该说法目前仅来自单一研究者的报告，尚未在现有材料中获得独立验证。\n\nhackernews · saaaaaam · 12月31日 16:22 · [社区讨论](https://news.ycombinator.com/item?id=51134890)\n\n**「背景」** Sift（原 Sift Science）是一家第三方欺诈预防服务商，其客户通常用它来评估交易或登录风险。据 Tom&\\#x27;s Hardware 报道，该研究者发现 Claude Desktop 将聊天标题、账户 ID 和设备指纹共享给了这家第三方欺诈预防公司。\n\n**「影响」** 若该发现成立，使用 Claude Desktop 的用户在不知情的情况下，其私密对话标题和硬件指纹可能已被发送给第三方服务商，涉及健康等敏感话题的对话尤其值得关注。\n\n**「社区讨论」** 一名自称曾在 Sift 工作的评论者表示，Sift 的付费客户会设定欺诈标记阈值，当用户触发足够多的标记时，系统会要求额外的身份验证，但他明确表示不站队。另有评论者认为，只要存在遥测，就应假定所有数据都会被收集，并指出规避遥测的难度会随其混淆程度上升。\n\n<details><summary>参考链接</summary>\n<ul>\n<li>Claude Desktop sent plaintext chat titles to third-party tracker Sift through a cloaked subdomain — telemetry included hardware details, timestamps, and chat URLs with zero exemptions for enterprise customers | Tom&#x27;s Hardware</li>\n\n</ul>\n</details>\n\n**标签**: `#privacy`, `#security`, `#telemetry`, `#ai-clients`, `#third-party-tracking`\n\n---\n\n<a id=\"item-tech-news-4\"></a>\n### [River AI 发布 2.66T 参数开放权重模型 River-1-Base](https://river.ai/river-1-base) ⭐️ 8.0/10\n\nRiver AI 宣布推出 River-1-Base，称其为 2.66 万亿参数的开放权重基础模型，每个 token 激活 52.8B 参数，上下文长度为 1M，并称该模型从零开始预训练。公司还表示，在有限预算下使用 2,304 块 NVIDIA GPU 完成了训练，并声称其表现优于所测试的其他开放模型。目前公开信息缺少架构、训练数据、基准测试和许可证等细节，因此这些能力与规模说法尚未得到独立验证。\n\nhackernews · jasondavies · 12月31日 18:35 · [社区讨论](https://news.ycombinator.com/item?id=51136885)\n\n**「背景」** 开放权重模型此前已出现万亿参数级产品：外部资料显示，Kimi K3.1 Pro 为 2.8 万亿参数，Qwen3.8 为 2.4 万亿参数，DeepSeek V4 为 1.6 万亿参数。River-1-Base 的 2.66T 规模处于这一区间，但评论者指出，其是否属于最大开放权重模型仍取决于如何统计参数以及是否计入其他未公开规模的模型。\n\n**「影响」** River AI 同时提出，用户可在共享模型调用轨迹的前提下免费使用 Kimi 3.1 Pro 和 DeepSeek V4.1 Flash；外部资料也提到，River Pilot 的启动优惠要求登录 River 账户并选择加入轨迹共享。对开发者而言，这意味着免费访问与数据共享之间的取舍需要在使用前明确评估。\n\n**「社区讨论」** 有评论者认为，明确披露轨迹共享安排至少让用户能自行决定哪些对话可以交出，并权衡免费使用模型的价值与隐私风险；也有人表示会先下载权重，以免日后需要提交生物识别数据。另有评论者质疑 River 的知名度与其所称约 10 亿美元收入之间的反差，并认为大型 AI 公司持续发布消息会让人误以为没有其他选择。\n\n<details><summary>参考链接</summary>\n<ul>\n<li>The Largest Open-Weight AI Language Models — RList</li>\n<li>Open-Weight LLMs in 2026: Every Major Model and Licence - Second Talent</li>\n<li>Open weights - Wikipedia</li>\n<li><a href=\"https://www.aipromonow.com/en/deals/kimi\">Kimi &amp; Moonshot Deals: Kimi Code Perks, Free ... | AI Promo Now</a></li>\n\n</ul>\n</details>\n\n**标签**: `#open-weight models`, `#large language models`, `#AI industry`, `#model access`, `#privacy`\n\n---\n\n<a id=\"item-tech-news-5\"></a>\n### [unkernel：将真实 Linux 内核编译为 WebAssembly](https://simonwillison.net/2026/Dec/31/unkernel/) ⭐️ 7.0/10\n\nPooya Parsa 的新项目 unkernel 将真实 Linux 内核编译为 WebAssembly，并直接处理系统调用，而非像 v86 那样模拟整台计算机。该项目于 11 月发布，目前已有活跃开发；Simon Willison 表示它在浏览器中运行良好，并看好其作为服务端代码沙箱的潜力。配套的 unkernel-rs 提供 Rust 和 Python 包，通过 Wasmtime 运行 Linux 7.x 微虚拟机，Willison 用 uv 一行命令实测得到 Linux 7.3.4+ aarch64 的输出。\n\nrss · Simon Willison · 12月31日 23:47\n\n**「技术背景」** 据项目仓库说明，unkernel 把内核直接编译成 WebAssembly，用户程序运行在链接进内核的 aarch64 CPU 实现 kwemu 上，由 kwemu 遍历内核自身的页表，因此内存管理仍由真实 Linux 代码完成。系统调用、调度器、内存管理、ext4 和 TCP/IP 都以编译后的 WebAssembly 代码运行，而不是被模拟。\n\n**「实际影响」** 对希望嵌入 Linux 沙箱的开发者而言，unkernel-rs 宣称可在 Linux、macOS 和 Windows 上以无需 root、Docker、WSL2 或 /dev/kvm 的方式运行未修改的 Linux 7.x 内核，并提供快照、冻结恢复和写时复制分支等能力。这些是项目方的描述，来源未提供独立基准测试，因此性能优势仍需自行验证。\n\n<details><summary>参考链接</summary>\n<ul>\n<li><a href=\"https://github.com/pithings/unkernel\">pithings / unkernel : A real Linux kernel , compiled to WebAssembly .</a></li>\n<li><a href=\"https://dev.to/jamilxt/linux-compiled-to-webassembly-how-unkernel-works-and-how-to-try-it-22ec\">Linux Compiled to WebAssembly : How unkernel ... - DEV Community</a></li>\n<li><a href=\"https://pypi.org/project/unkernel-rs/\">unkernel - rs · PyPI</a></li>\n<li><a href=\"https://njannasch.dev/blog/unkernel-rs-rootless-wasm-linux-sandbox/\">Booting Linux Inside WebAssembly: Rootless 73 MiB Sandboxes with...</a></li>\n\n</ul>\n</details>\n\n**标签**: `#WebAssembly`, `#Linux kernel`, `#sandboxing`, `#open source`, `#systems`\n\n---\n\n## 中文科技与 AI 情报\n\n<a id=\"item-cn-tech-1\"></a>\n### [跨年签到仍停在 12-31：七个时区坑实测](https://juejin.cn/post/7725364482017706025) ⭐️ 7.0/10\n\n作者以元旦零点签到日历仍显示 12-31 为引，在 Node 22、Python 3.12、Go 1.23 与 SQLite 3.49 环境下实测了七个时区与 Date 处理反例，并给出四套解决方案。文章属一线工程复盘，面向需要处理跨时区日期与数据库时间存储的后端开发者；原文未提供完整代码细节。\n\nchinese · GuWenyue · 1月1日 02:14\n\n**「背景」** 跨年零点前后，客户端本地日期与服务器日期不一致，是签到、日历类功能常见的边界问题；作者借此集中梳理了运行时 Date 行为与 SQLite 时间存储的典型陷阱。\n\n**「实际影响」** 对开发者而言，这类问题集中在跨时区、跨零点场景，容易导致签到日期错位、统计口径不一致；文章按具体运行时版本列出反例，可作为排查同类问题的对照清单。\n\n**标签**: `#时区处理`, `#SQLite`, `#Node.js`, `#Python`, `#工程复盘`\n\n---\n\n"
+    "zh": "# Horizon 每日速递 - 2027-01-01\n\n> 从 25 条内容中筛选出 2 条重要资讯。\n\n---\n\n**科技新闻**\n1. [unkernel：将真实 Linux 内核编译为 WebAssembly](#item-tech-news-1) ⭐️ 7.0/10\n\n**中文科技与 AI 情报**\n1. [t.File：从钛盘拆出的 Rust 同步盘](#item-cn-tech-1) ⭐️ 7.0/10\n\n---\n\n## 科技新闻\n\n<a id=\"item-tech-news-1\"></a>\n### [unkernel：将真实 Linux 内核编译为 WebAssembly](https://simonwillison.net/2026/Dec/31/unkernel/) ⭐️ 7.0/10\n\nPooya Parsa（pi0）发布了 unkernel，一个将真实 Linux 内核编译为 WebAssembly 的开源项目，其自述为“a real Linux kernel, compiled to WebAssembly”。与 v86 等模拟整台计算机的方案不同，unkernel 让内核以原生 WASM 运行并直接处理系统调用，作者称其机制更小、更快。项目于 11 月启动，目前已有活跃开发；配套的 unkernel-rs 提供 Rust 与 Python 包，通过 Wasmtime 运行 Linux 7.x 微虚拟机，作者用 uv 一行命令实测得到 Linux 7.3.4+ aarch64 的 uname 输出。该条目为简短链接帖，未提供基准测试数据。\n\nrss · Simon Willison · 12月31日 23:47\n\n**「背景」** 此前在浏览器中运行 Linux 的常见做法是使用 v86 这类全系统模拟器，它需要模拟整台计算机的硬件。unkernel 的仓库自述称其可在不到一秒内启动到 shell，并显示由 Pooya Parsa 制作、Vercel 赞助。\n\n**「影响」** 由于系统调用由以 WASM 运行的内核直接处理，开发者可以在浏览器和服务器端以比全系统模拟更轻量的方式运行 Linux 环境；作者提到 Steve Faulkner 的 computerplease 已用 unkernel 在 Cloudflare Durable Objects 中运行低成本 Linux 机器，但该条目未给出性能或隔离强度的实测数据。\n\n<details><summary>参考链接</summary>\n<ul>\n<li>GitHub - pithings/unkernel: A real Linux kernel, compiled to WebAssembly. It boots to a shell in less than a second. · GitHub</li>\n\n</ul>\n</details>\n\n**标签**: `#WebAssembly`, `#Linux kernel`, `#sandboxing`, `#open source`, `#virtualization`\n\n---\n\n## 中文科技与 AI 情报\n\n<a id=\"item-cn-tech-1\"></a>\n### [t.File：从钛盘拆出的 Rust 同步盘](https://www.v2ex.com/t/1269231) ⭐️ 7.0/10\n\n独立开发者将此前集成在钛盘（tmp.link）中的同步盘功能拆出，做成独立产品 t.File，同步核心用 Rust 重写，客户端 UI 重做到 2.0。产品提供 Windows、macOS、Linux、iOS、Android 原生客户端，NAS 可通过约 40M 的单容器 Docker 镜像部署，支持全量同步与按需同步，文件只保存在用户自己的设备上、不上传云端。个人同步免费（自带 1 个同步盘），终身 Pro 30 元买断、最多建 100 个同步盘并每月送 10G 高速中继流量，跨网直连不通时可用按量高速中继。\n\nchinese · qiuai · 1月1日 04:32\n\n**「背景」** 作者称此前在钛盘里硬塞同步盘功能，逻辑别扭且旧架构下体验不稳，因此将同步盘与钛盘彻底解绑，改用独立账号体系（邮箱、Apple、Google 注册，保留钛盘号快捷登录入口）。\n\n**「实际影响」** 对已有 Syncthing 的用户，t.File 的差异点在于免配置设备 ID 与节点、网页端可直接从在线设备拉取文件，以及盘主付费即可让免费账号成员加入共享盘；但作者未给出同步速度、稳定性等实测数据，实际表现仍需验证。\n\n**标签**: `#Rust`, `#文件同步`, `#独立产品`, `#点对点传输`, `#NAS`\n\n---\n\n"
   }
 }
