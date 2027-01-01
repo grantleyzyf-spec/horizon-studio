@@ -1,25 +1,25 @@
 {
-  "updated_at": "2026-12-31T23:01:28.767153+00:00",
+  "updated_at": "2027-01-01T03:55:33.385472+00:00",
   "count": 2,
   "digests": [
     {
-      "date": "2026-12-31",
-      "generated_at": "2026-12-31T23:01:28.767153+00:00",
+      "date": "2027-01-01",
+      "generated_at": "2027-01-01T03:55:33.385472+00:00",
       "languages": [
         "zh"
       ],
-      "total_fetched": 30,
-      "selected_count": 6,
+      "total_fetched": 28,
+      "selected_count": 7,
       "profiles": [
         "cn-tech",
         "tech-news"
       ],
       "top_titles": [
-        "River-1-Base: 2.66T-parameter open-weight model",
-        "Claude Desktop 缓存显示明文聊天标题被发往 Sift",
-        "Grok 5：1.8万亿参数循环Transformer与100万亿Token训练"
+        "Grok 5：1.8万亿参数循环Transformer",
+        "ChatGPT 桌面端被曝关闭分析后仍上传本地代码",
+        "研究者称 Claude Desktop 经伪装子域向 Sift 发送明文聊天标题"
       ],
-      "path": "digests/2026-12-31.json"
+      "path": "digests/2027-01-01.json"
     },
     {
       "date": "2026-12-22",

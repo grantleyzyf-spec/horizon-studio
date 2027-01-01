@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-31T23:01:28.767153+00:00",
+  "updated_at": "2027-01-01T03:55:33.385472+00:00",
   "runs": [
     {
-      "date": "2026-12-31",
-      "generated_at": "2026-12-31T23:01:28.767153+00:00",
+      "date": "2027-01-01",
+      "generated_at": "2027-01-01T03:55:33.385472+00:00",
       "status": "success",
       "languages": [
         "zh"
       ],
-      "total_fetched": 30,
-      "selected_count": 6,
+      "total_fetched": 28,
+      "selected_count": 7,
       "fetch_report": {
         "status": "success",
         "attempted": 6,
@@ -17,17 +17,17 @@
         "empty": 2,
         "failed": 0,
         "partial_failure": 0,
-        "item_count": 30,
+        "item_count": 28,
         "sources": [
           {
             "source": "Hacker News",
             "status": "success",
-            "item_count": 10
+            "item_count": 9
           },
           {
             "source": "RSS Feeds",
             "status": "success",
-            "item_count": 4
+            "item_count": 5
           },
           {
             "source": "Reddit",
@@ -47,19 +47,19 @@
           {
             "source": "real200 Truth Index",
             "status": "success",
-            "item_count": 6
+            "item_count": 4
           }
         ]
       },
       "token_usage": {
-        "total_tokens": 60313,
-        "input_tokens": 51632,
-        "output_tokens": 8681,
+        "total_tokens": 54852,
+        "input_tokens": 46735,
+        "output_tokens": 8117,
         "per_provider": {
           "deepseek": {
-            "total": 60313,
-            "input_tokens": 51632,
-            "output_tokens": 8681
+            "total": 54852,
+            "input_tokens": 46735,
+            "output_tokens": 8117
           }
         }
       },
@@ -96,17 +96,10 @@
       "real200_guard": {
         "enabled": true,
         "checked": 24,
-        "passed": 23,
-        "dropped": 1,
-        "skipped": 6,
-        "dropped_items": [
-          {
-            "id": "hackernews:story:51138850",
-            "title": "Opus 5.6 refuses to engage in jokes about Anthropic or Dario",
-            "url": "https://twitter.com/thdxr/status/2138493207973376212",
-            "reason": "empty_spa_shell_words_1"
-          }
-        ]
+        "passed": 24,
+        "dropped": 0,
+        "skipped": 4,
+        "dropped_items": []
       }
     },
     {
