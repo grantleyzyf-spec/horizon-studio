@@ -1,24 +1,25 @@
 {
-  "updated_at": "2027-01-01T23:01:03.223132+00:00",
+  "updated_at": "2027-01-02T03:37:08.872978+00:00",
   "count": 2,
   "digests": [
     {
-      "date": "2027-01-01",
-      "generated_at": "2027-01-01T23:01:03.223132+00:00",
+      "date": "2027-01-02",
+      "generated_at": "2027-01-02T03:37:08.872978+00:00",
       "languages": [
         "zh"
       ],
-      "total_fetched": 25,
-      "selected_count": 2,
+      "total_fetched": 29,
+      "selected_count": 4,
       "profiles": [
         "cn-tech",
         "tech-news"
       ],
       "top_titles": [
-        "unkernel：将真实 Linux 内核编译为 WebAssembly",
-        "t.File：从钛盘拆出的 Rust 同步盘"
+        "OoOpsie：乱序执行流水线模拟器与交互式探索工具",
+        "Travis CI 宣布将于 2027 年 6 月 30 日后停止服务",
+        "18 KiB C 实现无神经网络语音活动检测"
       ],
-      "path": "digests/2027-01-01.json"
+      "path": "digests/2027-01-02.json"
     },
     {
       "date": "2026-12-22",

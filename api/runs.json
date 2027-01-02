@@ -1,15 +1,15 @@
 {
-  "updated_at": "2027-01-01T23:01:03.223132+00:00",
+  "updated_at": "2027-01-02T03:37:08.872978+00:00",
   "runs": [
     {
-      "date": "2027-01-01",
-      "generated_at": "2027-01-01T23:01:03.223132+00:00",
+      "date": "2027-01-02",
+      "generated_at": "2027-01-02T03:37:08.872978+00:00",
       "status": "success",
       "languages": [
         "zh"
       ],
-      "total_fetched": 25,
-      "selected_count": 2,
+      "total_fetched": 29,
+      "selected_count": 4,
       "fetch_report": {
         "status": "success",
         "attempted": 6,
@@ -17,17 +17,17 @@
         "empty": 2,
         "failed": 0,
         "partial_failure": 0,
-        "item_count": 25,
+        "item_count": 29,
         "sources": [
           {
             "source": "Hacker News",
             "status": "success",
-            "item_count": 6
+            "item_count": 12
           },
           {
             "source": "RSS Feeds",
             "status": "success",
-            "item_count": 4
+            "item_count": 2
           },
           {
             "source": "Reddit",
@@ -52,14 +52,14 @@
         ]
       },
       "token_usage": {
-        "total_tokens": 28765,
-        "input_tokens": 24864,
-        "output_tokens": 3901,
+        "total_tokens": 41882,
+        "input_tokens": 35806,
+        "output_tokens": 6076,
         "per_provider": {
           "deepseek": {
-            "total": 28765,
-            "input_tokens": 24864,
-            "output_tokens": 3901
+            "total": 41882,
+            "input_tokens": 35806,
+            "output_tokens": 6076
           }
         }
       },
@@ -95,8 +95,8 @@
       ],
       "real200_guard": {
         "enabled": true,
-        "checked": 20,
-        "passed": 19,
+        "checked": 24,
+        "passed": 23,
         "dropped": 1,
         "skipped": 5,
         "dropped_items": [
